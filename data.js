@@ -127,5 +127,47 @@ const YEARS=[
   {en:"open",ar:"يفتح",ex:"Open the door, please.",exAr:"افتح الباب، لو سمحت."},
   {en:"close",ar:"يقفل",ex:"Close the window, please.",exAr:"اقفل الشباك، لو سمحت."}
  ]}
+]},
+{g:4,name:"رابعة ابتدائي",stage:"المرحلة الابتدائية",sets:[
+ {n:"شغل الناس",icon:"👷",words:[
+  {en:"doctor",ar:"الدكتور",ex:"The doctor helps sick people.",exAr:"الدكتور بيساعد المرضى."},
+  {en:"nurse",ar:"الممرضة",ex:"The nurse is in the hospital.",exAr:"الممرضة في المستشفى."},
+  {en:"farmer",ar:"الفلاح",ex:"The farmer has a big farm.",exAr:"الفلاح عنده مزرعة كبيرة."},
+  {en:"driver",ar:"السواق",ex:"The bus driver is my uncle.",exAr:"سواق الأتوبيس عمي."},
+  {en:"engineer",ar:"المهندس",ex:"My father is an engineer.",exAr:"بابا مهندس."},
+  {en:"police",ar:"الشرطي",ex:"The police officer helps us.",exAr:"الشرطي بيساعدنا."},
+  {en:"cook",ar:"الطباخ",ex:"The cook makes good food.",exAr:"الطباخ بيعمل أكل حلو."},
+  {en:"seller",ar:"البياع",ex:"The seller works in a shop.",exAr:"البياع بيشتغل في دكان."}
+ ]},
+ {n:"المواصلات",icon:"🚌",words:[
+  {en:"train",ar:"القطر",ex:"The train is fast.",exAr:"القطر سريع."},
+  {en:"plane",ar:"الطيارة",ex:"The plane flies high.",exAr:"الطيارة بتطير عالي."},
+  {en:"ship",ar:"المركب",ex:"The ship is in the sea.",exAr:"المركب في البحر."},
+  {en:"taxi",ar:"التاكسي",ex:"We take a taxi to the station.",exAr:"بناخد تاكسي للمحطة."},
+  {en:"road",ar:"الطريق",ex:"The road is long.",exAr:"الطريق طويل."},
+  {en:"ticket",ar:"التذكرة",ex:"I have a train ticket.",exAr:"عندي تذكرة قطر."},
+  {en:"station",ar:"المحطة",ex:"The bus stops at the station.",exAr:"الأتوبيس بيقف في المحطة."},
+  {en:"airport",ar:"المطار",ex:"The plane is at the airport.",exAr:"الطيارة في المطار."}
+ ]},
+ {n:"مواد دراسية",icon:"📚",words:[
+  {en:"English",ar:"الإنجليزي",ex:"I like English very much.",exAr:"أنا بحب الإنجليزي جدًا."},
+  {en:"Arabic",ar:"العربي",ex:"Arabic is my first language.",exAr:"العربي لغتي الأولى."},
+  {en:"maths",ar:"الحساب",ex:"Maths is easy for me.",exAr:"الحساب ساهل عندي."},
+  {en:"science",ar:"العلوم",ex:"We do science in the lab.",exAr:"بنعمل العلوم في المعمل."},
+  {en:"history",ar:"التاريخ",ex:"History is interesting.",exAr:"التاريخ مشوّق."},
+  {en:"art",ar:"الرسم",ex:"I draw in the art class.",exAr:"برسم في حصة الرسم."},
+  {en:"music",ar:"الموسيقى",ex:"She likes music.",exAr:"هي بتحب الموسيقى."},
+  {en:"sport",ar:"الرياضة",ex:"We play sport at school.",exAr:"بنلعب رياضة في المدرسة."}
+ ]},
+ {n:"إحساس وشكل",icon:"😊",words:[
+  {en:"happy",ar:"مبسوط",ex:"I am happy today.",exAr:"أنا مبسوط النهاردة."},
+  {en:"sad",ar:"زعلان",ex:"She is sad today.",exAr:"هي زعلانة النهاردة."},
+  {en:"tired",ar:"تعبان",ex:"I am tired after school.",exAr:"أنا تعبان بعد المدرسة."},
+  {en:"hungry",ar:"جعان",ex:"The baby is hungry.",exAr:"البيبي جعان."},
+  {en:"thirsty",ar:"عطشان",ex:"I am thirsty.",exAr:"أنا عطشان."},
+  {en:"big",ar:"كبير",ex:"My school is big.",exAr:"مدرستي كبيرة."},
+  {en:"small",ar:"صغير",ex:"My room is small.",exAr:"أوضتي صغيرة."},
+  {en:"clean",ar:"نضيف",ex:"My hands are clean.",exAr:"إيديا نضيفة."}
+ ]}
 ]}
 ];
