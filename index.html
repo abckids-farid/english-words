@@ -82,8 +82,8 @@ img{-webkit-user-drag:none}
  display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#171717 0%,#0D0D0D 72%);
  position:relative;overflow:hidden;text-align:right;transition:transform .18s var(--ease),border-color .18s}
 .setcard:active{transform:scale(.975);border-color:rgba(255,106,43,.5)}
-.setcard .gh{font-family:'Inter';font-weight:900;font-size:40px;line-height:1;color:rgba(255,255,255,.07);
- flex:0 0 46px;text-align:center;letter-spacing:-.04em}
+.setcard .gh{font-family:'Inter';font-weight:900;font-size:36px;line-height:1;color:rgba(255,255,255,.075);
+ flex:0 0 40px;text-align:center;letter-spacing:-.04em}
 .setcard .inf{flex:1;min-width:0}
 .setcard .nm{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .setcard .en{font-family:'Inter';font-size:11.5px;color:var(--mut);margin-top:4px;direction:ltr;text-align:right;
@@ -94,7 +94,7 @@ img{-webkit-user-drag:none}
 .tag.new{background:rgba(255,106,43,.16);color:var(--ac2)}
 .plat{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;position:relative;
  background:radial-gradient(circle at 50% 40%,#262626,#0B0B0B 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.plat img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.65))}
+.plat img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
 .plat em{font-style:normal;font-size:30px}
 .bar{position:absolute;bottom:0;right:0;height:2px;background:var(--ac);border-radius:2px}
 .cta{position:sticky;bottom:0;padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:flex;gap:9px;
@@ -121,10 +121,10 @@ img{-webkit-user-drag:none}
  touch-action:pan-x;-webkit-overflow-scrolling:touch}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;height:clamp(240px,42vh,340px);display:grid;place-items:center;position:relative}
-.slide .wgh{position:absolute;font-family:'Inter';font-weight:900;font-size:clamp(60px,17vw,110px);letter-spacing:-.06em;
+/* removed */.slide .wgh-none{position:absolute;font-family:'Inter';font-weight:900;font-size:clamp(60px,17vw,110px);letter-spacing:-.06em;
  color:rgba(255,255,255,.045);white-space:nowrap;pointer-events:none;direction:ltr;top:6px}
-.slide img{width:clamp(150px,52vw,240px);height:clamp(150px,52vw,240px);object-fit:contain;position:relative;
- filter:drop-shadow(0 26px 34px rgba(0,0,0,.7));animation:pop .4s var(--ease)}
+.slide img{width:clamp(170px,58vw,265px);height:clamp(170px,58vw,265px);object-fit:contain;position:relative;
+ filter:drop-shadow(0 24px 30px rgba(0,0,0,.65));animation:pop .42s var(--ease)}
 @keyframes pop{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
 .slide .ell{position:absolute;bottom:26px;width:62%;height:18px;border-radius:50%;
  background:radial-gradient(ellipse at center,rgba(255,106,43,.22),transparent 72%);filter:blur(2px)}
@@ -141,7 +141,8 @@ img{-webkit-user-drag:none}
 .spk{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#1D1D1D;border:1px solid var(--line);
  color:var(--ac);font-size:15px;display:grid;place-items:center;transition:transform .14s,background .14s,color .14s}
 .spk:active{transform:scale(.9);background:var(--ac);color:#150800}
-.spklab{font-size:11px;color:var(--mut);font-weight:700;margin-inline-start:auto}
+.hintline{font-size:11px;color:#6F6862;font-weight:700;margin-top:12px}
+.wrow .spk:last-child{margin-inline-start:auto}
 .anim{animation:swap .34s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 /* ---------- flashcard ---------- */
@@ -197,7 +198,6 @@ img{-webkit-user-drag:none}
  <div class="screen on" id="s-welcome">
   <div class="wghost"><b>WORDS</b></div>
   <div class="ocard">
-   <div class="gh">A·B</div>
    <div class="logo">📖</div>
    <h1>كلمات المنهج</h1>
    <div class="sub">English with Farid · من أولى ابتدائي لثالثة ثانوي</div>
@@ -370,12 +370,12 @@ function buildHome(){
  Y.sets.forEach((s,i)=>{
   const b=document.createElement('button');b.className='setcard';
   const done=!!prog.done[i];
-  b.innerHTML='<div class="gh">'+String(i+1).padStart(2,'0')+'</div>'+
+  b.innerHTML='<div class="plat" data-ic="'+esc(s.icon)+'"><img loading="lazy" alt="" src="'+esc(imgOf(s.words[0]))+'"></div>'+
    '<div class="inf"><div class="nm">'+esc(s.n)+'</div>'+
    '<div class="en">'+s.words.slice(0,3).map(w=>esc(w.en)).join(' · ')+'</div>'+
    '<div class="meta"><span class="tag '+(done?'ok':'new')+'">'+(done?'✓ خلصتها':'جديد')+'</span>'+
    '<span class="tag">'+s.words.length+' كلمات</span></div></div>'+
-   '<div class="plat" data-ic="'+esc(s.icon)+'"><img loading="lazy" alt="" src="'+esc(imgOf(s.words[0]))+'"></div>';
+   '<div class="gh">'+String(i+1).padStart(2,'0')+'</div>';
   b.onclick=()=>openSet(i);
   g.appendChild(b);
  });
@@ -393,8 +393,7 @@ function openSet(i){
  s.words.forEach(w=>{
   const d=document.createElement('div');d.className='slide';
   const hasImg=true;
-  d.innerHTML='<div class="wgh">'+esc(w.en)+'</div>'+
-   '<img alt="" data-w="'+esc(w.en)+'" src="'+esc(imgOf(w))+'">'+
+  d.innerHTML='<img alt="" data-w="'+esc(w.en)+'" src="'+esc(imgOf(w))+'">'+
    '<div class="ell"></div>';
   t.appendChild(d);
  });
@@ -410,11 +409,11 @@ function renderWord(){
   '<div class="mean" id="wMean">'+esc(w.ar)+'</div>'+
   '<div class="ex">'+esc(w.ex)+'</div>'+
   '<div class="exar">'+esc(w.exAr)+'</div>'+
+  '<div class="hintline">اسحب يمين وشمال للكلمة اللي بعدها</div>'+
   '<div class="wrow">'+
    '<button class="spk" id="spkW" title="نطق الكلمة">🔊</button>'+
    '<button class="spk" id="spkE" title="نطق الجملة">💬</button>'+
-   '<button class="spk" id="spkA" title="المعنى بالمصري">🇪🇬</button>'+
-   '<span class="spklab">اسحب يمين وشمال</span></div>';
+   '<button class="spk" id="spkA" title="المعنى بالمصري">🇪🇬</button></div>';
  c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim');
  $('wWord').onclick=()=>playChain([wSrc(w)]);
  $('wMean').onclick=()=>playChain([arSrc(w)]);
