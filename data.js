@@ -169,5 +169,89 @@ const YEARS=[
   {en:"small",ar:"صغير",ex:"My room is small.",exAr:"أوضتي صغيرة."},
   {en:"clean",ar:"نضيف",ex:"My hands are clean.",exAr:"إيديا نضيفة."}
  ]}
+]},
+{g:5,name:"خامسة ابتدائي",stage:"المرحلة الابتدائية",sets:[
+ {n:"الطبيعة",icon:"🌳",words:[
+  {en:"river",ar:"النهر",ex:"The Nile is a long river.",exAr:"النيل نهر طويل."},
+  {en:"sea",ar:"البحر",ex:"We swim in the sea.",exAr:"بنعوم في البحر."},
+  {en:"mountain",ar:"الجبل",ex:"The mountain is very high.",exAr:"الجبل عالي جدًا."},
+  {en:"tree",ar:"الشجرة",ex:"The tree is green.",exAr:"الشجرة خضرا."},
+  {en:"flower",ar:"الزهرة",ex:"This flower is yellow.",exAr:"الزهرة دي صفرا."},
+  {en:"grass",ar:"النجيلة",ex:"The children sit on the grass.",exAr:"الأطفال بيقعدوا على النجيلة."},
+  {en:"stone",ar:"الحجر",ex:"The stone is heavy.",exAr:"الحجر تقيل."},
+  {en:"sky",ar:"السما",ex:"The sky is blue today.",exAr:"السما زرقا النهاردة."}
+ ]},
+ {n:"الصحة",icon:"🩺",words:[
+  {en:"sick",ar:"عيان",ex:"My brother is sick today.",exAr:"أخويا عيان النهاردة."},
+  {en:"medicine",ar:"الدوا",ex:"Take your medicine after food.",exAr:"خد دواك بعد الأكل."},
+  {en:"tooth",ar:"الضرس",ex:"My tooth hurts.",exAr:"ضرسي بيوجعني."},
+  {en:"dentist",ar:"دكتور الأسنان",ex:"I go to the dentist.",exAr:"بروح لدكتور الأسنان."},
+  {en:"exercise",ar:"التمرين",ex:"Exercise is good for you.",exAr:"التمرين مفيد ليك."},
+  {en:"rest",ar:"الراحة",ex:"You need some rest.",exAr:"محتاج شوية راحة."},
+  {en:"pain",ar:"الوجع",ex:"I have pain in my back.",exAr:"عندي وجع في ضهري."},
+  {en:"strong",ar:"قوي",ex:"My father is strong.",exAr:"بابا قوي."}
+ ]},
+ {n:"أفعال أكتر",icon:"🤝",words:[
+  {en:"help",ar:"يساعد",ex:"I help my mother at home.",exAr:"بساعد أمي في البيت."},
+  {en:"listen",ar:"يستمع",ex:"Listen to the teacher.",exAr:"استمع للمستر."},
+  {en:"speak",ar:"يتكلم",ex:"I speak English at school.",exAr:"بتكلم إنجليزي في المدرسة."},
+  {en:"think",ar:"يفكر",ex:"I think this is easy.",exAr:"أنا شايف ده ساهل."},
+  {en:"buy",ar:"يشتري",ex:"My father buys fruit.",exAr:"بابا بيشتري فاكهة."},
+  {en:"sell",ar:"يبيع",ex:"They sell bread in the shop.",exAr:"بيبيعوا عيش في الدكان."},
+  {en:"give",ar:"يدّي",ex:"Give me the pen, please.",exAr:"اديني القلم، لو سمحت."},
+  {en:"take",ar:"ياخد",ex:"Take your bag with you.",exAr:"خد شنطتك معاك."}
+ ]},
+ {n:"وصف",icon:"📏",words:[
+  {en:"long",ar:"طويل",ex:"The street is long.",exAr:"الشارع طويل."},
+  {en:"short",ar:"قصير",ex:"My hair is short.",exAr:"شعري قصير."},
+  {en:"fast",ar:"سريع",ex:"The car is very fast.",exAr:"العربية سريعة جدًا."},
+  {en:"slow",ar:"بطيء",ex:"The old bus is slow.",exAr:"الأتوبيس القديم بطيء."},
+  {en:"easy",ar:"ساهل",ex:"The test is easy.",exAr:"الامتحان ساهل."},
+  {en:"hard",ar:"صعب",ex:"This question is hard.",exAr:"السؤال ده صعب."},
+  {en:"new",ar:"جديد",ex:"I have a new book.",exAr:"عندي كتاب جديد."},
+  {en:"old",ar:"قديم",ex:"My bike is old.",exAr:"عجلتي قديمة."}
+ ]}
+]},
+{g:6,name:"سادسة ابتدائي",stage:"المرحلة الابتدائية",sets:[
+ {n:"السفر",icon:"✈",words:[
+  {en:"travel",ar:"يسافر",ex:"We travel in summer.",exAr:"بنسافر في الصيف."},
+  {en:"holiday",ar:"الأجازة",ex:"The holiday is next week.",exAr:"الأجازة الأسبوع الجاي."},
+  {en:"hotel",ar:"الأوتيل",ex:"We sleep in a hotel.",exAr:"بننام في أوتيل."},
+  {en:"beach",ar:"الشط",ex:"The beach is near the hotel.",exAr:"الشط جنب الأوتيل."},
+  {en:"luggage",ar:"الشنط",ex:"My luggage is heavy.",exAr:"شنطي تقيلة."},
+  {en:"map",ar:"الخريطة",ex:"Look at the map.",exAr:"بص على الخريطة."},
+  {en:"camera",ar:"الكاميرا",ex:"He takes photos with his camera.",exAr:"بيصوّر بالكاميرا بتاعته."},
+  {en:"passport",ar:"الباسبور",ex:"My passport is in the bag.",exAr:"الباسبور بتاعي في الشنطة."}
+ ]},
+ {n:"التكنولوجيا",icon:"💻",words:[
+  {en:"phone",ar:"الموبايل",ex:"My phone is new.",exAr:"موبايلي جديد."},
+  {en:"computer",ar:"الكمبيوتر",ex:"I do my homework on the computer.",exAr:"بعمل واجبي على الكمبيوتر."},
+  {en:"internet",ar:"النت",ex:"The internet is slow today.",exAr:"النت بطيء النهاردة."},
+  {en:"message",ar:"الرسالة",ex:"I send a message to my friend.",exAr:"ببعت رسالة لصاحبي."},
+  {en:"screen",ar:"الشاشة",ex:"The screen is big.",exAr:"الشاشة كبيرة."},
+  {en:"video",ar:"الفيديو",ex:"We watch a video in class.",exAr:"بنشوف فيديو في الحصة."},
+  {en:"password",ar:"الباسورد",ex:"Do not tell anyone your password.",exAr:"ماتقولش الباسورد لحد."},
+  {en:"email",ar:"الإيميل",ex:"I check my email every day.",exAr:"بشيّك على الإيميل كل يوم."}
+ ]},
+ {n:"الرياضة",icon:"🏆",words:[
+  {en:"football",ar:"الكورة",ex:"We play football after school.",exAr:"بنلعب كورة بعد المدرسة."},
+  {en:"game",ar:"الماتش",ex:"The game starts at five.",exAr:"الماتش بيبدأ الساعة خمسة."},
+  {en:"team",ar:"الفريق",ex:"My team has eleven players.",exAr:"فريقي فيه حداشر لاعب."},
+  {en:"win",ar:"يكسب",ex:"Our team wins every week.",exAr:"فريقنا بيكسب كل أسبوع."},
+  {en:"lose",ar:"يخسر",ex:"We do not like to lose.",exAr:"مش بنحب نخسر."},
+  {en:"player",ar:"اللاعب",ex:"The player is very fast.",exAr:"اللاعب سريع جدًا."},
+  {en:"match",ar:"المباراة",ex:"The match is on Friday.",exAr:"المباراة يوم الجمعة."},
+  {en:"hobby",ar:"الهواية",ex:"Reading is my favourite hobby.",exAr:"القراية هوايتي المفضلة."}
+ ]},
+ {n:"كلمات نافعة",icon:"💡",words:[
+  {en:"important",ar:"مهم",ex:"English is important for work.",exAr:"الإنجليزي مهم للشغل."},
+  {en:"difficult",ar:"صعب",ex:"This lesson is difficult.",exAr:"الدرس ده صعب."},
+  {en:"question",ar:"سؤال",ex:"I have a question.",exAr:"عندي سؤال."},
+  {en:"answer",ar:"الإجابة",ex:"Your answer is correct.",exAr:"إجابتك صح."},
+  {en:"idea",ar:"الفكرة",ex:"That is a good idea.",exAr:"دي فكرة حلوة."},
+  {en:"plan",ar:"الخطة",ex:"We have a plan for the trip.",exAr:"عندنا خطة للرحلة."},
+  {en:"ready",ar:"جاهز",ex:"I am ready for the test.",exAr:"أنا جاهز للامتحان."},
+  {en:"careful",ar:"حريص",ex:"Be careful on the road.",exAr:"خد بالك في الطريق."}
+ ]}
 ]}
 ];
