@@ -303,10 +303,10 @@ const WBY={};YEARS.forEach(y=>y.sets.forEach(st=>st.words.forEach(w=>{WBY[String
 function srcOf(w,k){
  const e=(typeof w==='string')?(WBY[String(w).toLowerCase()]||{en:w}):w;
  const base='g'+Y.g+'_'+String(e.en).toLowerCase().replace(/\s+/g,'_');
- return e.lp?('audio/'+k+'/'+base+'.mp3'):('audio/pri/'+base+(k==='w'?'':'_'+k)+'.mp3');
+ return e.lp?('audio/'+k+'/'+encodeURIComponent(base)+'.mp3'):('audio/pri/'+encodeURIComponent(base+(k==='w'?'':'_'+k))+'.mp3');
 }
 const wSrc=w=>srcOf(w,'w'), exSrc=w=>srcOf(w,'ex'), arSrc=w=>srcOf(w,'ar');
-const imgOf=w=>'img/'+String(w.en).toLowerCase().replace(/\s+/g,'_')+'.webp';
+const imgOf=w=>'img/'+encodeURIComponent(String(w.en).toLowerCase().replace(/\s+/g,'_'))+'.webp';
 /* ---------- شاشات ---------- */
 function show(id){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
