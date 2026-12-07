@@ -1,5 +1,5 @@
 const PREFIX='words-';
-const CACHE=PREFIX+'v3';
+const CACHE=PREFIX+'v4';
 const CORE=["./","index.html","data.js","manifest.json","icon-180.png","icon-192.png","icon-512.png",
  "fonts/cairo-arabic.woff2","fonts/cairo-latin.woff2","fonts/inter-latin.woff2","fonts/midate.ttf",
  "audio/sfx/sfx_correct.mp3","audio/sfx/sfx_wrong.mp3","audio/sfx/tryagain_soft.mp3"];
