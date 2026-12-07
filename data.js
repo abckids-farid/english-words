@@ -11,7 +11,9 @@ const YEARS=[
   {en:"pencil",ar:"القلم الرصاص",ex:"My pencil is short.",exAr:"القلم الرصاص بتاعي قصير.",lp:1},
   {en:"bag",ar:"الشنطة",ex:"My bag is heavy today.",exAr:"شنطتي تقيلة النهاردة.",lp:1},
   {en:"desk",ar:"المكتب",ex:"My desk is near the window.",exAr:"مكتبي جنب الشباك.",lp:1},
-  {en:"chair",ar:"الكرسي",ex:"Sit on the chair, please.",exAr:"اقعد على الكرسي لو سمحت.",lp:1}
+  {en:"chair",ar:"الكرسي",ex:"Sit on the chair, please.",exAr:"اقعد على الكرسي لو سمحت.",lp:1},
+  {en:"sharpener",ar:"المبراة",ex:"My sharpener is small.",exAr:"المبراة بتاعتي صغيرة."},
+  {en:"crayon",ar:"الألوان الشمع",ex:"I draw with a crayon.",exAr:"برسم بالألوان الشمع."}
  ]},
  {n:"العيلة والبيت",icon:"🏠",words:[
   {en:"mother",ar:"ماما / الأم",ex:"My mother cooks very well.",exAr:"ماما بتطبخ حلو أوي.",lp:1},
@@ -21,7 +23,9 @@ const YEARS=[
   {en:"house",ar:"البيت",ex:"Our house is big.",exAr:"بيتنا كبير.",lp:1},
   {en:"door",ar:"الباب",ex:"Please close the door.",exAr:"اقفل الباب لو سمحت.",lp:1},
   {en:"window",ar:"الشباك",ex:"Open the window, please.",exAr:"افتح الشباك لو سمحت.",lp:1},
-  {en:"bed",ar:"السرير",ex:"I sleep in my bed.",exAr:"أنا بنام على سريري.",lp:1}
+  {en:"bed",ar:"السرير",ex:"I sleep in my bed.",exAr:"أنا بنام على سريري.",lp:1},
+  {en:"grandma",ar:"التيتة",ex:"My grandma makes cake.",exAr:"تيتتي بتعمل كيك."},
+  {en:"grandpa",ar:"الجد",ex:"My grandpa tells stories.",exAr:"جدي بيحكي حكايات."}
  ]},
  {n:"الحيوانات",icon:"🐈",words:[
   {en:"cat",ar:"القطة",ex:"The cat is under the table.",exAr:"القطة تحت الترابيزة.",lp:1},
@@ -31,7 +35,9 @@ const YEARS=[
   {en:"cow",ar:"البقرة",ex:"The cow gives us milk.",exAr:"البقرة بتدينا لبن.",lp:1},
   {en:"duck",ar:"البطة",ex:"The duck can swim.",exAr:"البطة بتعرف تعوم.",lp:1},
   {en:"horse",ar:"الحصان",ex:"The horse runs fast.",exAr:"الحصان بيجري بسرعة.",lp:1},
-  {en:"rabbit",ar:"الأرنب",ex:"The rabbit likes carrots.",exAr:"الأرنب بيحب الجزر.",lp:1}
+  {en:"rabbit",ar:"الأرنب",ex:"The rabbit likes carrots.",exAr:"الأرنب بيحب الجزر.",lp:1},
+  {en:"goat",ar:"العنزة",ex:"The goat eats grass.",exAr:"العنزة بتاكل حشيش."},
+  {en:"hen",ar:"الفرخة",ex:"The hen has three eggs.",exAr:"الفرخة عندها تلات بيضات."}
  ]},
  {n:"جسمي",icon:"🧍",words:[
   {en:"hand",ar:"اليد",ex:"My hands are clean.",exAr:"إيديا نضيفة."},
@@ -41,7 +47,81 @@ const YEARS=[
   {en:"nose",ar:"المناخير",ex:"My nose is small.",exAr:"مناخيري صغيرة."},
   {en:"mouth",ar:"البق",ex:"Open your mouth, please.",exAr:"افتح بقك، لو سمحت."},
   {en:"foot",ar:"الرجل",ex:"My foot is cold.",exAr:"رجلي ساقعة."},
-  {en:"hair",ar:"الشعر",ex:"Her hair is long.",exAr:"شعرها طويل."}
+  {en:"hair",ar:"الشعر",ex:"Her hair is long.",exAr:"شعرها طويل."},
+  {en:"leg",ar:"الرجل",ex:"My leg is strong.",exAr:"رجلي قوية."},
+  {en:"finger",ar:"الصباع",ex:"I have ten fingers.",exAr:"عندي عشر صوابع."}
+ ]},
+ {n:"ألوان",icon:"🎨",words:[
+  {en:"red",ar:"أحمر",ex:"The apple is red.",exAr:"التفاحة حمرا."},
+  {en:"blue",ar:"أزرق",ex:"The sky is blue.",exAr:"السما زرقا."},
+  {en:"green",ar:"أخضر",ex:"The leaf is green.",exAr:"الورقة خضرا."},
+  {en:"yellow",ar:"أصفر",ex:"The sun is yellow.",exAr:"الشمس صفرا."},
+  {en:"black",ar:"أسود",ex:"My cat is black.",exAr:"قطتي سودا."},
+  {en:"white",ar:"أبيض",ex:"The milk is white.",exAr:"اللبن أبيض."},
+  {en:"orange",ar:"برتقاني",ex:"My ball is orange.",exAr:"الكورة بتاعتي برتقاني."},
+  {en:"brown",ar:"بني",ex:"The door is brown.",exAr:"الباب لونه بني."},
+  {en:"pink",ar:"بمبي",ex:"Her dress is pink.",exAr:"الفستان بتاعها بمبي."},
+  {en:"purple",ar:"موف",ex:"I like the purple pen.",exAr:"أنا بحب القلم الموف."}
+ ]},
+ {n:"أرقام",icon:"🔢",words:[
+  {en:"one",ar:"واحد",ex:"I have one book.",exAr:"عندي كتاب واحد."},
+  {en:"two",ar:"اتنين",ex:"I have two hands.",exAr:"عندي إيدين."},
+  {en:"three",ar:"تلاتة",ex:"There are three cats.",exAr:"فيه تلات قطط."},
+  {en:"four",ar:"أربعة",ex:"The table has four legs.",exAr:"الترابيزة ليها أربع رجلين."},
+  {en:"five",ar:"خمسة",ex:"I am five years old.",exAr:"عندي خمس سنين."},
+  {en:"six",ar:"ستة",ex:"There are six eggs.",exAr:"فيه ست بيضات."},
+  {en:"seven",ar:"سبعة",ex:"A week has seven days.",exAr:"الأسبوع فيه سبع أيام."},
+  {en:"eight",ar:"تمانية",ex:"The spider has eight legs.",exAr:"العنكبوت عنده تمانية رجلين."},
+  {en:"nine",ar:"تسعة",ex:"Nine boys are playing.",exAr:"تسع ولاد بيلعبوا."},
+  {en:"ten",ar:"عشرة",ex:"I have ten fingers.",exAr:"عندي عشر صوابع."}
+ ]},
+ {n:"أكل بسيط",icon:"🍽",words:[
+  {en:"butter",ar:"الزبدة",ex:"I put butter on my bread.",exAr:"بحط زبدة على عيشي."},
+  {en:"jam",ar:"المربى",ex:"I like jam with bread.",exAr:"بحب المربى مع العيش."},
+  {en:"meat",ar:"اللحمة",ex:"We eat meat on Friday.",exAr:"بنأكل لحمة يوم الجمعة."},
+  {en:"chicken",ar:"الفراخ",ex:"My mother cooks chicken.",exAr:"أمي بتطبخ فراخ."},
+  {en:"candy",ar:"الحلاوة",ex:"Do not eat too much candy.",exAr:"متاكلش حلاوة كتير."},
+  {en:"biscuit",ar:"البسكوت",ex:"I eat a biscuit with tea.",exAr:"بأكل بسكوت مع الشاي."},
+  {en:"chocolate",ar:"الشوكولاتة",ex:"I love chocolate.",exAr:"أنا بحب الشوكولاتة."},
+  {en:"cheese",ar:"الجبنة",ex:"I like cheese a lot.",exAr:"أنا بحب الجبنة جدًا."},
+  {en:"yogurt",ar:"الزبادي",ex:"I eat yogurt in the morning.",exAr:"بأكل زبادي الصبح."},
+  {en:"juice",ar:"العصير",ex:"I drink orange juice.",exAr:"بشرب عصير برتقان."}
+ ]},
+ {n:"حاجات في البيت",icon:"🪑",words:[
+  {en:"drawer",ar:"الدرج",ex:"My socks are in the drawer.",exAr:"شراباتي في الدرج."},
+  {en:"cup",ar:"الكوباية",ex:"My cup is empty.",exAr:"الكوباية بتاعتي فاضية."},
+  {en:"switch",ar:"مفتاح الكهربا",ex:"Turn off the switch.",exAr:"اقفل مفتاح الكهربا."},
+  {en:"lock",ar:"القفل",ex:"The lock is on the door.",exAr:"القفل على الباب."},
+  {en:"jar",ar:"البرطمان",ex:"The honey is in the jar.",exAr:"العسل في البرطمان."},
+  {en:"fan",ar:"المروحة",ex:"The fan is on.",exAr:"المروحة شغالة."},
+  {en:"picture",ar:"الصورة",ex:"This is a picture of my family.",exAr:"دي صورة عيلتي."},
+  {en:"soap",ar:"الصابونة",ex:"Wash your hands with soap.",exAr:"اغسل إيديك بالصابونة."},
+  {en:"brush",ar:"الفرشة",ex:"I brush my hair.",exAr:"بمشط شعري بالفرشة."},
+  {en:"mat",ar:"السجادة",ex:"Sit on the mat.",exAr:"اقعد على السجادة."}
+ ]},
+ {n:"حيوانات تانية",icon:"🐘",words:[
+  {en:"lion",ar:"الأسد",ex:"The lion is big.",exAr:"الأسد كبير."},
+  {en:"monkey",ar:"القرد",ex:"The monkey is funny.",exAr:"القرد مضحك."},
+  {en:"sheep",ar:"الخروف",ex:"The sheep is white.",exAr:"الخروف أبيض."},
+  {en:"frog",ar:"الضفدعة",ex:"The frog can jump.",exAr:"الضفدعة بتعرف تنط."},
+  {en:"bee",ar:"النحلة",ex:"The bee makes honey.",exAr:"النحلة بتعمل عسل."},
+  {en:"ant",ar:"النملة",ex:"The ant is small.",exAr:"النملة صغيرة."},
+  {en:"lantern",ar:"الفانوس",ex:"The lantern is bright.",exAr:"الفانوس منوّر."},
+  {en:"snake",ar:"التعبان",ex:"The snake is long.",exAr:"التعبان طويل."},
+  {en:"bear",ar:"الدب",ex:"The bear sleeps in winter.",exAr:"الدب بينام في الشتا."},
+  {en:"elephant",ar:"الفيل",ex:"The elephant has a big nose.",exAr:"الفيل عنده مناخير كبيرة."}
+ ]},
+ {n:"كلمات أولى",icon:"✨",words:[
+  {en:"yes",ar:"أيوه",ex:"Yes, I can help you.",exAr:"أيوه، أقدر أساعدك."},
+  {en:"no",ar:"لأ",ex:"No, I am not tired.",exAr:"لأ، أنا مش تعبان."},
+  {en:"please",ar:"لو سمحت",ex:"Sit down, please.",exAr:"اقعد، لو سمحت."},
+  {en:"hello",ar:"أهلاً",ex:"Hello, my friend!",exAr:"أهلاً يا صاحبي!"},
+  {en:"bye",ar:"سلام",ex:"Bye, see you tomorrow.",exAr:"سلام، أشوفك بكرة."},
+  {en:"tall",ar:"طويل",ex:"My father is tall.",exAr:"أبويا طويل."},
+  {en:"thin",ar:"رقيق",ex:"The book is thin.",exAr:"الكتاب رقيق."},
+  {en:"noisy",ar:"بيزعّق",ex:"The class is noisy today.",exAr:"الفصل بيزعّق النهاردة."},
+  {en:"angry",ar:"متضايق",ex:"My brother is angry.",exAr:"أخويا متضايق."},
+  {en:"cool",ar:"ساقع شوية",ex:"The water is cool.",exAr:"المية ساقعة شوية."}
  ]}
 ]},
 {g:2,name:"تانية ابتدائي",stage:"المرحلة الابتدائية",sets:[
@@ -53,7 +133,9 @@ const YEARS=[
   {en:"rice",ar:"الرز",ex:"We eat rice for lunch.",exAr:"بنتغدى رز."},
   {en:"apple",ar:"التفاحة",ex:"This apple is red.",exAr:"التفاحة دي حمرا."},
   {en:"banana",ar:"الموزة",ex:"The banana is sweet.",exAr:"الموزة حلوة."},
-  {en:"cake",ar:"الكيكة",ex:"My mother makes a cake.",exAr:"أمي بتعمل كيكة."}
+  {en:"cake",ar:"الكيكة",ex:"My mother makes a cake.",exAr:"أمي بتعمل كيكة."},
+  {en:"soup",ar:"الشوربة",ex:"The soup is hot.",exAr:"الشوربة سخنة."},
+  {en:"salad",ar:"السلطة",ex:"I eat salad with lunch.",exAr:"بأكل سلطة مع الغدا."}
  ]},
  {n:"الهدوم",icon:"👕",words:[
   {en:"shirt",ar:"القميص",ex:"My shirt is blue.",exAr:"قميصي أزرق."},
@@ -63,7 +145,9 @@ const YEARS=[
   {en:"dress",ar:"الفستان",ex:"Her dress is pretty.",exAr:"فستانها حلو."},
   {en:"trousers",ar:"البنطلون",ex:"My trousers are long.",exAr:"البنطلون بتاعي طويل."},
   {en:"jacket",ar:"الجاكيت",ex:"I wear a jacket in winter.",exAr:"بلبس جاكيت في الشتا."},
-  {en:"coat",ar:"البالطو",ex:"The coat is warm.",exAr:"البالطو دافي."}
+  {en:"coat",ar:"البالطو",ex:"The coat is warm.",exAr:"البالطو دافي."},
+  {en:"sweater",ar:"البلوفر",ex:"My sweater is warm.",exAr:"البلوفر بتاعي دافي."},
+  {en:"socks",ar:"الشرابات",ex:"My socks are white.",exAr:"شراباتي بيضا."}
  ]},
  {n:"أوضة البيت",icon:"🛋",words:[
   {en:"room",ar:"الأوضة",ex:"My room is clean.",exAr:"أوضتي نضيفة."},
@@ -73,7 +157,9 @@ const YEARS=[
   {en:"key",ar:"المفتاح",ex:"This is my house key.",exAr:"ده مفتاح بيتنا."},
   {en:"lamp",ar:"اللمبة",ex:"Turn on the lamp.",exAr:"ولّع اللمبة."},
   {en:"wall",ar:"الحيطة",ex:"The picture is on the wall.",exAr:"الصورة على الحيطة."},
-  {en:"floor",ar:"الأرضية",ex:"The floor is cold.",exAr:"الأرضية ساقعة."}
+  {en:"floor",ar:"الأرضية",ex:"The floor is cold.",exAr:"الأرضية ساقعة."},
+  {en:"pillow",ar:"المخدة",ex:"My pillow is soft.",exAr:"المخدة بتاعتي طرية."},
+  {en:"shelf",ar:"الرف",ex:"The books are on the shelf.",exAr:"الكتب على الرف."}
  ]},
  {n:"لعب وأفعال",icon:"⚽",words:[
   {en:"ball",ar:"الكورة",ex:"I play with the ball.",exAr:"بلعب بالكورة."},
@@ -83,7 +169,81 @@ const YEARS=[
   {en:"play",ar:"يلعب",ex:"We play in the park.",exAr:"بنلعب في الجنينة."},
   {en:"run",ar:"يجري",ex:"I run very fast.",exAr:"بجري بسرعة."},
   {en:"jump",ar:"ينط",ex:"The cat can jump.",exAr:"القطة بتعرف تنط."},
-  {en:"swim",ar:"يعوم",ex:"Fish swim in water.",exAr:"السمك بيعوم في الميّة."}
+  {en:"swim",ar:"يعوم",ex:"Fish swim in water.",exAr:"السمك بيعوم في الميّة."},
+  {en:"hop",ar:"ينطط",ex:"The frog can hop.",exAr:"الضفدعة بتعرف تنطط."},
+  {en:"clap",ar:"يسقف",ex:"We clap for the singer.",exAr:"بنسقف للمغني."}
+ ]},
+ {n:"فاكهة وخضار",icon:"🥕",words:[
+  {en:"tomato",ar:"الطماطم",ex:"I like tomato salad.",exAr:"بحب سلطة الطماطم."},
+  {en:"potato",ar:"البطاطس",ex:"We eat potato chips.",exAr:"بنأكل شيبسي بطاطس."},
+  {en:"carrot",ar:"الجزر",ex:"The rabbit eats a carrot.",exAr:"الأرنب بيأكل جزر."},
+  {en:"onion",ar:"البصل",ex:"The onion makes me cry.",exAr:"البصل بيخليني أعيط."},
+  {en:"grapes",ar:"العنب",ex:"The grapes are sweet.",exAr:"العنب حلو."},
+  {en:"lemon",ar:"الليمون",ex:"I put lemon in my tea.",exAr:"بحط ليمون في الشاي."},
+  {en:"mango",ar:"المانجة",ex:"The mango is yellow.",exAr:"المانجة صفرا."},
+  {en:"watermelon",ar:"البطيخ",ex:"Watermelon is good in summer.",exAr:"البطيخ حلو في الصيف."},
+  {en:"cucumber",ar:"الخيار",ex:"I eat cucumber with bread.",exAr:"بأكل خيار مع العيش."},
+  {en:"strawberry",ar:"الفراولة",ex:"I like strawberry juice.",exAr:"بحب عصير الفراولة."}
+ ]},
+ {n:"المطبخ",icon:"🍳",words:[
+  {en:"knife",ar:"السكينة",ex:"Be careful with the knife.",exAr:"خد بالك من السكينة."},
+  {en:"bottle",ar:"الإزازة",ex:"The bottle is full of water.",exAr:"الإزازة مليانة مية."},
+  {en:"tea",ar:"الشاي",ex:"My father drinks tea.",exAr:"أبويا بيشرب شاي."},
+  {en:"sugar",ar:"السكر",ex:"I put sugar in my tea.",exAr:"بحط سكر في الشاي."},
+  {en:"salt",ar:"الملح",ex:"The food needs salt.",exAr:"الأكل محتاج ملح."},
+  {en:"oil",ar:"الزيت",ex:"We cook with oil.",exAr:"بنطبخ بالزيت."},
+  {en:"honey",ar:"العسل",ex:"I like honey with bread.",exAr:"بحب العسل مع العيش."},
+  {en:"pan",ar:"الطاسة",ex:"The egg is in the pan.",exAr:"البيضة في الطاسة."},
+  {en:"kettle",ar:"البراد",ex:"The kettle is hot.",exAr:"البراد سخن."},
+  {en:"glass",ar:"الكوباية الزجاج",ex:"I drink water from a glass.",exAr:"بشرب مية من كوباية زجاج."}
+ ]},
+ {n:"هدوم وتوابع",icon:"🧣",words:[
+  {en:"cap",ar:"الكاب",ex:"My cap is blue.",exAr:"الكاب بتاعي أزرق."},
+  {en:"scarf",ar:"الفوطة الحمام",ex:"She wears a scarf in winter.",exAr:"هي بتلبس فوطة في الشتا."},
+  {en:"gloves",ar:"الجوانتي",ex:"My gloves keep me warm.",exAr:"الجوانتي بيدفيني."},
+  {en:"belt",ar:"الحزام",ex:"My belt is black.",exAr:"الحزام بتاعي أسود."},
+  {en:"shorts",ar:"الشورت",ex:"I wear shorts in summer.",exAr:"بلبس شورت في الصيف."},
+  {en:"boots",ar:"الجزمة الطويلة",ex:"My boots are new.",exAr:"الجزمة الطويلة بتاعتي جديدة."},
+  {en:"ring",ar:"الخاتم",ex:"My mother has a ring.",exAr:"أمي عندها خاتم."},
+  {en:"watch",ar:"الساعة اليد",ex:"My watch is small.",exAr:"الساعة بتاعتي صغيرة."},
+  {en:"glasses",ar:"النضارة",ex:"My father wears glasses.",exAr:"أبويا بيلبس نضارة."},
+  {en:"umbrella",ar:"الشمسية",ex:"Take the umbrella, it is raining.",exAr:"خد الشمسية، الدنيا بتمطر."}
+ ]},
+ {n:"لعب",icon:"🧸",words:[
+  {en:"teddy",ar:"الدبدوب",ex:"I sleep with my teddy.",exAr:"بنام مع الدبدوب بتاعي."},
+  {en:"kite",ar:"الطيرة",ex:"We fly a kite in the park.",exAr:"بنطيّر طيرة في الجنينة."},
+  {en:"drum",ar:"الطبل",ex:"He plays the drum.",exAr:"هو بيدق الطبل."},
+  {en:"puzzle",ar:"البازل",ex:"I like this puzzle.",exAr:"بحب البازل ده."},
+  {en:"balloon",ar:"البالونة",ex:"The balloon is red.",exAr:"البالونة حمرا."},
+  {en:"swing",ar:"المرجيحة",ex:"I play on the swing.",exAr:"بلعب على المرجيحة."},
+  {en:"slide",ar:"الزحليقة",ex:"The slide is fun.",exAr:"الزحليقة حلوة."},
+  {en:"robot",ar:"الروبوت",ex:"My robot can walk.",exAr:"الروبوت بتاعي بيمشي."},
+  {en:"marble",ar:"البلية",ex:"I have five marbles.",exAr:"عندي خمس بلي."},
+  {en:"dice",ar:"الزهر",ex:"We play with dice.",exAr:"بنلعب بالزهر."}
+ ]},
+ {n:"في البيت",icon:"🏡",words:[
+  {en:"balcony",ar:"البلكونة",ex:"We sit on the balcony.",exAr:"بنقعد في البلكونة."},
+  {en:"bathroom",ar:"الحمام",ex:"The bathroom is clean.",exAr:"الحمام نضيف."},
+  {en:"garden",ar:"الجنينة",ex:"We play in the garden.",exAr:"بنلعب في الجنينة."},
+  {en:"stairs",ar:"السلم",ex:"I go up the stairs.",exAr:"بطلع السلم."},
+  {en:"roof",ar:"السطح",ex:"The cat is on the roof.",exAr:"القطة على السطح."},
+  {en:"ceiling",ar:"السقف",ex:"The lamp is on the ceiling.",exAr:"اللمبة في السقف."},
+  {en:"corner",ar:"الركنة",ex:"The chair is in the corner.",exAr:"الكرسي في الركنة."},
+  {en:"gate",ar:"البوابة",ex:"Close the gate, please.",exAr:"اقفل البوابة، لو سمحت."},
+  {en:"bin",ar:"سلة الزبالة",ex:"Put the paper in the bin.",exAr:"حط الورق في سلة الزبالة."},
+  {en:"basket",ar:"السلة",ex:"The fruit is in the basket.",exAr:"الفاكهة في السلة."}
+ ]},
+ {n:"أفعال كل يوم",icon:"🧼",words:[
+  {en:"dry",ar:"ينشف",ex:"Dry your hands, please.",exAr:"نشّف إيديك، لو سمحت."},
+  {en:"wear",ar:"يلبس",ex:"I wear my shoes.",exAr:"بلبس جزماي."},
+  {en:"relax",ar:"يرتاح",ex:"I relax at home.",exAr:"برتاح في البيت."},
+  {en:"wake",ar:"يصحى",ex:"I wake up early.",exAr:"بصحى بدري."},
+  {en:"bake",ar:"يعمل في الفرن",ex:"My mother bakes a cake.",exAr:"أمي بتعمل كيك في الفرن."},
+  {en:"tidy",ar:"يرتب",ex:"I tidy my room.",exAr:"برتب أوضتي."},
+  {en:"hold",ar:"يمسك",ex:"Hold my hand, please.",exAr:"امسك إيدي، لو سمحت."},
+  {en:"knock",ar:"يخبط",ex:"Knock on the door.",exAr:"خبّط على الباب."},
+  {en:"smile",ar:"يبتسم",ex:"Smile for the photo.",exAr:"ابتسم للصورة."},
+  {en:"paint",ar:"يلوّن",ex:"I paint a flower.",exAr:"بلوّن زهرة."}
  ]}
 ]},
 {g:3,name:"تالتة ابتدائي",stage:"المرحلة الابتدائية",sets:[
@@ -95,7 +255,9 @@ const YEARS=[
   {en:"morning",ar:"الصبح",ex:"I wake up in the morning.",exAr:"بصحى الصبح."},
   {en:"night",ar:"الليل",ex:"We sleep at night.",exAr:"بنام بالليل."},
   {en:"clock",ar:"الساعة",ex:"The clock is on the wall.",exAr:"الساعة على الحيطة."},
-  {en:"time",ar:"الوقت",ex:"It is time for school.",exAr:"ده وقت المدرسة."}
+  {en:"time",ar:"الوقت",ex:"It is time for school.",exAr:"ده وقت المدرسة."},
+  {en:"minute",ar:"الدقيقة",ex:"Wait one minute, please.",exAr:"استنى دقيقة، لو سمحت."},
+  {en:"hour",ar:"الساعة (مدة)",ex:"I study for one hour.",exAr:"بذاكر لمدة ساعة."}
  ]},
  {n:"الجو والفصول",icon:"☀",words:[
   {en:"sun",ar:"الشمس",ex:"The sun is very hot.",exAr:"الشمس حر جدًا."},
@@ -105,7 +267,9 @@ const YEARS=[
   {en:"hot",ar:"حر",ex:"It is hot in summer.",exAr:"الجو حر في الصيف."},
   {en:"cold",ar:"ساقع",ex:"The water is cold.",exAr:"الميّة ساقعة."},
   {en:"summer",ar:"الصيف",ex:"We swim in summer.",exAr:"بنعوم في الصيف."},
-  {en:"winter",ar:"الشتا",ex:"Winter is cold.",exAr:"الشتا برد."}
+  {en:"winter",ar:"الشتا",ex:"Winter is cold.",exAr:"الشتا برد."},
+  {en:"rainbow",ar:"قوس قزح",ex:"Look at the rainbow.",exAr:"بص على قوس قزح."},
+  {en:"fog",ar:"الشبورة",ex:"There is fog today.",exAr:"فيه شبورة النهاردة."}
  ]},
  {n:"أماكن في البلد",icon:"🏙",words:[
   {en:"shop",ar:"الدكان",ex:"The shop is near my house.",exAr:"الدكان جنب بيتنا."},
@@ -115,7 +279,9 @@ const YEARS=[
   {en:"hospital",ar:"المستشفى",ex:"The doctor works in the hospital.",exAr:"الدكتور بيشتغل في المستشفى."},
   {en:"bus",ar:"الأتوبيس",ex:"I go to school by bus.",exAr:"بروح المدرسة بالأتوبيس."},
   {en:"car",ar:"العربية",ex:"My father has a car.",exAr:"بابا عنده عربية."},
-  {en:"farm",ar:"المزرعة",ex:"The farmer works on the farm.",exAr:"الفلاح بيشتغل في المزرعة."}
+  {en:"farm",ar:"المزرعة",ex:"The farmer works on the farm.",exAr:"الفلاح بيشتغل في المزرعة."},
+  {en:"yard",ar:"الفناء",ex:"We play in the yard.",exAr:"بنلعب في الفناء."},
+  {en:"mall",ar:"المول",ex:"We go to the mall.",exAr:"بنروح المول."}
  ]},
  {n:"أفعال كل يوم",icon:"✍",words:[
   {en:"eat",ar:"ياكل",ex:"I eat lunch at two.",exAr:"بتغدى الساعة اتنين."},
@@ -125,7 +291,81 @@ const YEARS=[
   {en:"write",ar:"يكتب",ex:"I write my name.",exAr:"بكتب اسمي."},
   {en:"wash",ar:"يغسل",ex:"Wash your face.",exAr:"اغسل وشك."},
   {en:"open",ar:"يفتح",ex:"Open the door, please.",exAr:"افتح الباب، لو سمحت."},
-  {en:"close",ar:"يقفل",ex:"Close the window, please.",exAr:"اقفل الشباك، لو سمحت."}
+  {en:"close",ar:"يقفل",ex:"Close the window, please.",exAr:"اقفل الشباك، لو سمحت."},
+  {en:"study",ar:"يذاكر",ex:"I study English every day.",exAr:"بذاكر إنجليزي كل يوم."},
+  {en:"practice",ar:"يتدرب",ex:"I practice the piano.",exAr:"بتدرب على البيانو."}
+ ]},
+ {n:"أيام الأسبوع",icon:"📅",words:[
+  {en:"Monday",ar:"الاثنين",ex:"We go to school on Monday.",exAr:"بنروح المدرسة يوم الاثنين."},
+  {en:"Tuesday",ar:"الثلاث",ex:"My lesson is on Tuesday.",exAr:"دروسي يوم الثلاث."},
+  {en:"Wednesday",ar:"الأربع",ex:"We have sports on Wednesday.",exAr:"عندنا رياضة يوم الأربع."},
+  {en:"Thursday",ar:"الخميس",ex:"Thursday is my favourite day.",exAr:"الخميس يومي المفضل."},
+  {en:"Friday",ar:"الجمعة",ex:"We visit grandma on Friday.",exAr:"بنزور تيتة يوم الجمعة."},
+  {en:"Saturday",ar:"السبت",ex:"I play football on Saturday.",exAr:"بلعب كورة يوم السبت."},
+  {en:"Sunday",ar:"الحد",ex:"We rest on Sunday.",exAr:"بنستريح يوم الحد."},
+  {en:"evening",ar:"بالليل بدري",ex:"We study in the evening.",exAr:"بنذاكر في المسا."},
+  {en:"date",ar:"التاريخ",ex:"What is the date today?",exAr:"إيه تاريخ النهاردة؟"},
+  {en:"birthday",ar:"عيد الميلاد",ex:"My birthday is in May.",exAr:"عيد ميلادي في مايو."}
+ ]},
+ {n:"الطقس",icon:"🌧",words:[
+  {en:"wet",ar:"مبلول",ex:"My shoes are wet.",exAr:"جزمتي مبلولة."},
+  {en:"snow",ar:"التلج",ex:"Snow is white and cold.",exAr:"التلج أبيض وبارد."},
+  {en:"candle",ar:"الشمعة",ex:"The candle is on the table.",exAr:"الشمعة على الترابيزة."},
+  {en:"windy",ar:"فيه هوا",ex:"It is windy today.",exAr:"فيه هوا النهاردة."},
+  {en:"cloudy",ar:"مغيم",ex:"The sky is cloudy.",exAr:"السما مغيمة."},
+  {en:"rainy",ar:"بتمطر",ex:"It is a rainy day.",exAr:"النهاردة يوم مطير."},
+  {en:"sunny",ar:"مشمس",ex:"Today is a sunny day.",exAr:"النهاردة يوم مشمس."},
+  {en:"snowy",ar:"مثلج",ex:"It is snowy today.",exAr:"النهاردة يوم مثلج."},
+  {en:"warm",ar:"دافي",ex:"My jacket is warm.",exAr:"الجاكيت بتاعي دافي."},
+  {en:"storm",ar:"العاصفة",ex:"The storm is coming.",exAr:"العاصفة جاية."}
+ ]},
+ {n:"في المدينة",icon:"🏙",words:[
+  {en:"sidewalk",ar:"الرصيف",ex:"We walk on the sidewalk.",exAr:"بنمشي على الرصيف."},
+  {en:"path",ar:"الممشى",ex:"This path is short.",exAr:"الممشى ده قصير."},
+  {en:"grocery",ar:"البقالة",ex:"We buy from the grocery.",exAr:"بنشتري من البقالة."},
+  {en:"mosque",ar:"الجامع",ex:"We pray in the mosque.",exAr:"بنصلي في الجامع."},
+  {en:"clinic",ar:"العيادة",ex:"The clinic is open.",exAr:"العيادة مفتوحة."},
+  {en:"theatre",ar:"المسرح",ex:"We watch a play at the theatre.",exAr:"بنشوف مسرحية في المسرح."},
+  {en:"van",ar:"الفان",ex:"The van is white.",exAr:"الفان أبيض."},
+  {en:"square",ar:"الميدان",ex:"The square is very big.",exAr:"الميدان كبير جدًا."},
+  {en:"cafe",ar:"القهوة",ex:"My father drinks tea in the cafe.",exAr:"أبويا بيشرب شاي في القهوة."},
+  {en:"bookshop",ar:"مكتبة الكتب",ex:"I buy a book from the bookshop.",exAr:"بشتري كتاب من مكتبة الكتب."}
+ ]},
+ {n:"المدرسة",icon:"✏",words:[
+  {en:"class",ar:"الفصل",ex:"My class is on the first floor.",exAr:"فصلي في الدور الأول."},
+  {en:"bell",ar:"الجرس",ex:"The bell rings.",exAr:"الجرس بيدق."},
+  {en:"globe",ar:"الكورة الأرضية",ex:"The globe is round.",exAr:"الكورة الأرضية مدورة."},
+  {en:"paper",ar:"الورق",ex:"Give me a paper, please.",exAr:"اديني ورقة، لو سمحت."},
+  {en:"glue",ar:"الصمغ",ex:"I stick the paper with glue.",exAr:"بلزق الورق بالصمغ."},
+  {en:"scissors",ar:"المقص",ex:"Cut the paper with scissors.",exAr:"اقطع الورق بالمقص."},
+  {en:"chalk",ar:"الطباشير",ex:"The teacher holds the chalk.",exAr:"المستر ماسك الطباشير."},
+  {en:"test",ar:"الاختبار",ex:"The test is easy.",exAr:"الاختبار ساهل."},
+  {en:"grade",ar:"الدرجة",ex:"I got a good grade.",exAr:"جبت درجة حلوة."},
+  {en:"letter",ar:"الحرف",ex:"The letter A is first.",exAr:"حرف الـ A هو الأول."}
+ ]},
+ {n:"الطبيعة",icon:"🌿",words:[
+  {en:"bush",ar:"الشجيرة",ex:"The cat hides in the bush.",exAr:"القطة بتستخبى في الشجيرة."},
+  {en:"rose",ar:"الوردة",ex:"The rose is red.",exAr:"الوردة حمرا."},
+  {en:"soil",ar:"التراب",ex:"The plant is in the soil.",exAr:"النبتة في التراب."},
+  {en:"leaf",ar:"الورقة",ex:"The leaf is green.",exAr:"الورقة خضرا."},
+  {en:"plant",ar:"النبتة",ex:"The plant is small.",exAr:"النبتة صغيرة."},
+  {en:"rock",ar:"الصخرة",ex:"The rock is heavy.",exAr:"الصخرة تقيلة."},
+  {en:"hill",ar:"التل",ex:"We climb the hill.",exAr:"بنطلع التل."},
+  {en:"sand",ar:"الرمل",ex:"The children play with sand.",exAr:"العيال بيلعبوا بالرمل."},
+  {en:"spider",ar:"العنكبوت",ex:"The spider has eight legs.",exAr:"العنكبوت عنده تمانية رجلين."},
+  {en:"nest",ar:"العش",ex:"The bird is in its nest.",exAr:"العصفورة في عشها."}
+ ]},
+ {n:"أفعال الحركة",icon:"🏃",words:[
+  {en:"skip",ar:"ينطط بالحبل",ex:"We skip in the playground.",exAr:"بننطط بالحبل في الملعب."},
+  {en:"walk",ar:"يمشي",ex:"We walk to school.",exAr:"بنمشي للمدرسة."},
+  {en:"dive",ar:"يغطس",ex:"I dive in the pool.",exAr:"بغطس في البيسين."},
+  {en:"fall",ar:"يقع",ex:"Do not fall down.",exAr:"ماتقعش."},
+  {en:"fly",ar:"يطير",ex:"Birds fly in the sky.",exAr:"العصافير بتطير في السما."},
+  {en:"ride",ar:"يركب",ex:"I ride my bike.",exAr:"بركب العجلة."},
+  {en:"hit",ar:"يضرب",ex:"Hit the ball hard.",exAr:"اضرب الكورة بقوة."},
+  {en:"kick",ar:"يشوط",ex:"Kick the ball hard.",exAr:"اشوط الكورة بقوة."},
+  {en:"sit",ar:"يقعد",ex:"Sit on the chair.",exAr:"اقعد على الكرسي."},
+  {en:"stand",ar:"يقف",ex:"Stand next to me.",exAr:"قف جنبي."}
  ]}
 ]},
 {g:4,name:"رابعة ابتدائي",stage:"المرحلة الابتدائية",sets:[
@@ -137,7 +377,9 @@ const YEARS=[
   {en:"engineer",ar:"المهندس",ex:"My father is an engineer.",exAr:"بابا مهندس."},
   {en:"police",ar:"الشرطي",ex:"The police officer helps us.",exAr:"الشرطي بيساعدنا."},
   {en:"cook",ar:"الطباخ",ex:"The cook makes good food.",exAr:"الطباخ بيعمل أكل حلو."},
-  {en:"seller",ar:"البياع",ex:"The seller works in a shop.",exAr:"البياع بيشتغل في دكان."}
+  {en:"seller",ar:"البياع",ex:"The seller works in a shop.",exAr:"البياع بيشتغل في دكان."},
+  {en:"fisherman",ar:"الصياد",ex:"The fisherman catches fish.",exAr:"الصياد بيمسك سمك."},
+  {en:"mechanic",ar:"الميكانيكي",ex:"The mechanic fixes cars.",exAr:"الميكانيكي بيصلح عربيات."}
  ]},
  {n:"المواصلات",icon:"🚌",words:[
   {en:"train",ar:"القطر",ex:"The train is fast.",exAr:"القطر سريع."},
@@ -147,7 +389,9 @@ const YEARS=[
   {en:"road",ar:"الطريق",ex:"The road is long.",exAr:"الطريق طويل."},
   {en:"ticket",ar:"التذكرة",ex:"I have a train ticket.",exAr:"عندي تذكرة قطر."},
   {en:"station",ar:"المحطة",ex:"The bus stops at the station.",exAr:"الأتوبيس بيقف في المحطة."},
-  {en:"airport",ar:"المطار",ex:"The plane is at the airport.",exAr:"الطيارة في المطار."}
+  {en:"airport",ar:"المطار",ex:"The plane is at the airport.",exAr:"الطيارة في المطار."},
+  {en:"lorry",ar:"اللوري",ex:"The lorry is heavy.",exAr:"اللوري تقيل."},
+  {en:"coach",ar:"أتوبيس السفر",ex:"The coach goes to Cairo.",exAr:"أتوبيس السفر بيروح القاهرة."}
  ]},
  {n:"مواد دراسية",icon:"📚",words:[
   {en:"English",ar:"الإنجليزي",ex:"I like English very much.",exAr:"أنا بحب الإنجليزي جدًا."},
@@ -157,7 +401,9 @@ const YEARS=[
   {en:"history",ar:"التاريخ",ex:"History is interesting.",exAr:"التاريخ مشوّق."},
   {en:"art",ar:"الرسم",ex:"I draw in the art class.",exAr:"برسم في حصة الرسم."},
   {en:"music",ar:"الموسيقى",ex:"She likes music.",exAr:"هي بتحب الموسيقى."},
-  {en:"sport",ar:"الرياضة",ex:"We play sport at school.",exAr:"بنلعب رياضة في المدرسة."}
+  {en:"sport",ar:"الرياضة",ex:"We play sport at school.",exAr:"بنلعب رياضة في المدرسة."},
+  {en:"song",ar:"الأغنية",ex:"This song is nice.",exAr:"الأغنية دي حلوة."},
+  {en:"geography",ar:"الجغرافيا",ex:"I study geography.",exAr:"بذاكر جغرافيا."}
  ]},
  {n:"إحساس وشكل",icon:"😊",words:[
   {en:"happy",ar:"مبسوط",ex:"I am happy today.",exAr:"أنا مبسوط النهاردة."},
@@ -167,7 +413,81 @@ const YEARS=[
   {en:"thirsty",ar:"عطشان",ex:"I am thirsty.",exAr:"أنا عطشان."},
   {en:"big",ar:"كبير",ex:"My school is big.",exAr:"مدرستي كبيرة."},
   {en:"small",ar:"صغير",ex:"My room is small.",exAr:"أوضتي صغيرة."},
-  {en:"clean",ar:"نضيف",ex:"My hands are clean.",exAr:"إيديا نضيفة."}
+  {en:"clean",ar:"نضيف",ex:"My hands are clean.",exAr:"إيديا نضيفة."},
+  {en:"sleepy",ar:"نعسان",ex:"I am sleepy.",exAr:"أنا نعسان."},
+  {en:"weak",ar:"ضعيف",ex:"The small bird is weak.",exAr:"العصفورة الصغيرة ضعيفة."}
+ ]},
+ {n:"المهن",icon:"👷",words:[
+  {en:"vet",ar:"دكتور بيطري",ex:"The vet helps animals.",exAr:"الدكتور البيطري بيساعد الحيوانات."},
+  {en:"cleaner",ar:"عامل النضافة",ex:"The cleaner works at school.",exAr:"عامل النضافة بيشتغل في المدرسة."},
+  {en:"sailor",ar:"البحري",ex:"The sailor works on a ship.",exAr:"البحري بيشتغل على مركب."},
+  {en:"baker",ar:"الخباز",ex:"The baker makes bread.",exAr:"الخباز بيعمل العيش."},
+  {en:"butcher",ar:"الجزار",ex:"The butcher sells meat.",exAr:"الجزار بيبيع لحمة."},
+  {en:"tailor",ar:"الخياط",ex:"The tailor makes clothes.",exAr:"الخياط بيعمل هدوم."},
+  {en:"plumber",ar:"السباك",ex:"The plumber fixes the water.",exAr:"السباك بيصلح المية."},
+  {en:"pilot",ar:"الطيار",ex:"The pilot flies the plane.",exAr:"الطيار بيطيّر الطيارة."},
+  {en:"soldier",ar:"الجندي",ex:"The soldier is brave.",exAr:"الجندي شجاع."},
+  {en:"policeman",ar:"البوليس",ex:"The policeman helps us.",exAr:"البوليس بيساعدنا."}
+ ]},
+ {n:"أماكن",icon:"📍",words:[
+  {en:"port",ar:"المينا",ex:"The ship is at the port.",exAr:"المركب في المينا."},
+  {en:"village",ar:"القرية",ex:"My grandma lives in a village.",exAr:"تيتتي عايشة في قرية."},
+  {en:"museum",ar:"المتحف",ex:"We visit the museum today.",exAr:"بنزور المتحف النهاردة."},
+  {en:"workshop",ar:"الورشة",ex:"The man works in a workshop.",exAr:"الراجل بيشتغل في ورشة."},
+  {en:"field",ar:"الغيط",ex:"The field is green.",exAr:"الغيط أخضر."},
+  {en:"tent",ar:"الخيمة",ex:"We sleep in a tent.",exAr:"بننام في خيمة."},
+  {en:"restaurant",ar:"المطعم",ex:"We eat in a restaurant.",exAr:"بنأكل في مطعم."},
+  {en:"company",ar:"الشركة",ex:"My father works in a company.",exAr:"أبويا بيشتغل في شركة."},
+  {en:"supermarket",ar:"السوبر ماركت",ex:"We buy food from the supermarket.",exAr:"بنشتري أكل من السوبر ماركت."},
+  {en:"zoo",ar:"حديقة الحيوان",ex:"We see lions at the zoo.",exAr:"بنشوف أسود في حديقة الحيوان."}
+ ]},
+ {n:"أدوات",icon:"💻",words:[
+  {en:"dictionary",ar:"القاموس",ex:"I look up the word in the dictionary.",exAr:"بدور على الكلمة في القاموس."},
+  {en:"laptop",ar:"اللابتوب",ex:"My laptop is new.",exAr:"اللابتوب بتاعي جديد."},
+  {en:"tablet",ar:"التابلت",ex:"I read on my tablet.",exAr:"بقرا على التابلت."},
+  {en:"battery",ar:"البطارية",ex:"The battery is new.",exAr:"البطارية جديدة."},
+  {en:"button",ar:"الزرار",ex:"Press this button.",exAr:"دوس على الزرار ده."},
+  {en:"headphones",ar:"الهيدفون",ex:"I listen with my headphones.",exAr:"بسمع بالهيدفون."},
+  {en:"radio",ar:"الراديو",ex:"We listen to the radio.",exAr:"بنسمع الراديو."},
+  {en:"printer",ar:"الطابعة",ex:"The printer is not working.",exAr:"الطابعة مش شغالة."},
+  {en:"keyboard",ar:"الكيبورد",ex:"I type on the keyboard.",exAr:"بكتب على الكيبورد."},
+  {en:"charger",ar:"الشاحن",ex:"Where is my charger?",exAr:"فين الشاحن بتاعي؟"}
+ ]},
+ {n:"صفات",icon:"⚖",words:[
+  {en:"lazy",ar:"كسول",ex:"The cat is lazy.",exAr:"القطة كسولة."},
+  {en:"busy",ar:"مشغول",ex:"My mother is busy.",exAr:"أمي مشغولة."},
+  {en:"clever",ar:"شاطر",ex:"My sister is clever.",exAr:"أختي شاطرة."},
+  {en:"soft",ar:"طري",ex:"The pillow is soft.",exAr:"المخدة طرية."},
+  {en:"shiny",ar:"لميع",ex:"My shoes are shiny.",exAr:"جزمتي لميعة."},
+  {en:"broken",ar:"مكسور",ex:"My toy is broken.",exAr:"لعبتي مكسورة."},
+  {en:"lucky",ar:"محظوظ",ex:"I am lucky today.",exAr:"أنا محظوظ النهاردة."},
+  {en:"young",ar:"صغير في السن",ex:"My sister is young.",exAr:"أختي صغيرة."},
+  {en:"baby",ar:"البيبي",ex:"The baby is sleeping.",exAr:"البيبي نايم."},
+  {en:"fresh",ar:"طازة",ex:"The bread is fresh.",exAr:"العيش طازة."}
+ ]},
+ {n:"أفعال",icon:"🎯",words:[
+  {en:"borrow",ar:"يستلف",ex:"I borrow a book from my friend.",exAr:"بستلف كتاب من صاحبي."},
+  {en:"lend",ar:"يسلّف",ex:"I lend my pen to my friend.",exAr:"بسلّف قلمي لصاحبي."},
+  {en:"pay",ar:"يدفع",ex:"I pay for the ticket.",exAr:"بدفع تمن التذكرة."},
+  {en:"send",ar:"يبعت",ex:"Send me a message.",exAr:"ابعتلي رسالة."},
+  {en:"bring",ar:"يجيب",ex:"Bring your book tomorrow.",exAr:"هات كتابك بكرة."},
+  {en:"keep",ar:"يحفظ",ex:"Keep your money safe.",exAr:"حافظ على فلوسك."},
+  {en:"find",ar:"يلاقي",ex:"I can not find my pen.",exAr:"مش لاقي قلمي."},
+  {en:"forget",ar:"ينسى",ex:"Do not forget your bag.",exAr:"متنساش شنطتك."},
+  {en:"meet",ar:"يقابل",ex:"I meet my friends at school.",exAr:"بقابل أصحابي في المدرسة."},
+  {en:"visit",ar:"يزور",ex:"We visit my uncle on Friday.",exAr:"بنزور عمي يوم الجمعة."}
+ ]},
+ {n:"الجسم والصحة",icon:"🫀",words:[
+  {en:"body",ar:"الجسم",ex:"My body is strong.",exAr:"جسمي قوي."},
+  {en:"heart",ar:"القلب",ex:"My heart is in my chest.",exAr:"قلبي في صدري."},
+  {en:"blood",ar:"الدم",ex:"Blood is red.",exAr:"الدم أحمر."},
+  {en:"bone",ar:"العظمة",ex:"The dog eats a bone.",exAr:"الكلب بيأكل عظمة."},
+  {en:"skin",ar:"الجلد",ex:"My skin is soft.",exAr:"جلدي ناعم."},
+  {en:"brain",ar:"المخ",ex:"My brain helps me think.",exAr:"مخي بيساعدني أفكر."},
+  {en:"stomach",ar:"المعدة",ex:"My stomach hurts.",exAr:"معدتي بتوجعني."},
+  {en:"face",ar:"الوش",ex:"Wash your face.",exAr:"اغسل وشك."},
+  {en:"arm",ar:"الدراع",ex:"My arm is strong.",exAr:"دراعي قوي."},
+  {en:"knee",ar:"الركبة",ex:"My knee hurts.",exAr:"ركبتي بتوجعني."}
  ]}
 ]},
 {g:5,name:"خامسة ابتدائي",stage:"المرحلة الابتدائية",sets:[
