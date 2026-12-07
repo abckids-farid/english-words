@@ -74,6 +74,8 @@ body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,106,43,.10),tran
 .body::-webkit-scrollbar{display:none;width:0}
 .wc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .wc .row1{display:flex;align-items:center;gap:10px}
+.wc .thumb{width:74px;height:74px;border-radius:14px;object-fit:cover;background:#141414;border:1px solid var(--bd);flex:none}
+.fcthumb{width:112px;height:112px;border-radius:22px;object-fit:cover;background:#141414;border:1px solid var(--bd);margin-bottom:10px}
 .wc .word{font-family:'Inter';font-size:22px;font-weight:800;flex:1;direction:ltr;text-align:right}
 .wc .mean{font-size:15px;color:var(--ac2);margin-top:4px;display:flex;align-items:center;gap:8px}
 .wc .ex{font-family:'Inter';font-size:14px;color:#e8e8e8;margin-top:10px;line-height:1.75;direction:ltr;text-align:right}
@@ -185,7 +187,7 @@ body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,106,43,.10),tran
   <div class="body" id="certBody"></div>
  </div>
 
- <div class="ver">v1 · كلمات المنهج · English with Farid<br>Signature font: Midate by Khurasan</div>
+ <div class="ver">v1.3 · كلمات المنهج · English with Farid<br>Signature font: Midate by Khurasan</div>
 </div>
 <script src="data.js"></script>
 <script>
@@ -278,7 +280,7 @@ function openSet(i){
  s.words.forEach(w=>{
   const d=document.createElement('div');d.className='wc';
   d.innerHTML=
-   '<div class="row1"><div class="word tw" data-w="'+esc(w.en)+'">'+esc(w.en)+'</div>'+
+   '<div class="row1"><img class="thumb" loading="lazy" alt="" src="img/'+esc(w.en.toLowerCase())+'.webp" onerror="this.remove()">'+'<div class="word tw" data-w="'+esc(w.en)+'">'+esc(w.en)+'</div>'+
    '<button class="spk" data-src="'+wSrc(w.en)+'">🔊</button></div>'+
    '<div class="mean"><span>'+esc(w.ar)+'</span><button class="spk" data-src="'+arSrc(w.en)+'">🔊</button></div>'+
    '<div class="ex">'+w.ex.split(' ').map(t=>'<span class="tw" data-w="'+esc(t.replace(/[.,!?]/g,''))+'">'+esc(t)+'</span>').join(' ')+
@@ -300,7 +302,7 @@ function startCards(){
 function renderCard(){
  const w=fcList[fcI];
  $('fcPos').textContent=(fcI+1)+' / '+fcList.length;
- $('fcCard').innerHTML='<div class="big">'+esc(w.en)+'</div>'+
+ $('fcCard').innerHTML='<img class="fcthumb" alt="" src="img/'+esc(w.en.toLowerCase())+'.webp" onerror="this.remove()">'+'<div class="big">'+esc(w.en)+'</div>'+
   '<div class="hint">دوس على الكارت تشوف المعنى</div>'+
   (fcShown?'<div class="ans">'+esc(w.ar)+'</div><div class="exs">'+esc(w.ex)+'</div><div class="hint" style="color:#8a8a8a">'+esc(w.exAr)+'</div>':'')+
   '<button class="spk" style="margin-top:6px" data-src="'+wSrc(w.en)+'">🔊</button>';
