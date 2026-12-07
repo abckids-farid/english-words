@@ -1,5 +1,5 @@
 const PREFIX='words-';
-const CACHE=PREFIX+'v6';
+const CACHE=PREFIX+'v7';
 const CORE=["./","index.html","data.js","manifest.json","icon-180.png","icon-192.png","icon-512.png",
  "fonts/cairo-arabic.woff2","fonts/cairo-latin.woff2","fonts/inter-latin.woff2","fonts/midate.ttf",
  "audio/sfx/sfx_correct.mp3","audio/sfx/sfx_wrong.mp3","audio/sfx/tryagain_soft.mp3"];
@@ -7,7 +7,7 @@ const SCOPE=self.registration.scope;
 const INDEX=SCOPE+'index.html';
 const keyOf=u=>{const x=new URL(u,location.href);return x.origin+x.pathname};
 self.addEventListener('install',e=>{
- e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{}))))
+ e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{}))))
   .then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
