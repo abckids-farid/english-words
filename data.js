@@ -3,7 +3,7 @@
    الوحدة = المجموعة. lp:1 = الملفات الصوتية في الفولدرات القديمة audio/w|ex|ar */
 const YEARS=[
 {g:1,name:"أولى ابتدائي",stage:"المرحلة الابتدائية",sets:[
- {n:"ترم ١ · وحدة ١: Welcome to My School",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ١: ⁦Welcome to My School⁩",icon:"📗",words:[
   {en:"hello",ar:"أهلاً",ex:"Hello, my friend!",exAr:"أهلاً يا صاحبي!"},
   {en:"goodbye",ar:"مع السلامة",ex:"Goodbye, see you tomorrow.",exAr:"مع السلامة، أشوفك بكرة."},
   {en:"play",ar:"يلعب",ex:"I play with my friends.",exAr:"بلعب مع صحابي."},
@@ -17,7 +17,7 @@ const YEARS=[
   {en:"book",ar:"الكتاب",ex:"This is my English book.",exAr:"ده كتاب الإنجليزي بتاعي.",lp:1},
   {en:"pencil",ar:"القلم الرصاص",ex:"My pencil is short.",exAr:"القلم الرصاص بتاعي قصير.",lp:1}
  ]},
- {n:"ترم ١ · وحدة ٢: The Garden of Colors and Shapes",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٢: ⁦The Garden of Colors and Shapes⁩",icon:"📗",words:[
   {en:"grass",ar:"حشيش / نجيلة",ex:"The grass is green.",exAr:"النجيلة خضرا."},
   {en:"flower",ar:"وردة",ex:"The flower is red.",exAr:"الوردة حمرا."},
   {en:"tree",ar:"شجرة",ex:"The tree is tall.",exAr:"الشجرة طويلة."},
@@ -33,7 +33,7 @@ const YEARS=[
   {en:"red",ar:"أحمر",ex:"The apple is red.",exAr:"التفاحة حمرا."},
   {en:"yellow",ar:"أصفر",ex:"The sun is yellow.",exAr:"الشمس صفرا."}
  ]},
- {n:"ترم ١ · وحدة ٣: I Love My Family",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٣: ⁦I Love My Family⁩",icon:"📗",words:[
   {en:"parents",ar:"الأب والأم",ex:"My parents love me.",exAr:"أمي وأبويا بيحبوني."},
   {en:"father",ar:"بابا / الأب",ex:"My father works in a bank.",exAr:"بابا بيشتغل في بنك.",lp:1},
   {en:"mother",ar:"ماما / الأم",ex:"My mother cooks very well.",exAr:"ماما بتطبخ حلو أوي.",lp:1},
@@ -47,7 +47,7 @@ const YEARS=[
   {en:"four",ar:"أربعة",ex:"The table has four legs.",exAr:"الترابيزة ليها أربع رجلين."},
   {en:"five",ar:"خمسة",ex:"I am five years old.",exAr:"عندي خمس سنين."}
  ]},
- {n:"ترم ١ · وحدة ٤: My Body and My Senses",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٤: ⁦My Body and My Senses⁩",icon:"📗",words:[
   {en:"head",ar:"راس",ex:"I touch my head.",exAr:"بلمس راسي."},
   {en:"eyes",ar:"عينين",ex:"I have two eyes.",exAr:"عندي عينين."},
   {en:"ears",ar:"ودنين",ex:"I have two ears.",exAr:"عندي ودنين."},
@@ -65,7 +65,7 @@ const YEARS=[
   {en:"taste",ar:"يدوق",ex:"I taste the cake.",exAr:"بدوق الكيك."},
   {en:"touch",ar:"يلمس",ex:"I touch the soft toy.",exAr:"بلمس اللعبة الناعمة."}
  ]},
- {n:"ترم ١ · وحدة ٥: On the Farm",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٥: ⁦On the Farm⁩",icon:"📗",words:[
   {en:"farm",ar:"مزرعة",ex:"We go to the farm.",exAr:"بنروح المزرعة."},
   {en:"cow",ar:"البقرة",ex:"The cow gives us milk.",exAr:"البقرة بتدينا لبن.",lp:1},
   {en:"horse",ar:"الحصان",ex:"The horse runs fast.",exAr:"الحصان بيجري بسرعة.",lp:1},
@@ -83,7 +83,7 @@ const YEARS=[
   {en:"nine",ar:"تسعة",ex:"Nine boys are playing.",exAr:"تسع ولاد بيلعبوا."},
   {en:"ten",ar:"عشرة",ex:"I have ten fingers.",exAr:"عندي عشر صوابع."}
  ]},
- {n:"ترم ١ · وحدة ٦: Animals Around Me",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٦: ⁦Animals Around Me⁩",icon:"📗",words:[
   {en:"pet",ar:"حيوان أليف",ex:"My pet is a cat.",exAr:"حيواني الأليف قطة."},
   {en:"cat",ar:"القطة",ex:"The cat is under the table.",exAr:"القطة تحت الترابيزة.",lp:1},
   {en:"dog",ar:"الكلب",ex:"The dog is very big.",exAr:"الكلب كبير أوي.",lp:1},
@@ -96,7 +96,7 @@ const YEARS=[
   {en:"giraffe",ar:"زرافة",ex:"The giraffe is tall.",exAr:"الزرافة طويلة."},
   {en:"snake",ar:"التعبان",ex:"The snake is long.",exAr:"التعبان طويل."}
  ]},
- {n:"ترم ٢ · وحدة ١: My Week",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ١: ⁦My Week⁩",icon:"📙",words:[
   {en:"Saturday",ar:"السبت",ex:"I go to the club on Saturday.",exAr:"بروح النادي يوم السبت."},
   {en:"Sunday",ar:"الأحد",ex:"Sunday comes after Saturday.",exAr:"الأحد بييجي بعد السبت."},
   {en:"Monday",ar:"الاتنين",ex:"I go to school on Monday.",exAr:"بروح المدرسة يوم الاتنين."},
@@ -117,7 +117,7 @@ const YEARS=[
   {en:"soup",ar:"شوربة",ex:"The soup is hot.",exAr:"الشوربة سخنة."},
   {en:"juice",ar:"العصير",ex:"I drink orange juice.",exAr:"بشرب عصير برتقان."}
  ]},
- {n:"ترم ٢ · وحدة ٢: Feelings",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٢: ⁦Feelings⁩",icon:"📙",words:[
   {en:"happy",ar:"مبسوط",ex:"I am happy.",exAr:"أنا مبسوط."},
   {en:"sad",ar:"زعلان",ex:"He is sad.",exAr:"هو زعلان."},
   {en:"angry",ar:"متضايق",ex:"My brother is angry.",exAr:"أخويا متضايق."},
@@ -132,7 +132,7 @@ const YEARS=[
   {en:"they",ar:"هم",ex:"They are happy.",exAr:"هم مبسوطين."},
   {en:"you",ar:"إنت / إنتي",ex:"You are my friend.",exAr:"إنت صاحبي."}
  ]},
- {n:"ترم ٢ · وحدة ٣: Seasons",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٣: ⁦Seasons⁩",icon:"📙",words:[
   {en:"January",ar:"يناير",ex:"January is cold.",exAr:"يناير برد."},
   {en:"February",ar:"فبراير",ex:"My birthday is in February.",exAr:"عيد ميلادي في فبراير."},
   {en:"March",ar:"مارس",ex:"March comes after February.",exAr:"مارس بييجي بعد فبراير."},
@@ -157,7 +157,7 @@ const YEARS=[
   {en:"rainy",ar:"ممطر",ex:"It is rainy today.",exAr:"النهارده مطر."},
   {en:"cloudy",ar:"غايم",ex:"It is cloudy today.",exAr:"النهارده غايم."}
  ]},
- {n:"ترم ٢ · وحدة ٤: My House",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٤: ⁦My House⁩",icon:"📙",words:[
   {en:"bedroom",ar:"أوضة النوم",ex:"I sleep in the bedroom.",exAr:"بنام في أوضة النوم."},
   {en:"bathroom",ar:"الحمّام",ex:"I brush my teeth in the bathroom.",exAr:"بغسل سناني في الحمّام."},
   {en:"kitchen",ar:"المطبخ",ex:"Mom cooks in the kitchen.",exAr:"ماما بتطبخ في المطبخ."},
@@ -177,7 +177,7 @@ const YEARS=[
   {en:"TV",ar:"تلفزيون",ex:"The TV is on.",exAr:"التلفزيون شغال."},
   {en:"table",ar:"ترابيزة",ex:"The food is on the table.",exAr:"الأكل على الترابيزة."}
  ]},
- {n:"ترم ٢ · وحدة ٥: Neighborhood",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٥: ⁦Neighborhood⁩",icon:"📙",words:[
   {en:"hospital",ar:"مستشفى",ex:"I go to the hospital when I am sick.",exAr:"بروح المستشفى لما أبقى عيّان."},
   {en:"school",ar:"المدرسة",ex:"I go to school every day.",exAr:"بروح المدرسة كل يوم.",lp:1},
   {en:"shop",ar:"محل",ex:"I go to the shop.",exAr:"بروح المحل."},
@@ -197,7 +197,7 @@ const YEARS=[
   {en:"zoo",ar:"حديقة الحيوان",ex:"We visit the zoo.",exAr:"بنزور حديقة الحيوان."},
   {en:"dig",ar:"يحفر",ex:"I dig in the sand.",exAr:"بحفر في الرمل."}
  ]},
- {n:"ترم ٢ · وحدة ٦: Story: Two Friends and One Apple",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٦: ⁦Story: Two Friends and One Apple⁩",icon:"📙",words:[
   {en:"face",ar:"وش",ex:"Wash your face.",exAr:"اغسل وشك."},
   {en:"smile",ar:"يبتسم / ابتسامة",ex:"She has a big smile.",exAr:"عندها ابتسامة كبيرة."},
   {en:"apple",ar:"تفاحة",ex:"I eat an apple.",exAr:"باكل تفاحة."},
@@ -205,7 +205,7 @@ const YEARS=[
  ]}
 ]},
 {g:2,name:"تانية ابتدائي",stage:"المرحلة الابتدائية",sets:[
- {n:"ترم ١ · وحدة ١: Let's Get Started",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ١: ⁦Let's Get Started⁩",icon:"📗",words:[
   {en:"hello",ar:"أهلاً",ex:"Hello, my name is Ali.",exAr:"أهلاً، اسمي علي."},
   {en:"goodbye",ar:"مع السلامة",ex:"Goodbye, teacher.",exAr:"مع السلامة يا مستر."},
   {en:"teacher",ar:"المدرّس / المدرّسة",ex:"The teacher helps us.",exAr:"المدرّسة بتساعدنا."},
@@ -220,7 +220,7 @@ const YEARS=[
   {en:"board",ar:"السبورة",ex:"Look at the board.",exAr:"بص على السبورة."},
   {en:"pencil case",ar:"ميلة / مقلمة",ex:"My pencils are in the pencil case.",exAr:"أقلامي في المقلمة."}
  ]},
- {n:"ترم ١ · وحدة ٢: Colors, Shapes, and Numbers",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٢: ⁦Colors, Shapes, and Numbers⁩",icon:"📗",words:[
   {en:"red",ar:"أحمر",ex:"This is a red circle.",exAr:"ده دايرة حمرا."},
   {en:"blue",ar:"أزرق",ex:"The sea is blue.",exAr:"البحر أزرق."},
   {en:"green",ar:"أخضر",ex:"The grass is green.",exAr:"النجيلة خضرا."},
@@ -229,7 +229,7 @@ const YEARS=[
   {en:"square",ar:"مربع",ex:"The box is a square.",exAr:"العلبة مربعة."},
   {en:"triangle",ar:"مثلث",ex:"A slice of pizza is a triangle.",exAr:"حتة البيتزا مثلث."}
  ]},
- {n:"ترم ١ · وحدة ٣: Classroom Actions and Routines",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٣: ⁦Classroom Actions and Routines⁩",icon:"📗",words:[
   {en:"write",ar:"يكتب",ex:"I write my name.",exAr:"بكتب اسمي."},
   {en:"draw",ar:"يرسم",ex:"I draw a house.",exAr:"برسم بيت."},
   {en:"read",ar:"يقرأ",ex:"I read a book.",exAr:"بقرأ كتاب."},
@@ -243,7 +243,7 @@ const YEARS=[
   {en:"close",ar:"يقفل",ex:"Close your book.",exAr:"اقفل كتابك."},
   {en:"sing",ar:"يغنّي",ex:"We sing a song.",exAr:"بنغنّي أغنية."}
  ]},
- {n:"ترم ١ · وحدة ٤: Everyday Life",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٤: ⁦Everyday Life⁩",icon:"📗",words:[
   {en:"mother",ar:"ماما / الأم",ex:"My mother is kind.",exAr:"ماما طيبة."},
   {en:"father",ar:"بابا / الأب",ex:"My father drives a car.",exAr:"بابا بيسوق عربية."},
   {en:"sister",ar:"أخت",ex:"This is my sister.",exAr:"دي أختي."},
@@ -251,7 +251,7 @@ const YEARS=[
   {en:"grandmother",ar:"تيتة / الجدّة",ex:"My grandmother cooks well.",exAr:"تيتة بتطبخ حلو."},
   {en:"grandfather",ar:"جدو / الجدّ",ex:"My grandfather reads the news.",exAr:"جدو بيقرأ الجرنان."}
  ]},
- {n:"ترم ١ · وحدة ٥: My Home",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٥: ⁦My Home⁩",icon:"📗",words:[
   {en:"table",ar:"الترابيزة",ex:"The book is on the table.",exAr:"الكتاب على الترابيزة."},
   {en:"bed",ar:"سرير",ex:"My bed is next to the window.",exAr:"سريري جنب الشباك."},
   {en:"lamp",ar:"اللمبة",ex:"Turn on the lamp.",exAr:"ولّع اللمبة."},
@@ -264,7 +264,7 @@ const YEARS=[
   {en:"sleep",ar:"ينام",ex:"I sleep at night.",exAr:"بنام بالليل."},
   {en:"brush",ar:"يفرّش",ex:"I brush my teeth.",exAr:"بفرّش سناني."}
  ]},
- {n:"ترم ١ · وحدة ٦: Rooms at Home",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٦: ⁦Rooms at Home⁩",icon:"📗",words:[
   {en:"kitchen",ar:"المطبخ",ex:"My mother is in the kitchen.",exAr:"أمي في المطبخ."},
   {en:"living room",ar:"أوضة المعيشة",ex:"We sit in the living room.",exAr:"بنقعد في أوضة المعيشة."},
   {en:"bedroom",ar:"أوضة النوم",ex:"There is a bed in my room.",exAr:"فيه سرير في أوضتي."},
@@ -274,7 +274,7 @@ const YEARS=[
   {en:"hall",ar:"الصالة / الطرقة",ex:"The hall is long.",exAr:"الصالة طويلة."},
   {en:"balcony",ar:"البلكونة",ex:"We sit on the balcony.",exAr:"بنقعد في البلكونة."}
  ]},
- {n:"ترم ٢ · وحدة ١: Our Environment",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ١: ⁦Our Environment⁩",icon:"📙",words:[
   {en:"flower",ar:"وردة",ex:"There is a flower in the garden.",exAr:"فيه وردة في الجنينة."},
   {en:"park",ar:"حديقة",ex:"There is a bench in the park.",exAr:"فيه دكّة في الحديقة."},
   {en:"grass",ar:"نجيلة",ex:"The grass is green.",exAr:"النجيلة خضرا."},
@@ -292,7 +292,7 @@ const YEARS=[
   {en:"bin",ar:"سلة الزبالة",ex:"Put the paper in the bin.",exAr:"حط الورق في سلة الزبالة."},
   {en:"grow",ar:"ينمو / يكبر",ex:"Plants grow with water.",exAr:"النباتات بتكبر بالمية."}
  ]},
- {n:"ترم ٢ · وحدة ٢: At the Store",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٢: ⁦At the Store⁩",icon:"📙",words:[
   {en:"stationery shop",ar:"مكتبة (أدوات مكتبية)",ex:"I buy pens from the stationery shop.",exAr:"بشتري أقلام من المكتبة."},
   {en:"pen",ar:"قلم حبر",ex:"I write with a pen.",exAr:"بكتب بقلم حبر."},
   {en:"scissors",ar:"مقص",ex:"I cut paper with scissors.",exAr:"بقصّ الورق بالمقص."},
@@ -308,7 +308,7 @@ const YEARS=[
   {en:"try on",ar:"يقيس (هدوم)",ex:"I try on the jacket.",exAr:"بقيس الجاكت."},
   {en:"great choice",ar:"اختيار ممتاز",ex:"This is a great choice.",exAr:"ده اختيار ممتاز."}
  ]},
- {n:"ترم ٢ · وحدة ٣: Sports",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٣: ⁦Sports⁩",icon:"📙",words:[
   {en:"football",ar:"كورة قدم",ex:"I play football with my friends.",exAr:"بلعب كورة مع صحابي."},
   {en:"basketball",ar:"كورة سلة",ex:"There are five players in basketball.",exAr:"فيه خمس لاعبين في كورة السلة."},
   {en:"tennis",ar:"تنس",ex:"I play tennis with a racket.",exAr:"بلعب تنس بالمضرب."},
@@ -323,7 +323,7 @@ const YEARS=[
   {en:"court",ar:"ملعب (تنس/سلة)",ex:"The court is big.",exAr:"الملعب كبير."},
   {en:"run around",ar:"يجري هنا وهناك",ex:"We run around the court.",exAr:"بنجري حوالين الملعب."}
  ]},
- {n:"ترم ٢ · وحدة ٤: Transportation",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٤: ⁦Transportation⁩",icon:"📙",words:[
   {en:"car",ar:"عربية",ex:"My father drives a car.",exAr:"بابا بيسوق عربية."},
   {en:"taxi",ar:"تاكسي",ex:"We take a taxi.",exAr:"بناخد تاكسي."},
   {en:"bicycle",ar:"عجلة",ex:"I ride a bicycle.",exAr:"بركب عجلة."},
@@ -349,7 +349,7 @@ const YEARS=[
   {en:"letter",ar:"جواب / حرف",ex:"I write a letter.",exAr:"بكتب جواب."},
   {en:"street",ar:"شارع",ex:"The street is busy.",exAr:"الشارع زحمة."}
  ]},
- {n:"ترم ٢ · وحدة ٥: The Pyramids",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٥: ⁦The Pyramids⁩",icon:"📙",words:[
   {en:"pyramids",ar:"الأهرامات",ex:"The pyramids are in Giza.",exAr:"الأهرامات في الجيزة."},
   {en:"Sphinx",ar:"أبو الهول",ex:"The Sphinx has a lion's body.",exAr:"أبو الهول له جسم أسد."},
   {en:"desert",ar:"صحرا",ex:"The desert is hot.",exAr:"الصحرا حرّها شديد."},
@@ -367,7 +367,7 @@ const YEARS=[
   {en:"lion",ar:"أسد",ex:"The Sphinx has a lion's body.",exAr:"أبو الهول له جسم أسد."},
   {en:"body",ar:"جسم",ex:"My body is strong.",exAr:"جسمي قوي."}
  ]},
- {n:"ترم ٢ · وحدة ٦: A Day with My Family",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٦: ⁦A Day with My Family⁩",icon:"📙",words:[
   {en:"bus",ar:"أتوبيس",ex:"We take the bus.",exAr:"بنركب الأتوبيس."},
   {en:"sky",ar:"السما",ex:"The sky is blue.",exAr:"السما زرقا."},
   {en:"weather",ar:"الجو",ex:"The weather is nice today.",exAr:"الجو حلو النهارده."},
@@ -375,7 +375,7 @@ const YEARS=[
  ]}
 ]},
 {g:3,name:"تالتة ابتدائي",stage:"المرحلة الابتدائية",sets:[
- {n:"ترم ١ · وحدة ١: Let's Learn Together!",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ١: ⁦Let's Learn Together!⁩",icon:"📗",words:[
   {en:"good morning",ar:"صباح الخير",ex:"Good morning, teacher.",exAr:"صباح الخير يا مستر."},
   {en:"how are you?",ar:"عامل إيه؟",ex:"Hi Sam, how are you?",exAr:"أهلاً سام، عامل إيه؟"},
   {en:"see you later",ar:"أشوفك بعدين",ex:"Bye, see you later.",exAr:"سلام، أشوفك بعدين."},
@@ -385,7 +385,7 @@ const YEARS=[
   {en:"I'm fine",ar:"أنا كويس",ex:"I'm fine, thank you.",exAr:"أنا كويس، شكراً."},
   {en:"thank you",ar:"شكراً",ex:"Thank you for your help.",exAr:"شكراً على مساعدتك."}
  ]},
- {n:"ترم ١ · وحدة ٢: My Family and I",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٢: ⁦My Family and I⁩",icon:"📗",words:[
   {en:"father",ar:"بابا / الأب",ex:"My father works in a bank.",exAr:"بابا بيشتغل في بنك."},
   {en:"mother",ar:"ماما / الأم",ex:"My mother is a teacher.",exAr:"ماما مدرّسة."},
   {en:"brother",ar:"أخ",ex:"My brother is ten.",exAr:"أخويا عنده عشر سنين."},
@@ -401,7 +401,7 @@ const YEARS=[
   {en:"farmer",ar:"فلّاح",ex:"The farmer grows rice.",exAr:"الفلّاح بيزرع رز."},
   {en:"pilot",ar:"طيّار",ex:"The pilot flies a plane.",exAr:"الطيّار بيسوق طيارة."}
  ]},
- {n:"ترم ١ · وحدة ٣: New Adventures",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٣: ⁦New Adventures⁩",icon:"📗",words:[
   {en:"house",ar:"بيت",ex:"We live in a big house.",exAr:"بنعيش في بيت كبير."},
   {en:"museum",ar:"متحف",ex:"We visit the museum.",exAr:"بنزور المتحف."},
   {en:"supermarket",ar:"سوبر ماركت",ex:"We buy fruit at the supermarket.",exAr:"بنشتري فاكهة من السوبر ماركت."},
@@ -409,7 +409,7 @@ const YEARS=[
   {en:"library",ar:"مكتبة",ex:"I read in the library.",exAr:"بقرأ في المكتبة."},
   {en:"train station",ar:"محطة قطر",ex:"We walked to the train station.",exAr:"مشينا لمحطة القطر."}
  ]},
- {n:"ترم ١ · وحدة ٤: Let's Tell Stories!",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٤: ⁦Let's Tell Stories!⁩",icon:"📗",words:[
   {en:"happy",ar:"مبسوط",ex:"The boy is happy.",exAr:"الولد مبسوط."},
   {en:"scared",ar:"خايف",ex:"She was scared of the dark.",exAr:"كانت خايفة من الضلمة."},
   {en:"shy",ar:"خجول",ex:"The new girl is shy.",exAr:"البنت الجديدة خجولة."},
@@ -419,7 +419,7 @@ const YEARS=[
   {en:"tired",ar:"تعبان",ex:"I am tired after school.",exAr:"أنا تعبان بعد المدرسة."},
   {en:"bored",ar:"زهقان",ex:"I am bored at home.",exAr:"أنا زهقان في البيت."}
  ]},
- {n:"ترم ١ · وحدة ٥: Together Is Better",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٥: ⁦Together Is Better⁩",icon:"📗",words:[
   {en:"chores",ar:"شغل البيت",ex:"I do my chores every day.",exAr:"بعمل شغل البيت كل يوم."},
   {en:"tidy up",ar:"يرتّب",ex:"Tidy up your room.",exAr:"رتّب أوضتك."},
   {en:"share",ar:"يتشارك / يقسم",ex:"I share my snack.",exAr:"بقسم السناك بتاعي مع صحابي."},
@@ -429,7 +429,7 @@ const YEARS=[
   {en:"plant",ar:"النبتة",ex:"The plant is small.",exAr:"النبتة صغيرة."},
   {en:"donate",ar:"يتبرّع",ex:"We donate old books.",exAr:"بنتبرّع بكتب قديمة."}
  ]},
- {n:"ترم ١ · وحدة ٦: Dare to Dream",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٦: ⁦Dare to Dream⁩",icon:"📗",words:[
   {en:"goal",ar:"هدف",ex:"My goal is to read ten books.",exAr:"هدفي إني أقرأ عشر كتب."},
   {en:"try",ar:"يحاول",ex:"Try again.",exAr:"حاول تاني."},
   {en:"step",ar:"خطوة",ex:"Take one step at a time.",exAr:"خد خطوة خطوة."},
@@ -439,7 +439,7 @@ const YEARS=[
   {en:"success",ar:"نجاح",ex:"Hard work brings success.",exAr:"الشغل الجاد بيجيب النجاح."},
   {en:"achieve",ar:"يحقق",ex:"She achieves her dream.",exAr:"هي بتحقق حلمها."}
  ]},
- {n:"ترم ٢ · وحدة ١: Safety",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ١: ⁦Safety⁩",icon:"📙",words:[
   {en:"safety",ar:"الأمان / السلامة",ex:"Safety comes first.",exAr:"السلامة أولاً."},
   {en:"dangerous",ar:"خطر",ex:"The road is dangerous.",exAr:"الطريق خطر."},
   {en:"emergency",ar:"طوارئ",ex:"Call 123 in an emergency.",exAr:"اتصل بالإسعاف في الطوارئ."},
@@ -459,7 +459,7 @@ const YEARS=[
   {en:"quickly",ar:"بسرعة",ex:"Run quickly.",exAr:"اجري بسرعة."},
   {en:"nodded",ar:"هزّ راسه (موافقة)",ex:"He nodded and smiled.",exAr:"هزّ راسه وابتسم."}
  ]},
- {n:"ترم ٢ · وحدة ٢: Food and Health",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٢: ⁦Food and Health⁩",icon:"📙",words:[
   {en:"energy",ar:"طاقة",ex:"Food gives us energy.",exAr:"الأكل بيدّينا طاقة."},
   {en:"vegetables",ar:"خضار",ex:"Eat your vegetables.",exAr:"كُل الخضار."},
   {en:"protein",ar:"بروتين",ex:"Eggs have protein.",exAr:"البيض فيه بروتين."},
@@ -489,7 +489,7 @@ const YEARS=[
   {en:"snack",ar:"سناك / تصبيرة",ex:"I eat a snack at school.",exAr:"باكل سناك في المدرسة."},
   {en:"menu",ar:"منيو",ex:"Look at the menu.",exAr:"بص على المنيو."}
  ]},
- {n:"ترم ٢ · وحدة ٣: Heroes Around Us",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٣: ⁦Heroes Around Us⁩",icon:"📙",words:[
   {en:"hero",ar:"بطل",ex:"A fireman is a hero.",exAr:"رجل الإطفاء بطل."},
   {en:"brave",ar:"شجاع",ex:"The boy is brave.",exAr:"الولد شجاع."},
   {en:"strong",ar:"قوي",ex:"The athlete is strong.",exAr:"اللاعب قوي."},
@@ -518,7 +518,7 @@ const YEARS=[
   {en:"event",ar:"حدث / فعالية",ex:"The event is on Friday.",exAr:"الفعالية يوم الجمعة."},
   {en:"athlete",ar:"رياضي / لاعب",ex:"The athlete runs fast.",exAr:"الرياضي بيجري بسرعة."}
  ]},
- {n:"ترم ٢ · وحدة ٤: Living with Technology",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٤: ⁦Living with Technology⁩",icon:"📙",words:[
   {en:"technology",ar:"تكنولوجيا",ex:"Technology helps us.",exAr:"التكنولوجيا بتساعدنا."},
   {en:"computer",ar:"كمبيوتر",ex:"I use a computer.",exAr:"بستخدم كمبيوتر."},
   {en:"tablet",ar:"تابلت",ex:"I read on my tablet.",exAr:"بقرأ على التابلت."},
@@ -544,7 +544,7 @@ const YEARS=[
   {en:"drone",ar:"درون",ex:"A drone can fly.",exAr:"الدرون يقدر يطير."},
   {en:"smart home",ar:"بيت ذكي",ex:"A smart home turns on lights by voice.",exAr:"البيت الذكي بيولّع النور بالصوت."}
  ]},
- {n:"ترم ٢ · وحدة ٥: Animals & Habitats",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٥: ⁦Animals & Habitats⁩",icon:"📙",words:[
   {en:"habitat",ar:"بيئة الحيوان / موطن",ex:"A forest is a habitat.",exAr:"الغابة موطن."},
   {en:"forest",ar:"غابة",ex:"Many animals live in the forest.",exAr:"حيوانات كتير بتعيش في الغابة."},
   {en:"wild",ar:"بريّ",ex:"A lion is a wild animal.",exAr:"الأسد حيوان بريّ."},
@@ -569,7 +569,7 @@ const YEARS=[
   {en:"nature",ar:"الطبيعة",ex:"I love nature.",exAr:"بحب الطبيعة."},
   {en:"protect",ar:"يحمي",ex:"We protect animals.",exAr:"بنحمي الحيوانات."}
  ]},
- {n:"ترم ٢ · وحدة ٦: The Honest Choice",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٦: ⁦The Honest Choice⁩",icon:"📙",words:[
   {en:"backpack",ar:"شنطة ضهر",ex:"I carry my backpack.",exAr:"بشيل شنطة ضهري."},
   {en:"nervous",ar:"متوتر",ex:"I am nervous before the exam.",exAr:"أنا متوتر قبل الامتحان."},
   {en:"whisper",ar:"يهمس",ex:"Whisper in the library.",exAr:"اهمس في المكتبة."},
@@ -582,7 +582,7 @@ const YEARS=[
  ]}
 ]},
 {g:4,name:"رابعة ابتدائي",stage:"المرحلة الابتدائية",sets:[
- {n:"ترم ١ · وحدة ١: The Five Senses",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ١: ⁦The Five Senses⁩",icon:"📗",words:[
   {en:"taste",ar:"يدوق / طعم",ex:"I taste the soup.",exAr:"بدوق الشوربة."},
   {en:"smell",ar:"يشمّ / ريحة",ex:"I smell the flowers.",exAr:"بشمّ الورد."},
   {en:"see",ar:"يشوف",ex:"I see with my eyes.",exAr:"بشوف بعينيا."},
@@ -598,7 +598,7 @@ const YEARS=[
   {en:"jingling",ar:"رنّة (صوت معادن)",ex:"The coins are jingling.",exAr:"العملات بترنّ."},
   {en:"share",ar:"يتشارك / يقسم",ex:"I share my food.",exAr:"بقسم أكلي مع صحابي."}
  ]},
- {n:"ترم ١ · وحدة ٢: My Community",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٢: ⁦My Community⁩",icon:"📗",words:[
   {en:"collect",ar:"يجمع",ex:"We collect old clothes.",exAr:"بنجمع هدوم قديمة."},
   {en:"volunteer",ar:"يتطوّع / متطوّع",ex:"I volunteer at the school.",exAr:"بتطوّع في المدرسة."},
   {en:"feed",ar:"يأكّل",ex:"We feed the cats.",exAr:"بنأكّل القطط."},
@@ -617,7 +617,7 @@ const YEARS=[
   {en:"train station",ar:"محطة قطر",ex:"We meet at the train station.",exAr:"بنتقابل في محطة القطر."},
   {en:"history",ar:"التاريخ",ex:"History is interesting.",exAr:"التاريخ مشوّق."}
  ]},
- {n:"ترم ١ · وحدة ٣: Animals In Our World",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٣: ⁦Animals In Our World⁩",icon:"📗",words:[
   {en:"forest",ar:"غابة",ex:"Bears live in the forest.",exAr:"الدببة بتعيش في الغابة."},
   {en:"park",ar:"حديقة",ex:"We walk in the park.",exAr:"بنتمشّى في الحديقة."},
   {en:"guide",ar:"مرشد / يرشد",ex:"The guide shows us the animals.",exAr:"المرشد بيوّرينا الحيوانات."},
@@ -643,7 +643,7 @@ const YEARS=[
   {en:"Arabian Leopard",ar:"النمر العربي",ex:"The Arabian Leopard is rare.",exAr:"النمر العربي نادر."},
   {en:"dugong",ar:"عروس البحر (الأطوم)",ex:"The dugong lives in the Red Sea.",exAr:"الأطوم بيعيش في البحر الأحمر."}
  ]},
- {n:"ترم ١ · وحدة ٤: Egypt - My Homeland",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٤: ⁦Egypt - My Homeland⁩",icon:"📗",words:[
   {en:"pyramids",ar:"الأهرامات",ex:"The pyramids are in Giza.",exAr:"الأهرامات في الجيزة."},
   {en:"Nile River",ar:"نهر النيل",ex:"The Nile River is long.",exAr:"نهر النيل طويل."},
   {en:"Cairo Tower",ar:"برج القاهرة",ex:"Cairo Tower is tall.",exAr:"برج القاهرة عالي."},
@@ -663,7 +663,7 @@ const YEARS=[
   {en:"monastery",ar:"دير",ex:"We visit the monastery.",exAr:"بنزور الدير."},
   {en:"adventure",ar:"مغامرة",ex:"The trip is an adventure.",exAr:"الرحلة مغامرة."}
  ]},
- {n:"ترم ١ · وحدة ٥: A Day At Work",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٥: ⁦A Day At Work⁩",icon:"📗",words:[
   {en:"doctor",ar:"الدكتور",ex:"The doctor helps sick people.",exAr:"الدكتور بيساعد المرضى."},
   {en:"nurse",ar:"الممرضة",ex:"The nurse is in the hospital.",exAr:"الممرضة في المستشفى."},
   {en:"teacher",ar:"مدرّس",ex:"The teacher explains the lesson.",exAr:"المدرّس بيشرح الدرس."},
@@ -688,7 +688,7 @@ const YEARS=[
   {en:"hammer",ar:"شاكوش",ex:"The carpenter uses a hammer.",exAr:"النجار بيستخدم شاكوش."},
   {en:"carpenter",ar:"نجّار",ex:"The carpenter makes tables.",exAr:"النجّار بيعمل ترابيزات."}
  ]},
- {n:"ترم ١ · وحدة ٦: The Hundred Dresses",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٦: ⁦The Hundred Dresses⁩",icon:"📗",words:[
   {en:"dress",ar:"فستان",ex:"She has a blue dress.",exAr:"عندها فستان أزرق."},
   {en:"closet",ar:"دولاب",ex:"The dress is in the closet.",exAr:"الفستان في الدولاب."},
   {en:"playground",ar:"ملعب / ساحة لعب",ex:"We play in the playground.",exAr:"بنلعب في ساحة اللعب."},
@@ -706,7 +706,7 @@ const YEARS=[
   {en:"behavior",ar:"سلوك",ex:"Good behavior is important.",exAr:"السلوك الحسن مهم."},
   {en:"bullying",ar:"تنمّر",ex:"Bullying is wrong.",exAr:"التنمّر غلط."}
  ]},
- {n:"ترم ٢ · وحدة ١: This is Where I Live",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ١: ⁦This is Where I Live⁩",icon:"📙",words:[
   {en:"environment",ar:"البيئة",ex:"I love my environment.",exAr:"بحب البيئة بتاعتي."},
   {en:"buildings",ar:"مباني",ex:"The buildings are tall.",exAr:"المباني عالية."},
   {en:"city",ar:"مدينة",ex:"Cairo is a big city.",exAr:"القاهرة مدينة كبيرة."},
@@ -728,7 +728,7 @@ const YEARS=[
   {en:"riverbank",ar:"ضفة النهر",ex:"We sit on the riverbank.",exAr:"بنقعد على ضفة النهر."},
   {en:"palm trees",ar:"نخل",ex:"Palm trees grow near the Nile.",exAr:"النخل بيطلع جنب النيل."}
  ]},
- {n:"ترم ٢ · وحدة ٢: Our World, Our Responsibility",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٢: ⁦Our World, Our Responsibility⁩",icon:"📙",words:[
   {en:"reuse",ar:"يعيد الاستخدام",ex:"We reuse old bottles.",exAr:"بنعيد استخدام الإزايز القديمة."},
   {en:"reduce",ar:"يقلّل",ex:"We reduce waste.",exAr:"بنقلّل الزبالة."},
   {en:"recycle",ar:"يعيد التدوير",ex:"We recycle paper.",exAr:"بنعيد تدوير الورق."},
@@ -744,7 +744,7 @@ const YEARS=[
   {en:"warm",ar:"دافي",ex:"The Earth is getting warm.",exAr:"الأرض بتسخن."},
   {en:"wisely",ar:"بحكمة",ex:"Use water wisely.",exAr:"استخدم المية بحكمة."}
  ]},
- {n:"ترم ٢ · وحدة ٣: What's in the Package?",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٣: ⁦What's in the Package?⁩",icon:"📙",words:[
   {en:"a carton of",ar:"علبة كرتون من",ex:"a carton of milk",exAr:"علبة لبن كرتون"},
   {en:"a bar of",ar:"لوح من",ex:"a bar of chocolate",exAr:"لوح شوكولاتة"},
   {en:"a pack of",ar:"باكو من",ex:"a pack of biscuits",exAr:"باكو بسكويت"},
@@ -763,7 +763,7 @@ const YEARS=[
   {en:"leftovers",ar:"بواقي الأكل",ex:"We keep the leftovers.",exAr:"بنحتفظ ببواقي الأكل."},
   {en:"crunchy",ar:"مقرمش",ex:"The chips are crunchy.",exAr:"الشيبسي مقرمش."}
  ]},
- {n:"ترم ٢ · وحدة ٤: Let's Celebrate",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٤: ⁦Let's Celebrate⁩",icon:"📙",words:[
   {en:"exchange gifts",ar:"يتبادلوا الهدايا",ex:"We exchange gifts at Eid.",exAr:"بنتبادل الهدايا في العيد."},
   {en:"perform music",ar:"يعزف / يقدّم موسيقى",ex:"They perform music.",exAr:"هم بيقدّموا موسيقى."},
   {en:"play a game",ar:"يلعب لعبة",ex:"We play a game.",exAr:"بنلعب لعبة."},
@@ -780,7 +780,7 @@ const YEARS=[
   {en:"wrapped the giveaways",ar:"غلّف الهدايا",ex:"She wrapped the giveaways.",exAr:"هي غلّفت الهدايا."},
   {en:"guests",ar:"ضيوف",ex:"The guests arrive at six.",exAr:"الضيوف بيوصلوا الساعة ستة."}
  ]},
- {n:"ترم ٢ · وحدة ٥: Exploring Wonders in Egypt",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٥: ⁦Exploring Wonders in Egypt⁩",icon:"📙",words:[
   {en:"water springs",ar:"عيون مية",ex:"Siwa has water springs.",exAr:"سيوة فيها عيون مية."},
   {en:"tents",ar:"خيام",ex:"We sleep in tents.",exAr:"بننام في خيام."},
   {en:"Bedouins",ar:"بدو",ex:"Bedouins live in the desert.",exAr:"البدو بيعيشوا في الصحرا."},
@@ -799,7 +799,7 @@ const YEARS=[
   {en:"breeze",ar:"نسمة هوا",ex:"There is a cool breeze.",exAr:"فيه نسمة هوا باردة."},
   {en:"memorable",ar:"لا يُنسى",ex:"It is a memorable trip.",exAr:"دي رحلة مش هتتنسي."}
  ]},
- {n:"ترم ٢ · وحدة ٦: Story Time - The Lost Kite",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٦: ⁦Story Time - The Lost Kite⁩",icon:"📙",words:[
   {en:"sunny",ar:"مشمس",ex:"It is sunny today.",exAr:"النهارده مشمس."},
   {en:"kite",ar:"طيّارة ورق",ex:"The kite flies high.",exAr:"طيّارة الورق بتطير عالي."},
   {en:"dates",ar:"بلح",ex:"We eat dates.",exAr:"بناكل بلح."},
@@ -810,7 +810,7 @@ const YEARS=[
  ]}
 ]},
 {g:5,name:"خامسة ابتدائي",stage:"المرحلة الابتدائية",sets:[
- {n:"ترم ١ · وحدة ١: Food, Nature, and Culture",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ١: ⁦Food, Nature, and Culture⁩",icon:"📗",words:[
   {en:"crocodile",ar:"تمساح",ex:"The crocodile lives in the Nile.",exAr:"التمساح عايش في النيل."},
   {en:"hunt",ar:"يصطاد",ex:"Crocodiles hunt fish.",exAr:"التماسيح بتصطاد سمك."},
   {en:"water weeds",ar:"حشايش المية",ex:"Fish hide in the water weeds.",exAr:"السمك بيستخبّى في حشايش المية."},
@@ -824,7 +824,7 @@ const YEARS=[
   {en:"recipe",ar:"وصفة أكل",ex:"This is my mother's recipe.",exAr:"دي وصفة ماما."},
   {en:"flyer",ar:"إعلان ورقي",ex:"The restaurant gives out a flyer.",exAr:"المطعم بيوزّع إعلان ورقي."}
  ]},
- {n:"ترم ١ · وحدة ٢: My Healthy Body",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٢: ⁦My Healthy Body⁩",icon:"📗",words:[
   {en:"fit",ar:"لياقة / لائق",ex:"I exercise to stay fit.",exAr:"بتمرّن عشان أفضل لايق."},
   {en:"mental health",ar:"الصحة النفسية",ex:"Sleep is good for mental health.",exAr:"النوم كويس للصحة النفسية."},
   {en:"stressed",ar:"متوتر / تحت ضغط",ex:"I feel stressed before exams.",exAr:"بحس بتوتر قبل الامتحانات."},
@@ -837,7 +837,7 @@ const YEARS=[
   {en:"oxygen",ar:"أكسجين",ex:"We need oxygen to live.",exAr:"محتاجين أكسجين عشان نعيش."},
   {en:"nutrients",ar:"عناصر غذائية",ex:"Fruit has many nutrients.",exAr:"الفاكهة فيها عناصر غذائية كتير."}
  ]},
- {n:"ترم ١ · وحدة ٣: When Nature Changes",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٣: ⁦When Nature Changes⁩",icon:"📗",words:[
   {en:"storm",ar:"عاصفة",ex:"The storm is strong.",exAr:"العاصفة قوية."},
   {en:"flood",ar:"فيضان",ex:"The flood covered the street.",exAr:"الفيضان غطّى الشارع."},
   {en:"drought",ar:"جفاف",ex:"The drought killed the plants.",exAr:"الجفاف موّت النباتات."},
@@ -850,7 +850,7 @@ const YEARS=[
   {en:"well",ar:"بير",ex:"We took water from the well.",exAr:"جبنا مية من البير."},
   {en:"flies",ar:"ذباب / يطير",ex:"Flies came to the food.",exAr:"الدبّان جه على الأكل."}
  ]},
- {n:"ترم ١ · وحدة ٤: My Community",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٤: ⁦My Community⁩",icon:"📗",words:[
   {en:"restaurant",ar:"مطعم",ex:"We ate at a restaurant.",exAr:"أكلنا في مطعم."},
   {en:"coffee shop",ar:"كافيه",ex:"My father is at the coffee shop.",exAr:"بابا في الكافيه."},
   {en:"bakery",ar:"الفرن",ex:"We buy bread from the bakery.",exAr:"بنشتري العيش من الفرن."},
@@ -863,7 +863,7 @@ const YEARS=[
   {en:"barn",ar:"عنبر / حظيرة",ex:"The cows are in the barn.",exAr:"البقر في الحظيرة."},
   {en:"main square",ar:"الميدان الرئيسي",ex:"We met in the main square.",exAr:"اتقابلنا في الميدان الرئيسي."}
  ]},
- {n:"ترم ١ · وحدة ٥: Our World, Our Resources",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٥: ⁦Our World, Our Resources⁩",icon:"📗",words:[
   {en:"sunlight",ar:"ضوء الشمس",ex:"Plants need sunlight.",exAr:"النباتات محتاجة ضوء الشمس."},
   {en:"water",ar:"مية",ex:"Water is a resource.",exAr:"المية مورد."},
   {en:"soil",ar:"تربة",ex:"Plants grow in soil.",exAr:"النباتات بتكبر في التربة."},
@@ -882,7 +882,7 @@ const YEARS=[
   {en:"thick",ar:"سميك",ex:"The wall is thick.",exAr:"الحيطة سميكة."},
   {en:"load",ar:"حِمل / شحنة",ex:"The truck has a heavy load.",exAr:"العربية شايلة حِمل تقيل."}
  ]},
- {n:"ترم ١ · وحدة ٦: The Talking Earth",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٦: ⁦The Talking Earth⁩",icon:"📗",words:[
   {en:"canoe",ar:"قارب صغير (كانو)",ex:"We paddle the canoe.",exAr:"بنجدّف القارب."},
   {en:"Earth",ar:"الأرض",ex:"The Earth is our home.",exAr:"الأرض بيتنا."},
   {en:"Everglades",ar:"الإيفرجليدز (منطقة مستنقعات)",ex:"The Everglades has alligators.",exAr:"الإيفرجليدز فيها تماسيح أمريكية."},
@@ -894,7 +894,7 @@ const YEARS=[
   {en:"scientist",ar:"عالِم",ex:"The scientist studies nature.",exAr:"العالِم بيدرس الطبيعة."},
   {en:"splash",ar:"رشّة مية / يتناثر",ex:"The fish makes a splash.",exAr:"السمكة عملت رشّة مية."}
  ]},
- {n:"ترم ٢ · وحدة ١: \"Hobbies Make Us Shine!\"",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ١: ⁦\"Hobbies Make Us Shine!\"⁩",icon:"📙",words:[
   {en:"board games",ar:"ألعاب لوحية",ex:"We play board games.",exAr:"بنلعب ألعاب لوحية."},
   {en:"cycling",ar:"ركوب العجل",ex:"Cycling is fun.",exAr:"ركوب العجل ممتع."},
   {en:"skating",ar:"تزلّج",ex:"I like skating.",exAr:"بحب التزلّج."},
@@ -913,7 +913,7 @@ const YEARS=[
   {en:"discussion",ar:"نقاش",ex:"We have a discussion.",exAr:"بنعمل نقاش."},
   {en:"survey",ar:"استبيان",ex:"We make a survey about hobbies.",exAr:"بنعمل استبيان عن الهوايات."}
  ]},
- {n:"ترم ٢ · وحدة ٢: At the Doctor's",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٢: ⁦At the Doctor's⁩",icon:"📙",words:[
   {en:"headache",ar:"صداع",ex:"I have a headache.",exAr:"عندي صداع."},
   {en:"sore throat",ar:"التهاب في الزور",ex:"I have a sore throat.",exAr:"عندي التهاب في الزور."},
   {en:"cough",ar:"كحّة",ex:"I have a cough.",exAr:"عندي كحّة."},
@@ -937,7 +937,7 @@ const YEARS=[
   {en:"check-in",ar:"تسجيل الحضور / الدخول",ex:"We do the check-in at the desk.",exAr:"بنسجّل الحضور عند المكتب."},
   {en:"donations",ar:"تبرّعات",ex:"The hospital needs donations.",exAr:"المستشفى محتاجة تبرّعات."}
  ]},
- {n:"ترم ٢ · وحدة ٣: Suitcase Stories",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٣: ⁦Suitcase Stories⁩",icon:"📙",words:[
   {en:"suitcase",ar:"شنطة سفر",ex:"My suitcase is heavy.",exAr:"شنطة سفري تقيلة."},
   {en:"pack",ar:"يحزّم",ex:"I pack my clothes.",exAr:"بحزّم هدومي."},
   {en:"travel",ar:"يسافر / سفر",ex:"I love to travel.",exAr:"بحب السفر."},
@@ -956,7 +956,7 @@ const YEARS=[
   {en:"hike",ar:"يمشي في الجبال",ex:"We hike on a trail.",exAr:"بنمشي في مسار جبلي."},
   {en:"trail",ar:"مسار / طريق جبلي",ex:"The trail is long.",exAr:"المسار طويل."}
  ]},
- {n:"ترم ٢ · وحدة ٤: Jobs in The Animal Kingdom",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٤: ⁦Jobs in The Animal Kingdom⁩",icon:"📙",words:[
   {en:"police dog",ar:"كلب بوليسي",ex:"The police dog finds things.",exAr:"الكلب البوليسي بيلاقي حاجات."},
   {en:"guide dog",ar:"كلب مرشد",ex:"The guide dog helps a blind man.",exAr:"الكلب المرشد بيساعد راجل ضرير."},
   {en:"criminals",ar:"مجرمين",ex:"The police dog catches criminals.",exAr:"الكلب البوليسي بيمسك مجرمين."},
@@ -987,7 +987,7 @@ const YEARS=[
   {en:"pest",ar:"آفة / حشرة ضارة",ex:"A pest eats the crops.",exAr:"الآفة بتاكل المحاصيل."},
   {en:"elegant",ar:"أنيق",ex:"The falcon is elegant.",exAr:"الصقر أنيق."}
  ]},
- {n:"ترم ٢ · وحدة ٥: Our Solar System",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٥: ⁦Our Solar System⁩",icon:"📙",words:[
   {en:"solar system",ar:"المجموعة الشمسية",ex:"The Earth is in the solar system.",exAr:"الأرض في المجموعة الشمسية."},
   {en:"galaxy",ar:"مجرّة",ex:"Our galaxy is the Milky Way.",exAr:"مجرّتنا اسمها درب التبّانة."},
   {en:"planetarium",ar:"قبّة فلكية",ex:"We visit the planetarium.",exAr:"بنزور القبّة الفلكية."},
@@ -1018,7 +1018,7 @@ const YEARS=[
   {en:"soft clouds",ar:"سحاب ناعم",ex:"The planet has soft clouds.",exAr:"الكوكب عليه سحاب ناعم."},
   {en:"glowing",ar:"منوّر / بيلمع",ex:"The star is glowing.",exAr:"النجمة بتلمع."}
  ]},
- {n:"ترم ٢ · وحدة ٦: Offline but Happy",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٦: ⁦Offline but Happy⁩",icon:"📙",words:[
   {en:"tablet",ar:"تابلت",ex:"I play on my tablet.",exAr:"بلعب على التابلت."},
   {en:"Wi-Fi",ar:"واي فاي",ex:"The Wi-Fi is off.",exAr:"الواي فاي مقطوع."},
   {en:"level",ar:"مستوى",ex:"I reach the next level.",exAr:"بوصل للمستوى اللي بعده."},
@@ -1036,7 +1036,7 @@ const YEARS=[
  ]}
 ]},
 {g:6,name:"سادسة ابتدائي",stage:"المرحلة الابتدائية",sets:[
- {n:"ترم ١ · وحدة ١: Amazing Places in Egypt",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ١: ⁦Amazing Places in Egypt⁩",icon:"📗",words:[
   {en:"buy souvenirs",ar:"يشتري تذكارات",ex:"We buy souvenirs in Luxor.",exAr:"بنشتري تذكارات في الأقصر."},
   {en:"make furniture",ar:"يصنع أثاث",ex:"He makes furniture from wood.",exAr:"هو بيصنع أثاث من الخشب."},
   {en:"play music",ar:"يعزف موسيقى",ex:"They play music at night.",exAr:"هم بيعزفوا موسيقى بالليل."},
@@ -1048,7 +1048,7 @@ const YEARS=[
   {en:"landscape",ar:"منظر طبيعي",ex:"The landscape is beautiful.",exAr:"المنظر الطبيعي جميل."},
   {en:"marine life",ar:"الحياة البحرية",ex:"Marine life is amazing.",exAr:"الحياة البحرية مدهشة."}
  ]},
- {n:"ترم ١ · وحدة ٢: Our Nature",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٢: ⁦Our Nature⁩",icon:"📗",words:[
   {en:"natural fertilizer",ar:"سماد طبيعي",ex:"Farmers use natural fertilizer.",exAr:"الفلاحين بيستخدموا سماد طبيعي."},
   {en:"weeds",ar:"حشائش ضارة",ex:"Weeds grow in the garden.",exAr:"الحشائش الضارة بتطلع في الجنينة."},
   {en:"hibiscus",ar:"كركديه",ex:"Hibiscus tea is red.",exAr:"الكركديه لونه أحمر."},
@@ -1066,7 +1066,7 @@ const YEARS=[
   {en:"guide",ar:"مرشد",ex:"The guide shows us the birds.",exAr:"المرشد بيوّرينا الطيور."},
   {en:"rare",ar:"نادر",ex:"This bird is rare.",exAr:"الطير ده نادر."}
  ]},
- {n:"ترم ١ · وحدة ٣: Community Builders",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٣: ⁦Community Builders⁩",icon:"📗",words:[
   {en:"paramedic",ar:"مسعف",ex:"The paramedic helps the injured.",exAr:"المسعف بيساعد المصابين."},
   {en:"architect",ar:"مهندس معماري",ex:"The architect draws the building.",exAr:"المهندس المعماري بيرسم المبنى."},
   {en:"water engineer",ar:"مهندس مياه",ex:"The water engineer fixes pipes.",exAr:"مهندس المياه بيصلّح المواسير."},
@@ -1087,7 +1087,7 @@ const YEARS=[
   {en:"bright",ar:"منوّر / ذكي",ex:"It is a bright day.",exAr:"النهارده يوم منوّر."},
   {en:"embarrassed",ar:"محرج",ex:"I felt embarrassed.",exAr:"حسّيت بإحراج."}
  ]},
- {n:"ترم ١ · وحدة ٤: Resources Around Us",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٤: ⁦Resources Around Us⁩",icon:"📗",words:[
   {en:"material",ar:"خامة / مادة",ex:"Wood is a useful material.",exAr:"الخشب خامة مفيدة."},
   {en:"ancient",ar:"قديم جدًا",ex:"The temple is ancient.",exAr:"المعبد قديم جدًا."},
   {en:"decorate",ar:"يزيّن",ex:"We decorate the room.",exAr:"بنزيّن الأوضة."},
@@ -1113,7 +1113,7 @@ const YEARS=[
   {en:"beak",ar:"منقار",ex:"The bird has a sharp beak.",exAr:"الطير له منقار حاد."},
   {en:"beach",ar:"الشط",ex:"The beach is near the hotel.",exAr:"الشط جنب الأوتيل."}
  ]},
- {n:"ترم ١ · وحدة ٥: Made in Egypt",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٥: ⁦Made in Egypt⁩",icon:"📗",words:[
   {en:"passport",ar:"الباسبور",ex:"My passport is in the bag.",exAr:"الباسبور بتاعي في الشنطة."},
   {en:"luggage",ar:"الشنط",ex:"My luggage is heavy.",exAr:"شنطي تقيلة."},
   {en:"souvenir",ar:"تذكار",ex:"I buy a souvenir.",exAr:"بشتري تذكار."},
@@ -1135,7 +1135,7 @@ const YEARS=[
   {en:"argued",ar:"اتخانق / جادل (ماضي)",ex:"They argued about the plan.",exAr:"هم اتناقشوا بحدّة في الخطة."},
   {en:"sustainable",ar:"مستدام",ex:"We need sustainable energy.",exAr:"محتاجين طاقة مستدامة."}
  ]},
- {n:"ترم ١ · وحدة ٦: Water Savers",icon:"📗",words:[
+ {n:"ترم ١ · وحدة ٦: ⁦Water Savers⁩",icon:"📗",words:[
   {en:"drip",ar:"نقطة / يقطّر",ex:"The tap drips all night.",exAr:"الحنفية بتقطّر طول الليل."},
   {en:"overflow",ar:"يفيض",ex:"The bath may overflow.",exAr:"البانيو ممكن يفيض."},
   {en:"puddles",ar:"برك صغيرة",ex:"There are puddles on the floor.",exAr:"فيه برك مية صغيرة على الأرض."},
@@ -1145,7 +1145,7 @@ const YEARS=[
   {en:"tap",ar:"حنفية",ex:"Turn off the tap.",exAr:"اقفل الحنفية."},
   {en:"pipe",ar:"ماسورة",ex:"The pipe is broken.",exAr:"الماسورة مكسورة."}
  ]},
- {n:"ترم ٢ · وحدة ١: Celebrating Creativity",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ١: ⁦Celebrating Creativity⁩",icon:"📙",words:[
   {en:"whisper",ar:"يهمس",ex:"Whisper in the museum.",exAr:"اهمس في المتحف."},
   {en:"canvas",ar:"قماش رسم",ex:"She paints on a canvas.",exAr:"هي بترسم على قماش."},
   {en:"paintbrush",ar:"فرشاة رسم",ex:"I wash my paintbrush.",exAr:"بغسل فرشاة الرسم."},
@@ -1161,7 +1161,7 @@ const YEARS=[
   {en:"renaissance",ar:"عصر النهضة",ex:"The Renaissance was a time of art.",exAr:"عصر النهضة كان وقت الفن."},
   {en:"sketch",ar:"رسمة تخطيطية",ex:"I make a quick sketch.",exAr:"بعمل رسمة تخطيطية سريعة."}
  ]},
- {n:"ترم ٢ · وحدة ٢: Wonderful Inventions",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٢: ⁦Wonderful Inventions⁩",icon:"📙",words:[
   {en:"invention",ar:"اختراع",ex:"The telephone is a great invention.",exAr:"التليفون اختراع عظيم."},
   {en:"gadgets",ar:"أجهزة صغيرة",ex:"He loves gadgets.",exAr:"هو بيحب الأجهزة الصغيرة."},
   {en:"blueprint",ar:"مخطط / رسم هندسي",ex:"The engineer draws a blueprint.",exAr:"المهندس بيرسم مخطط."},
@@ -1178,7 +1178,7 @@ const YEARS=[
   {en:"design",ar:"يصمّم / تصميم",ex:"I design a new robot.",exAr:"بصمّم روبوت جديد."},
   {en:"accurate",ar:"دقيق",ex:"The clock is accurate.",exAr:"الساعة دقيقة."}
  ]},
- {n:"ترم ٢ · وحدة ٣: Hidden Gems of Egypt",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٣: ⁦Hidden Gems of Egypt⁩",icon:"📙",words:[
   {en:"burial",ar:"دفن / مدفن",ex:"This is a burial place.",exAr:"ده مكان دفن."},
   {en:"archaeologist",ar:"عالِم آثار",ex:"The archaeologist finds old things.",exAr:"عالِم الآثار بيلاقي حاجات قديمة."},
   {en:"discover",ar:"يكتشف",ex:"They discover a tomb.",exAr:"هم بيكتشفوا مقبرة."},
@@ -1192,7 +1192,7 @@ const YEARS=[
   {en:"craftsman",ar:"حِرَفي",ex:"The craftsman makes pots.",exAr:"الحِرَفي بيعمل فخار."},
   {en:"pattern",ar:"نقش / نمط",ex:"The wall has a nice pattern.",exAr:"الحيطة عليها نقش حلو."}
  ]},
- {n:"ترم ٢ · وحدة ٤: Egypt on The Move",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٤: ⁦Egypt on The Move⁩",icon:"📙",words:[
   {en:"infrastructure",ar:"بنية تحتية",ex:"Egypt builds new infrastructure.",exAr:"مصر بتبني بنية تحتية جديدة."},
   {en:"determination",ar:"عزيمة",ex:"He works with determination.",exAr:"هو بيشتغل بعزيمة."},
   {en:"highway",ar:"طريق سريع",ex:"The highway is wide.",exAr:"الطريق السريع واسع."},
@@ -1205,7 +1205,7 @@ const YEARS=[
   {en:"industry",ar:"صناعة",ex:"Industry creates jobs.",exAr:"الصناعة بتعمل وظايف."},
   {en:"self-reliant",ar:"معتمد على نفسه",ex:"We want to be self-reliant.",exAr:"عايزين نعتمد على نفسنا."}
  ]},
- {n:"ترم ٢ · وحدة ٥: Safe and Smart Transportation from Egypt's Future",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٥: ⁦Safe and Smart Transportation from Egypt's Future⁩",icon:"📙",words:[
   {en:"announcement",ar:"إعلان صوتي",ex:"Listen to the announcement.",exAr:"اسمع الإعلان."},
   {en:"ticket machine",ar:"ماكينة تذاكر",ex:"I buy a ticket from the ticket machine.",exAr:"بشتري تذكرة من ماكينة التذاكر."},
   {en:"elevator",ar:"أسانسير",ex:"We take the elevator.",exAr:"بنركب الأسانسير."},
@@ -1222,7 +1222,7 @@ const YEARS=[
   {en:"self-driving",ar:"ذاتية القيادة",ex:"A self-driving car has no driver.",exAr:"العربية ذاتية القيادة مفيهاش سواق."},
   {en:"renewable energy",ar:"طاقة متجدّدة",ex:"Wind is renewable energy.",exAr:"الهوا طاقة متجدّدة."}
  ]},
- {n:"ترم ٢ · وحدة ٦: Story Time: The Library That Time Forgot",icon:"📙",words:[
+ {n:"ترم ٢ · وحدة ٦: ⁦Story Time: The Library That Time Forgot⁩",icon:"📙",words:[
   {en:"fountain",ar:"نافورة",ex:"The fountain is in the garden.",exAr:"النافورة في الجنينة."},
   {en:"clogged",ar:"مسدود",ex:"The pipe is clogged.",exAr:"الماسورة مسدودة."},
   {en:"stacks",ar:"أرفف / أكوام",ex:"The books are in tall stacks.",exAr:"الكتب في أرفف عالية."},
