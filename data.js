@@ -179,7 +179,9 @@ const YEARS=[
   {en:"flower",ar:"الزهرة",ex:"This flower is yellow.",exAr:"الزهرة دي صفرا."},
   {en:"grass",ar:"النجيلة",ex:"The children sit on the grass.",exAr:"الأطفال بيقعدوا على النجيلة."},
   {en:"stone",ar:"الحجر",ex:"The stone is heavy.",exAr:"الحجر تقيل."},
-  {en:"sky",ar:"السما",ex:"The sky is blue today.",exAr:"السما زرقا النهاردة."}
+  {en:"sky",ar:"السما",ex:"The sky is blue today.",exAr:"السما زرقا النهاردة."},
+  {en:"forest",ar:"الغابة",ex:"The forest is very big.",exAr:"الغابة كبيرة جدًا."},
+  {en:"island",ar:"الجزيرة",ex:"We go to a small island.",exAr:"بنروح جزيرة صغيرة."}
  ]},
  {n:"الصحة",icon:"🩺",words:[
   {en:"sick",ar:"عيان",ex:"My brother is sick today.",exAr:"أخويا عيان النهاردة."},
@@ -189,7 +191,9 @@ const YEARS=[
   {en:"exercise",ar:"التمرين",ex:"Exercise is good for you.",exAr:"التمرين مفيد ليك."},
   {en:"rest",ar:"الراحة",ex:"You need some rest.",exAr:"محتاج شوية راحة."},
   {en:"pain",ar:"الوجع",ex:"I have pain in my back.",exAr:"عندي وجع في ضهري."},
-  {en:"strong",ar:"قوي",ex:"My father is strong.",exAr:"بابا قوي."}
+  {en:"strong",ar:"قوي",ex:"My father is strong.",exAr:"بابا قوي."},
+  {en:"healthy",ar:"صحيح",ex:"Vegetables keep me healthy.",exAr:"الخضار بتخليني صحيح."},
+  {en:"hurt",ar:"يوجع",ex:"My leg hurts.",exAr:"رجلي بتوجعني."}
  ]},
  {n:"أفعال أكتر",icon:"🤝",words:[
   {en:"help",ar:"يساعد",ex:"I help my mother at home.",exAr:"بساعد أمي في البيت."},
@@ -199,7 +203,9 @@ const YEARS=[
   {en:"buy",ar:"يشتري",ex:"My father buys fruit.",exAr:"بابا بيشتري فاكهة."},
   {en:"sell",ar:"يبيع",ex:"They sell bread in the shop.",exAr:"بيبيعوا عيش في الدكان."},
   {en:"give",ar:"يدّي",ex:"Give me the pen, please.",exAr:"اديني القلم، لو سمحت."},
-  {en:"take",ar:"ياخد",ex:"Take your bag with you.",exAr:"خد شنطتك معاك."}
+  {en:"take",ar:"ياخد",ex:"Take your bag with you.",exAr:"خد شنطتك معاك."},
+  {en:"choose",ar:"يختار",ex:"Choose a book, please.",exAr:"اختار كتاب، لو سمحت."},
+  {en:"build",ar:"يبني",ex:"We build a small house.",exAr:"بنبني بيت صغير."}
  ]},
  {n:"وصف",icon:"📏",words:[
   {en:"long",ar:"طويل",ex:"The street is long.",exAr:"الشارع طويل."},
@@ -209,7 +215,81 @@ const YEARS=[
   {en:"easy",ar:"ساهل",ex:"The test is easy.",exAr:"الامتحان ساهل."},
   {en:"hard",ar:"صعب",ex:"This question is hard.",exAr:"السؤال ده صعب."},
   {en:"new",ar:"جديد",ex:"I have a new book.",exAr:"عندي كتاب جديد."},
-  {en:"old",ar:"قديم",ex:"My bike is old.",exAr:"عجلتي قديمة."}
+  {en:"old",ar:"قديم",ex:"My bike is old.",exAr:"عجلتي قديمة."},
+  {en:"heavy",ar:"تقيل",ex:"The bag is heavy.",exAr:"الشنطة تقيلة."},
+  {en:"light",ar:"خفيف",ex:"The box is light.",exAr:"العلبة خفيفة."}
+ ]},
+ {n:"البيت والأثاث",icon:"🛋",words:[
+  {en:"fridge",ar:"التلاجة",ex:"The milk is in the fridge.",exAr:"اللبن في التلاجة."},
+  {en:"sofa",ar:"الكنبة",ex:"We sit on the sofa.",exAr:"بنقعد على الكنبة."},
+  {en:"curtain",ar:"الستارة",ex:"Close the curtain, please.",exAr:"اقفل الستارة، لو سمحت."},
+  {en:"mirror",ar:"المراية",ex:"I look in the mirror.",exAr:"ببص في المراية."},
+  {en:"cupboard",ar:"الدولاب",ex:"My clothes are in the cupboard.",exAr:"هدومي في الدولاب."},
+  {en:"blanket",ar:"البطانية",ex:"The blanket is warm.",exAr:"البطانية دافية."},
+  {en:"towel",ar:"الفوطة",ex:"I dry my hands with a towel.",exAr:"بنشف إيديا بالفوطة."},
+  {en:"plate",ar:"الطبق",ex:"The plate is clean.",exAr:"الطبق نضيف."},
+  {en:"spoon",ar:"المعلقة",ex:"I eat rice with a spoon.",exAr:"بكل الرز بالمعلقة."},
+  {en:"fork",ar:"الشوكة",ex:"Use a fork, please.",exAr:"استخدم الشوكة، لو سمحت."}
+ ]},
+ {n:"المدرسة والحصة",icon:"📚",words:[
+  {en:"lesson",ar:"الدرس",ex:"The lesson is easy.",exAr:"الدرس ساهل."},
+  {en:"homework",ar:"الواجب",ex:"I do my homework at night.",exAr:"بعمل واجبي بالليل."},
+  {en:"exam",ar:"الامتحان",ex:"The exam is next week.",exAr:"الامتحان الأسبوع الجاي."},
+  {en:"notebook",ar:"الكشكول",ex:"Write in your notebook.",exAr:"اكتب في كشكولك."},
+  {en:"ruler",ar:"المسطرة",ex:"My ruler is long.",exAr:"مسطرتي طويلة."},
+  {en:"eraser",ar:"الأستيكة",ex:"Can I use your eraser?",exAr:"أقدر أستخدم الأستيكة بتاعتك؟"},
+  {en:"board",ar:"السبورة",ex:"Look at the board.",exAr:"بص على السبورة."},
+  {en:"classroom",ar:"الفصل",ex:"Our classroom is big.",exAr:"فصلنا كبير."},
+  {en:"library",ar:"المكتبة",ex:"I read in the library.",exAr:"بقرا في المكتبة."},
+  {en:"break",ar:"الفسحة",ex:"We play at break.",exAr:"بنلعب في الفسحة."}
+ ]},
+ {n:"الوقت والروتين",icon:"⏰",words:[
+  {en:"early",ar:"بدري",ex:"I wake up early.",exAr:"بصحى بدري."},
+  {en:"late",ar:"متأخر",ex:"The bus is late.",exAr:"الأتوبيس متأخر."},
+  {en:"always",ar:"دايمًا",ex:"I always drink milk.",exAr:"أنا دايمًا بشرب لبن."},
+  {en:"never",ar:"أبدًا",ex:"He never eats fish.",exAr:"هو أبدًا ما بياكل سمك."},
+  {en:"sometimes",ar:"أحيانًا",ex:"Sometimes I walk to school.",exAr:"أحيانًا بمشي للمدرسة."},
+  {en:"today",ar:"النهاردة",ex:"Today is Friday.",exAr:"النهاردة الجمعة."},
+  {en:"tomorrow",ar:"بكرة",ex:"We have a test tomorrow.",exAr:"عندنا امتحان بكرة."},
+  {en:"yesterday",ar:"إمبارح",ex:"Yesterday was hot.",exAr:"إمبارح كان حر."},
+  {en:"soon",ar:"قريب",ex:"The bus comes soon.",exAr:"الأتوبيس بييجي قريب."},
+  {en:"wait",ar:"يستنى",ex:"Wait for me, please.",exAr:"استنيني، لو سمحت."}
+ ]},
+ {n:"المدينة والخدمات",icon:"🏙",words:[
+  {en:"bank",ar:"البنك",ex:"My father works in a bank.",exAr:"بابا بيشتغل في بنك."},
+  {en:"bakery",ar:"الفرن",ex:"We buy bread from the bakery.",exAr:"بنشتري العيش من الفرن."},
+  {en:"pharmacy",ar:"الصيدلية",ex:"The pharmacy is open.",exAr:"الصيدلية مفتوحة."},
+  {en:"garage",ar:"الجراج",ex:"The car is in the garage.",exAr:"العربية في الجراج."},
+  {en:"factory",ar:"المصنع",ex:"My uncle works in a factory.",exAr:"عمي بيشتغل في مصنع."},
+  {en:"cinema",ar:"السينما",ex:"We watch a film at the cinema.",exAr:"بنشوف فيلم في السينما."},
+  {en:"club",ar:"النادي",ex:"We swim at the club.",exAr:"بنعوم في النادي."},
+  {en:"playground",ar:"الملعب",ex:"The children run in the playground.",exAr:"الأطفال بيجروا في الملعب."},
+  {en:"bridge",ar:"الكوبري",ex:"We walk on the bridge.",exAr:"بنمشي على الكوبري."},
+  {en:"tunnel",ar:"النفق",ex:"The train goes in a tunnel.",exAr:"القطر بيمشي في نفق."}
+ ]},
+ {n:"أفعال الحركة",icon:"🏃",words:[
+  {en:"carry",ar:"يشيل",ex:"I carry my bag.",exAr:"بشيل شنطتي."},
+  {en:"push",ar:"يزق",ex:"Push the door, please.",exAr:"زُق الباب، لو سمحت."},
+  {en:"pull",ar:"يشد",ex:"Pull the rope.",exAr:"اشد الحبل."},
+  {en:"throw",ar:"يرمي",ex:"Throw the ball to me.",exAr:"ارمي الكورة عليّا."},
+  {en:"catch",ar:"يمسك",ex:"Catch the ball!",exAr:"امسك الكورة!"},
+  {en:"climb",ar:"يطلع",ex:"We climb the mountain.",exAr:"بنطلع الجبل."},
+  {en:"draw",ar:"يرسم",ex:"I draw a cat.",exAr:"برسم قطة."},
+  {en:"sing",ar:"يغني",ex:"She sings a song.",exAr:"هي بتغني أغنية."},
+  {en:"dance",ar:"يرقص",ex:"We dance at the party.",exAr:"بنرقص في الحفلة."},
+  {en:"laugh",ar:"يضحك",ex:"The baby laughs.",exAr:"البيبي بيضحك."}
+ ]},
+ {n:"كلمات وصفية",icon:"🎨",words:[
+  {en:"beautiful",ar:"جميل",ex:"The garden is beautiful.",exAr:"الجنينة جميلة."},
+  {en:"quiet",ar:"هادي",ex:"The street is quiet.",exAr:"الشارع هادي."},
+  {en:"loud",ar:"عالي",ex:"The music is loud.",exAr:"الموسيقى عالية."},
+  {en:"dirty",ar:"وسخ",ex:"My shoes are dirty.",exAr:"جزمتي وسخة."},
+  {en:"empty",ar:"فاضي",ex:"The box is empty.",exAr:"العلبة فاضية."},
+  {en:"full",ar:"مليان",ex:"The bus is full.",exAr:"الأتوبيس مليان."},
+  {en:"funny",ar:"مضحك",ex:"The story is funny.",exAr:"الحكاية مضحكة."},
+  {en:"kind",ar:"طيب",ex:"My teacher is kind.",exAr:"المستر بتاعي طيب."},
+  {en:"brave",ar:"شجاع",ex:"The boy is brave.",exAr:"الولد شجاع."},
+  {en:"polite",ar:"مؤدب",ex:"Be polite, please.",exAr:"خليك مؤدب، لو سمحت."}
  ]}
 ]},
 {g:6,name:"سادسة ابتدائي",stage:"المرحلة الابتدائية",sets:[
@@ -221,7 +301,9 @@ const YEARS=[
   {en:"luggage",ar:"الشنط",ex:"My luggage is heavy.",exAr:"شنطي تقيلة."},
   {en:"map",ar:"الخريطة",ex:"Look at the map.",exAr:"بص على الخريطة."},
   {en:"camera",ar:"الكاميرا",ex:"He takes photos with his camera.",exAr:"بيصوّر بالكاميرا بتاعته."},
-  {en:"passport",ar:"الباسبور",ex:"My passport is in the bag.",exAr:"الباسبور بتاعي في الشنطة."}
+  {en:"passport",ar:"الباسبور",ex:"My passport is in the bag.",exAr:"الباسبور بتاعي في الشنطة."},
+  {en:"journey",ar:"الرحلة",ex:"The journey is long.",exAr:"الرحلة طويلة."},
+  {en:"suitcase",ar:"الشنطة الكبيرة",ex:"My suitcase is heavy.",exAr:"شنطتي تقيلة."}
  ]},
  {n:"التكنولوجيا",icon:"💻",words:[
   {en:"phone",ar:"الموبايل",ex:"My phone is new.",exAr:"موبايلي جديد."},
@@ -231,7 +313,9 @@ const YEARS=[
   {en:"screen",ar:"الشاشة",ex:"The screen is big.",exAr:"الشاشة كبيرة."},
   {en:"video",ar:"الفيديو",ex:"We watch a video in class.",exAr:"بنشوف فيديو في الحصة."},
   {en:"password",ar:"الباسورد",ex:"Do not tell anyone your password.",exAr:"ماتقولش الباسورد لحد."},
-  {en:"email",ar:"الإيميل",ex:"I check my email every day.",exAr:"بشيّك على الإيميل كل يوم."}
+  {en:"email",ar:"الإيميل",ex:"I check my email every day.",exAr:"بشيّك على الإيميل كل يوم."},
+  {en:"website",ar:"الموقع",ex:"This website is useful.",exAr:"الموقع ده مفيد."},
+  {en:"download",ar:"ينزّل",ex:"I download the video.",exAr:"بنزّل الفيديو."}
  ]},
  {n:"الرياضة",icon:"🏆",words:[
   {en:"football",ar:"الكورة",ex:"We play football after school.",exAr:"بنلعب كورة بعد المدرسة."},
@@ -241,7 +325,9 @@ const YEARS=[
   {en:"lose",ar:"يخسر",ex:"We do not like to lose.",exAr:"مش بنحب نخسر."},
   {en:"player",ar:"اللاعب",ex:"The player is very fast.",exAr:"اللاعب سريع جدًا."},
   {en:"match",ar:"المباراة",ex:"The match is on Friday.",exAr:"المباراة يوم الجمعة."},
-  {en:"hobby",ar:"الهواية",ex:"Reading is my favourite hobby.",exAr:"القراية هوايتي المفضلة."}
+  {en:"hobby",ar:"الهواية",ex:"Reading is my favourite hobby.",exAr:"القراية هوايتي المفضلة."},
+  {en:"referee",ar:"الحكم",ex:"The referee is fair.",exAr:"الحكم عادل."},
+  {en:"score",ar:"النتيجة",ex:"What is the score?",exAr:"إيه النتيجة؟"}
  ]},
  {n:"كلمات نافعة",icon:"💡",words:[
   {en:"important",ar:"مهم",ex:"English is important for work.",exAr:"الإنجليزي مهم للشغل."},
@@ -251,7 +337,81 @@ const YEARS=[
   {en:"idea",ar:"الفكرة",ex:"That is a good idea.",exAr:"دي فكرة حلوة."},
   {en:"plan",ar:"الخطة",ex:"We have a plan for the trip.",exAr:"عندنا خطة للرحلة."},
   {en:"ready",ar:"جاهز",ex:"I am ready for the test.",exAr:"أنا جاهز للامتحان."},
-  {en:"careful",ar:"حريص",ex:"Be careful on the road.",exAr:"خد بالك في الطريق."}
+  {en:"careful",ar:"حريص",ex:"Be careful on the road.",exAr:"خد بالك في الطريق."},
+  {en:"decide",ar:"يقرر",ex:"I decide to go now.",exAr:"قررت أمشي دلوقتي."},
+  {en:"explain",ar:"يشرح",ex:"Please explain the lesson.",exAr:"اشرح الدرس، لو سمحت."}
+ ]},
+ {n:"العمل والمال",icon:"💼",words:[
+  {en:"job",ar:"الوظيفة",ex:"My father has a good job.",exAr:"بابا عنده وظيفة حلوة."},
+  {en:"salary",ar:"المرتب",ex:"He gets his salary every month.",exAr:"بياخد مرتبه كل شهر."},
+  {en:"money",ar:"الفلوس",ex:"I need some money.",exAr:"محتاج شوية فلوس."},
+  {en:"price",ar:"السعر",ex:"What is the price?",exAr:"إيه السعر؟"},
+  {en:"cheap",ar:"رخيص",ex:"This bag is cheap.",exAr:"الشنطة دي رخيصة."},
+  {en:"expensive",ar:"غالي",ex:"That phone is expensive.",exAr:"الموبايل ده غالي."},
+  {en:"customer",ar:"الزبون",ex:"The customer wants bread.",exAr:"الزبون عايز عيش."},
+  {en:"manager",ar:"المدير",ex:"The manager is in his office.",exAr:"المدير في مكتبه."},
+  {en:"office",ar:"المكتب",ex:"Our office is small.",exAr:"مكتبنا صغير."},
+  {en:"meeting",ar:"الاجتماع",ex:"The meeting is at ten.",exAr:"الاجتماع الساعة عشرة."}
+ ]},
+ {n:"البيئة",icon:"🌍",words:[
+  {en:"environment",ar:"البيئة",ex:"We must keep the environment clean.",exAr:"لازم نحافظ على البيئة نضيفة."},
+  {en:"pollution",ar:"التلوث",ex:"Pollution is a big problem.",exAr:"التلوث مشكلة كبيرة."},
+  {en:"rubbish",ar:"الزبالة",ex:"Put the rubbish in the bin.",exAr:"حط الزبالة في السلة."},
+  {en:"recycle",ar:"نعيد التدوير",ex:"We recycle paper.",exAr:"بنعيد تدوير الورق."},
+  {en:"plastic",ar:"البلاستيك",ex:"Do not use plastic bags.",exAr:"ماتستخدمش شنط بلاستيك."},
+  {en:"energy",ar:"الطاقة",ex:"The sun gives us energy.",exAr:"الشمس بتدينا طاقة."},
+  {en:"save",ar:"يوفّر",ex:"Save water, please.",exAr:"وفّر الميّة، لو سمحت."},
+  {en:"waste",ar:"يضيّع",ex:"Do not waste food.",exAr:"ماتضيعش الأكل."},
+  {en:"protect",ar:"يحمي",ex:"We protect the animals.",exAr:"بنحمي الحيوانات."},
+  {en:"planet",ar:"الكوكب",ex:"The earth is our planet.",exAr:"الأرض كوكبنا."}
+ ]},
+ {n:"أفعال متقدمة",icon:"⚡",words:[
+  {en:"describe",ar:"يوصف",ex:"Describe your house.",exAr:"اوصف بيتك."},
+  {en:"compare",ar:"يقارن",ex:"Compare the two books.",exAr:"قارن بين الكتابين."},
+  {en:"improve",ar:"يحسّن",ex:"I improve my English.",exAr:"بحسّن إنجليزي."},
+  {en:"prepare",ar:"يجهّز",ex:"I prepare my bag.",exAr:"بجهّز شنطتي."},
+  {en:"arrive",ar:"يوصل",ex:"We arrive at nine.",exAr:"بنوصل الساعة تسعة."},
+  {en:"leave",ar:"يمشي",ex:"We leave school at two.",exAr:"بنمشي من المدرسة الساعة اتنين."},
+  {en:"return",ar:"يرجع",ex:"He returns at night.",exAr:"هو بيرجع بالليل."},
+  {en:"follow",ar:"يتبع",ex:"Follow me, please.",exAr:"اتبعني، لو سمحت."},
+  {en:"avoid",ar:"يتجنّب",ex:"Avoid the busy road.",exAr:"اتجنّب الطريق الزحمة."},
+  {en:"allow",ar:"يسمح",ex:"My father allows me to go.",exAr:"بابا بيسمحلي أروح."}
+ ]},
+ {n:"صفات متقدمة",icon:"⭐",words:[
+  {en:"possible",ar:"ممكن",ex:"It is possible to finish today.",exAr:"ممكن نخلص النهاردة."},
+  {en:"impossible",ar:"مستحيل",ex:"This is impossible.",exAr:"ده مستحيل."},
+  {en:"useful",ar:"مفيد",ex:"This book is useful.",exAr:"الكتاب ده مفيد."},
+  {en:"dangerous",ar:"خطر",ex:"The road is dangerous.",exAr:"الطريق خطر."},
+  {en:"safe",ar:"آمن",ex:"The place is safe.",exAr:"المكان آمن."},
+  {en:"simple",ar:"بسيط",ex:"The idea is simple.",exAr:"الفكرة بسيطة."},
+  {en:"modern",ar:"حديث",ex:"This phone is modern.",exAr:"الموبايل ده حديث."},
+  {en:"ancient",ar:"قديم جدًا",ex:"The temple is ancient.",exAr:"المعبد قديم جدًا."},
+  {en:"popular",ar:"منتشر",ex:"Football is popular in Egypt.",exAr:"الكورة منتشرة في مصر."},
+  {en:"famous",ar:"مشهور",ex:"He is a famous player.",exAr:"هو لاعب مشهور."}
+ ]},
+ {n:"التواصل والرأي",icon:"💬",words:[
+  {en:"opinion",ar:"الرأي",ex:"What is your opinion?",exAr:"إيه رأيك؟"},
+  {en:"agree",ar:"يوافق",ex:"I agree with you.",exAr:"أنا موافقك."},
+  {en:"disagree",ar:"يختلف",ex:"I disagree with this idea.",exAr:"أنا مختلف مع الفكرة دي."},
+  {en:"discuss",ar:"يناقش",ex:"We discuss the lesson.",exAr:"بنناقش الدرس."},
+  {en:"suggest",ar:"يقترح",ex:"I suggest this plan.",exAr:"أنا باقترح الخطة دي."},
+  {en:"prefer",ar:"يفضّل",ex:"I prefer tea.",exAr:"أنا بفضّل الشاي."},
+  {en:"promise",ar:"يوعد",ex:"I promise to help.",exAr:"بوعدك أساعد."},
+  {en:"invite",ar:"يعزم",ex:"I invite my friends.",exAr:"بعزم أصحابي."},
+  {en:"thank",ar:"يشكر",ex:"I thank my teacher.",exAr:"بشكر المستر."},
+  {en:"apologize",ar:"يعتذر",ex:"I apologize for being late.",exAr:"أنا بعتذر إني اتأخرت."}
+ ]},
+ {n:"العلوم والطبيعة",icon:"🔭",words:[
+  {en:"earth",ar:"الأرض",ex:"The earth goes round the sun.",exAr:"الأرض بتلف حوالين الشمس."},
+  {en:"moon",ar:"القمر",ex:"The moon is bright.",exAr:"القمر منوّر."},
+  {en:"star",ar:"النجمة",ex:"I see one star.",exAr:"شايف نجمة."},
+  {en:"space",ar:"الفضاء",ex:"The rocket goes to space.",exAr:"الصاروخ بيروح الفضاء."},
+  {en:"seed",ar:"البذرة",ex:"The seed grows fast.",exAr:"البذرة بتكبر بسرعة."},
+  {en:"root",ar:"الجذر",ex:"The root is under the ground.",exAr:"الجذر تحت الأرض."},
+  {en:"insect",ar:"الحشرة",ex:"This insect is small.",exAr:"الحشرة دي صغيرة."},
+  {en:"weather",ar:"الجو",ex:"The weather is nice today.",exAr:"الجو حلو النهاردة."},
+  {en:"temperature",ar:"الحرارة",ex:"The temperature is high.",exAr:"الحرارة عالية."},
+  {en:"machine",ar:"الآلة",ex:"This machine is new.",exAr:"الآلة دي جديدة."}
  ]}
 ]}
 ];
