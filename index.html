@@ -171,7 +171,7 @@ body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,106,43,.10),tran
  <div class="screen" id="s-quiz">
   <div class="lbar">
    <button class="back" id="backQ">↩</button>
-   <div class="lhead"><span class="t">كويز</span><span class="s" id="qPos"></span></div>
+   <div class="lhead"><span class="t" id="qTitle">كويز</span><span class="s" id="qPos"></span></div>
   </div>
   <div class="body" id="qBody"></div>
  </div>
@@ -273,7 +273,7 @@ let curSet=0;
 function openSet(i){
  curSet=i;const s=Y.sets[i];
  $('setTitle').textContent=s.n;
- $('setSub').textContent=s.words.length+' كلمة · دوس على الكلمة تسمعها';
+ $('setSub').textContent=Y.name+' · '+s.words.length+' كلمات';
  const b=$('setBody');b.innerHTML='';
  s.words.forEach(w=>{
   const d=document.createElement('div');d.className='wc';
@@ -314,7 +314,7 @@ $('backFc').onclick=()=>{show('s-home');buildHome()};
 let qs=[],qi=0,qScore=0,qSet=0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startQuiz(i){
- qSet=i;const s=Y.sets[i];
+ qSet=i;const s=Y.sets[i];$('qTitle').textContent='كويز · '+s.n;
  const all=[];Y.sets.forEach(x=>x.words.forEach(w=>all.push(w)));
  const pick=shuffle(s.words.slice()).slice(0,3);
  qs=pick.map(w=>{
