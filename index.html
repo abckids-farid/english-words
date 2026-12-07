@@ -223,7 +223,7 @@ img{-webkit-user-drag:none}
    <button class="btn" id="startBtn">ابدأ من الأول ▶</button>
   </div>
   <div class="foot">
-   <div class="ver">v3.1</div>
+   <div class="ver">v3.2</div>
    <div class="rule"></div>
    <div class="sig">English with Farid</div>
   </div>
@@ -361,10 +361,10 @@ function buildStrip(){
 function buildHome(){
  $('yearTitle').textContent=Y.name;
  const total=Y.sets.reduce((n,s)=>n+s.words.length,0);
- $('yearSub').textContent=total+' كلمة · '+Y.sets.length+' مجموعات · كويز بعد كل مجموعة';
+ $('yearSub').textContent=total+' كلمة · '+Y.sets.length+' وحدات · كويز بعد كل وحدة';
  $('stats').innerHTML=
   '<div class="stat"><b>'+total+'</b><span>كلمة في السنة</span></div>'+
-  '<div class="stat"><b>'+Y.sets.length+'</b><span>مجموعات</span></div>'+
+  '<div class="stat"><b>'+Y.sets.length+'</b><span>وحدات</span></div>'+
   '<div class="stat"><b class="o">'+prog.stars+'</b><span>نجمة</span></div>';
  const g=$('grid');g.innerHTML='';
  Y.sets.forEach((s,i)=>{
@@ -527,7 +527,7 @@ function showCert(){
  $('certSub').textContent=Y.name;
  $('certBody').innerHTML='<div class="cert"><div class="in"><div class="medal">🏅</div>'+
   '<h2>شهادة إتمام</h2><div class="nm">'+esc(Y.name)+'</div>'+
-  '<div style="font-size:12.5px;color:var(--mut);margin-top:6px">خلّص كل مجموعات الكلمات وعمل الكويزات</div>'+
+  '<div style="font-size:12.5px;color:var(--mut);margin-top:6px">خلّص كل وحدات الكلمات وعمل الكويزات</div>'+
   '<div class="stars">⭐ '+prog.stars+'</div><div class="d">'+d+'</div>'+
   '<div class="wsig"><span>English with Farid</span></div></div></div>';
  show('s-cert');
