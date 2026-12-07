@@ -85,5 +85,47 @@ const YEARS=[
   {en:"jump",ar:"ينط",ex:"The cat can jump.",exAr:"القطة بتعرف تنط."},
   {en:"swim",ar:"يعوم",ex:"Fish swim in water.",exAr:"السمك بيعوم في الميّة."}
  ]}
+]},
+{g:3,name:"تالتة ابتدائي",stage:"المرحلة الابتدائية",sets:[
+ {n:"أيام ووقت",icon:"🕐",words:[
+  {en:"day",ar:"اليوم",ex:"I read every day.",exAr:"بقرا كل يوم."},
+  {en:"week",ar:"الأسبوع",ex:"There are seven days in a week.",exAr:"الأسبوع فيه سبع أيام."},
+  {en:"month",ar:"الشهر",ex:"This month is May.",exAr:"الشهر ده مايو."},
+  {en:"year",ar:"السنة",ex:"A year has twelve months.",exAr:"السنة فيها اتناشر شهر."},
+  {en:"morning",ar:"الصبح",ex:"I wake up in the morning.",exAr:"بصحى الصبح."},
+  {en:"night",ar:"الليل",ex:"We sleep at night.",exAr:"بنام بالليل."},
+  {en:"clock",ar:"الساعة",ex:"The clock is on the wall.",exAr:"الساعة على الحيطة."},
+  {en:"time",ar:"الوقت",ex:"It is time for school.",exAr:"ده وقت المدرسة."}
+ ]},
+ {n:"الجو والفصول",icon:"☀",words:[
+  {en:"sun",ar:"الشمس",ex:"The sun is very hot.",exAr:"الشمس حر جدًا."},
+  {en:"rain",ar:"المطر",ex:"The rain is heavy today.",exAr:"المطر غزير النهاردة."},
+  {en:"wind",ar:"الهوا",ex:"The wind is strong.",exAr:"الهوا شديد."},
+  {en:"cloud",ar:"السحابة",ex:"There is one cloud in the sky.",exAr:"فيه سحابة في السما."},
+  {en:"hot",ar:"حر",ex:"It is hot in summer.",exAr:"الجو حر في الصيف."},
+  {en:"cold",ar:"ساقع",ex:"The water is cold.",exAr:"الميّة ساقعة."},
+  {en:"summer",ar:"الصيف",ex:"We swim in summer.",exAr:"بنعوم في الصيف."},
+  {en:"winter",ar:"الشتا",ex:"Winter is cold.",exAr:"الشتا برد."}
+ ]},
+ {n:"أماكن في البلد",icon:"🏙",words:[
+  {en:"shop",ar:"الدكان",ex:"The shop is near my house.",exAr:"الدكان جنب بيتنا."},
+  {en:"street",ar:"الشارع",ex:"The street is wide.",exAr:"الشارع واسع."},
+  {en:"park",ar:"الجنينة",ex:"We walk in the park.",exAr:"بنتمشى في الجنينة."},
+  {en:"market",ar:"السوق",ex:"My mother goes to the market.",exAr:"أمي بتروح السوق."},
+  {en:"hospital",ar:"المستشفى",ex:"The doctor works in the hospital.",exAr:"الدكتور بيشتغل في المستشفى."},
+  {en:"bus",ar:"الأتوبيس",ex:"I go to school by bus.",exAr:"بروح المدرسة بالأتوبيس."},
+  {en:"car",ar:"العربية",ex:"My father has a car.",exAr:"بابا عنده عربية."},
+  {en:"farm",ar:"المزرعة",ex:"The farmer works on the farm.",exAr:"الفلاح بيشتغل في المزرعة."}
+ ]},
+ {n:"أفعال كل يوم",icon:"✍",words:[
+  {en:"eat",ar:"ياكل",ex:"I eat lunch at two.",exAr:"بتغدى الساعة اتنين."},
+  {en:"drink",ar:"يشرب",ex:"She drinks water.",exAr:"هي بتشرب ميّة."},
+  {en:"sleep",ar:"ينام",ex:"The baby sleeps a lot.",exAr:"البيبي بينام كتير."},
+  {en:"read",ar:"يقرا",ex:"I read a book every night.",exAr:"بقرا كتاب كل ليلة."},
+  {en:"write",ar:"يكتب",ex:"I write my name.",exAr:"بكتب اسمي."},
+  {en:"wash",ar:"يغسل",ex:"Wash your face.",exAr:"اغسل وشك."},
+  {en:"open",ar:"يفتح",ex:"Open the door, please.",exAr:"افتح الباب، لو سمحت."},
+  {en:"close",ar:"يقفل",ex:"Close the window, please.",exAr:"اقفل الشباك، لو سمحت."}
+ ]}
 ]}
 ];
