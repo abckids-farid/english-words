@@ -72,6 +72,15 @@ body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,106,43,.10),tran
 .lhead .s{font-size:11.5px;color:var(--mu);direction:ltr;display:inline-block;text-align:right}
 .body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 12px;scrollbar-width:none}
 .body::-webkit-scrollbar{display:none;width:0}
+.stg{display:flex;gap:6px;margin:2px 0 8px}
+.stg button{flex:1;padding:9px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:#bbb;font-family:'Cairo';font-size:13px}
+.stg button.on{background:var(--ac);color:#12100e;border-color:var(--ac);font-weight:800}
+.stg button:disabled{opacity:.35}
+.yrs{display:flex;gap:7px;overflow-x:auto;padding:0 0 8px;margin-bottom:4px;scrollbar-width:none}
+.yrs::-webkit-scrollbar{display:none}
+.yrs button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:#ddd;font-family:'Cairo';font-size:13px}
+.yrs button.on{background:var(--ac);color:#12100e;border-color:var(--ac);font-weight:800}
+.yrs button:disabled{opacity:.35}
 .wc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .wc .row1{display:flex;align-items:center;gap:10px}
 .wc .thumb{width:74px;height:74px;border-radius:14px;object-fit:cover;background:#141414;border:1px solid var(--bd);flex:none}
@@ -134,8 +143,10 @@ body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,106,43,.10),tran
  <div class="screen" id="s-home">
   <div class="home-head">
    <h1 id="yearTitle">أولى ابتدائي</h1>
-   <p>٢٤ كلمة · ٣ مجموعات · كويز بعد كل مجموعة</p>
+   <p id="yearSub">٢٤ كلمة · ٣ مجموعات</p>
   </div>
+  <div class="stg" id="stgRow"></div>
+  <div class="yrs" id="yrRow"></div>
   <div class="stats" id="stats"></div>
   <div class="grid" id="grid"></div>
   <div class="cta">
@@ -187,7 +198,7 @@ body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,106,43,.10),tran
   <div class="body" id="certBody"></div>
  </div>
 
- <div class="ver">v1.3 · كلمات المنهج · English with Farid<br>Signature font: Midate by Khurasan</div>
+ <div class="ver">v2.0 · كلمات المنهج · English with Farid<br>Signature font: Midate by Khurasan</div>
 </div>
 <script src="data.js"></script>
 <script>
@@ -197,7 +208,7 @@ const LS='words_progress_v1';
 let prog={done:{},stars:0};
 try{prog=Object.assign(prog,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(prog))}catch(e){}};
-const Y=YEARS[0];               // السنة المعروضة دلوقتي
+let Y=YEARS[0];               // السنة المعروضة دلوقتي
 const G='g'+Y.g;
 /* ---------- صوت ---------- */
 let au=new Audio();au.preload='auto';
@@ -212,9 +223,13 @@ function playChain(list){
   const p=au.play();if(p&&p.catch)p.catch(()=>step());
  }
 }
-const wSrc=w=>'audio/w/'+G+'_'+w+'.mp3';
-const exSrc=w=>'audio/ex/'+G+'_'+w+'.mp3';
-const arSrc=w=>'audio/ar/'+G+'_'+w+'.mp3';
+const WBY={};YEARS.forEach(y=>y.sets.forEach(st=>st.words.forEach(w=>{WBY[String(w.en).toLowerCase()]=w})));
+function srcOf(w,k){
+ const e=(typeof w==='string')?(WBY[String(w).toLowerCase()]||{en:w}):w;
+ const base='g'+Y.g+'_'+String(e.en).toLowerCase().replace(/\s+/g,'_');
+ return e.lp?('audio/'+k+'/'+base+'.mp3'):('audio/pri/'+base+(k==='w'?'':'_'+k)+'.mp3');
+}
+const wSrc=w=>srcOf(w,'w'), exSrc=w=>srcOf(w,'ex'), arSrc=w=>srcOf(w,'ar');
 /* ---------- شاشات ---------- */
 function show(id){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
@@ -244,6 +259,26 @@ function orb(){
  })();
 }
 /* ---------- الرئيسية ---------- */
+const STAGES=[{n:'ابتدائي',ys:[1,2,3,4,5,6]},{n:'إعدادي',ys:[7,8,9]},{n:'ثانوي',ys:[10,11,12]}];
+let stage=0;
+function buildStrip(){
+ const cur=Y.g<=6?0:(Y.g<=9?1:2);stage=cur;
+ const row=$('stgRow');row.innerHTML='';
+ STAGES.forEach((st,i)=>{
+  const b=document.createElement('button');b.textContent=st.n+(i===0?'':' · قريبًا');b.disabled=(i!==0);
+  if(i===cur)b.className='on';
+  row.appendChild(b);
+ });
+ const yr=$('yrRow');yr.innerHTML='';
+ STAGES[cur].ys.forEach(n=>{
+  const b=document.createElement('button');const y=YEARS.find(x=>x.g===n);
+  b.textContent=(y?y.name:'سنة '+n);
+  if(!y){b.disabled=true;b.textContent=b.textContent+' · قريبًا'}
+  if(y&&y.g===Y.g)b.className='on';
+  if(y)b.onclick=()=>{Y=y;buildHome();window.scrollTo(0,0)};
+  yr.appendChild(b);
+ });
+}
 function buildHome(){
  $('yearTitle').textContent=Y.name;
  const total=Y.sets.reduce((n,s)=>n+s.words.length,0);
@@ -268,6 +303,8 @@ function buildHome(){
   head.onclick=()=>openSet(i);
   sec.appendChild(head);sec.appendChild(box);g.appendChild(sec);
  });
+ $('yearSub').textContent=total+' كلمة · '+Y.sets.length+' مجموعات · كويز بعد كل مجموعة';
+ buildStrip();
  $('starsN').textContent=prog.stars;
 }
 /* ---------- شاشة المجموعة ---------- */
@@ -281,10 +318,10 @@ function openSet(i){
   const d=document.createElement('div');d.className='wc';
   d.innerHTML=
    '<div class="row1"><img class="thumb" loading="lazy" alt="" src="img/'+esc(w.en.toLowerCase())+'.webp" onerror="this.remove()">'+'<div class="word tw" data-w="'+esc(w.en)+'">'+esc(w.en)+'</div>'+
-   '<button class="spk" data-src="'+wSrc(w.en)+'">🔊</button></div>'+
-   '<div class="mean"><span>'+esc(w.ar)+'</span><button class="spk" data-src="'+arSrc(w.en)+'">🔊</button></div>'+
+   '<button class="spk" data-src="'+wSrc(w)+'">🔊</button></div>'+
+   '<div class="mean"><span>'+esc(w.ar)+'</span><button class="spk" data-src="'+arSrc(w)+'">🔊</button></div>'+
    '<div class="ex">'+w.ex.split(' ').map(t=>'<span class="tw" data-w="'+esc(t.replace(/[.,!?]/g,''))+'">'+esc(t)+'</span>').join(' ')+
-   ' <button class="spk" data-src="'+exSrc(w.en)+'" style="display:inline-grid;vertical-align:middle">🔊</button></div>'+
+   ' <button class="spk" data-src="'+exSrc(w)+'" style="display:inline-grid;vertical-align:middle">🔊</button></div>'+
    '<div class="exar">'+esc(w.exAr)+'</div>';
   b.appendChild(d);
  });
@@ -305,8 +342,8 @@ function renderCard(){
  $('fcCard').innerHTML='<img class="fcthumb" alt="" src="img/'+esc(w.en.toLowerCase())+'.webp" onerror="this.remove()">'+'<div class="big">'+esc(w.en)+'</div>'+
   '<div class="hint">دوس على الكارت تشوف المعنى</div>'+
   (fcShown?'<div class="ans">'+esc(w.ar)+'</div><div class="exs">'+esc(w.ex)+'</div><div class="hint" style="color:#8a8a8a">'+esc(w.exAr)+'</div>':'')+
-  '<button class="spk" style="margin-top:6px" data-src="'+wSrc(w.en)+'">🔊</button>';
- $('fcCard').querySelector('.spk').onclick=e=>{e.stopPropagation();playChain([wSrc(w.en)])};
+  '<button class="spk" style="margin-top:6px" data-src="'+wSrc(w)+'">🔊</button>';
+ $('fcCard').querySelector('.spk').onclick=e=>{e.stopPropagation();playChain([wSrc(w)])};
  $('fcCard').onclick=()=>{fcShown=!fcShown;renderCard()};
 }
 $('fcNext').onclick=()=>{if(fcI<fcList.length-1){fcI++;fcShown=false;renderCard()}};
@@ -330,10 +367,10 @@ function renderQ(){
  $('qPos').textContent=(qi+1)+' / '+qs.length;
  $('qBody').innerHTML='<div class="qcard"><div class="qq">إيه معنى الكلمة دي؟</div>'+
   '<div class="qw">'+esc(q.w.en)+'</div>'+
-  '<button class="spk" style="margin:0 auto" data-src="'+wSrc(q.w.en)+'">🔊</button></div>'+
+  '<button class="spk" style="margin:0 auto" data-src="'+wSrc(q.w)+'">🔊</button></div>'+
   q.opts.map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+'</button>').join('')+
   '<div class="fb" id="fb"></div>';
- $('qBody').querySelector('.spk').onclick=()=>playChain([wSrc(q.w.en)]);
+ $('qBody').querySelector('.spk').onclick=()=>playChain([wSrc(q.w)]);
  $('qBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b,q));
 }
 function answer(btn,q){
