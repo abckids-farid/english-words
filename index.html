@@ -328,6 +328,26 @@ function srcOf(w,k){
  return e.lp?('audio/'+k+'/'+encodeURIComponent(base)+'.mp3'):('audio/pri/'+encodeURIComponent(base+(k==='w'?'':'_'+k))+'.mp3');
 }
 const wSrc=w=>srcOf(w,'w'), exSrc=w=>srcOf(w,'ex'), arSrc=w=>srcOf(w,'ar');
+/* لو مفيش تسجيل للكلمة، نطق بكلام الجهاز (صوت إنجليزي) عند الضغط على الزرار بس */
+function ttsSay(text,lang){
+ if(!text||!('speechSynthesis' in window))return false;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang||'en-US';u.rate=.92;
+  const vs=speechSynthesis.getVoices()||[];
+  const pre=(lang||'en').slice(0,2).toLowerCase();
+  const v=vs.find(x=>x.lang&&x.lang.toLowerCase().indexOf(pre)===0);
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);return true;
+ }catch(e){return false}
+}
+function playOrSpeak(w,k){
+ const src=srcOf(w,k);
+ if(src){playChain([src]);return}
+ if(k==='ar'){ttsSay(w.ar,'ar-EG');return}
+ ttsSay(k==='ex'?w.ex:w.en,'en-US');
+}
 const imgOf=w=>(w&&w.ni)?'':('img/'+encodeURIComponent(String(w.en).toLowerCase().replace(/\s+/g,'_'))+'.webp');
 /* ---------- شاشات ---------- */
 function show(id){
@@ -445,11 +465,11 @@ function renderWord(){
    '<button class="spk" id="spkE" title="نطق الجملة">💬</button>'+
    '<button class="spk" id="spkA" title="المعنى بالمصري">🇪🇬</button></div>';
  c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim');
- $('wWord').onclick=()=>playChain([wSrc(w)]);
- $('wMean').onclick=()=>playChain([arSrc(w)]);
- $('spkW').onclick=()=>playChain([wSrc(w)]);
- $('spkE').onclick=()=>playChain([exSrc(w)]);
- $('spkA').onclick=()=>playChain([arSrc(w)]);
+ $('wWord').onclick=()=>playOrSpeak(w,'w');
+ $('wMean').onclick=()=>playOrSpeak(w,'ar');
+ $('spkW').onclick=()=>playOrSpeak(w,'w');
+ $('spkE').onclick=()=>playOrSpeak(w,'ex');
+ $('spkA').onclick=()=>playOrSpeak(w,'ar');
 }
 (function(){
  const t=$('track');
@@ -488,7 +508,7 @@ function renderCard(){
    '<div class="exs">'+esc(w.ex)+'</div><div class="exar">'+esc(w.exAr)+'</div>'+
    '<div class="hint">اسحب لتغيير الكارت</div></div>';
 }
-$('fcCard').addEventListener('click',()=>{if(skipClick){skipClick=false;return}fcOn=!fcOn;$('fcCard').classList.toggle('on',fcOn);playChain([wSrc(fcList[fcI])])});
+$('fcCard').addEventListener('click',()=>{if(skipClick){skipClick=false;return}fcOn=!fcOn;$('fcCard').classList.toggle('on',fcOn);playOrSpeak(fcList[fcI],'w')});
 (function(){
  const el=$('fcWrap');
  el.addEventListener('pointerdown',e=>{fx={x:e.clientX,y:e.clientY}});
@@ -525,7 +545,7 @@ function renderQ(){
   '<div class="dots">'+qs.map((_,k)=>'<i class="'+(k<=qi?'on':'')+'"></i>').join('')+'</div>'+
   q.opts.map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+'</button>').join('')+
   '<div class="fb" id="fb"></div>';
- $('qBody').querySelector('.spk').onclick=()=>playChain([wSrc(q.w)]);
+ $('qBody').querySelector('.spk').onclick=()=>playOrSpeak(q.w,'w');
  $('qBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b,q));
 }
 function answer(btn,q){
