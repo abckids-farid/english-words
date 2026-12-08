@@ -1,0 +1,34 @@
+name: place-audio
+on:
+  push:
+    paths:
+      - '*.mp3'
+permissions:
+  contents: write
+  pages: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: strip the upload prefix and move into audio/pri
+        run: |
+          set -e
+          shopt -s nullglob
+          moved=0
+          for f in *.mp3; do
+            clean=$(basename "$f" .mp3 | sed -E 's/^[0-9]+-//')
+            mv -f "$f" "audio/pri/$clean.mp3"
+            moved=$((moved+1))
+          done
+          echo "moved $moved files"
+          if [ "$moved" -eq 0 ]; then exit 0; fi
+          git config user.name "audio-ingest"
+          git config user.email "audio-ingest@users.noreply.github.com"
+          git add -A
+          git commit -m "place uploaded audio into audio/pri"
+          git push
+      - name: rebuild the site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
