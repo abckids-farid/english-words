@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '*.mp3'
+      - '*.webp'
       - '.github/workflows/3-place-audio.yml'
 concurrency:
   group: place-audio
@@ -15,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: strip the upload prefix and move into audio/pri
+      - name: strip the upload prefix and move into audio/pri and img
         run: |
           set -e
           shopt -s nullglob
@@ -25,12 +26,23 @@ jobs:
             mv -f "$f" "audio/pri/$clean.mp3"
             moved=$((moved+1))
           done
+          for f in *.webp; do
+            clean=$(basename "$f" .webp | sed -E 's/^[0-9]+-//')
+            mv -f "$f" "img/$clean.webp"
+            moved=$((moved+1))
+          done
+          for f in img/[0-9]*-*.webp; do
+            clean=$(basename "$f" .webp | sed -E 's/^[0-9]+-//')
+            if [ "$f" = "img/$clean.webp" ]; then continue; fi
+            mv -f "$f" "img/$clean.webp"
+            moved=$((moved+1))
+          done
           echo "moved $moved files"
           if [ "$moved" -eq 0 ]; then exit 0; fi
           git config user.name "audio-ingest"
           git config user.email "audio-ingest@users.noreply.github.com"
           git add -A
-          git commit -m "place uploaded audio into audio/pri"
+          git commit -m "place uploaded audio into audio/pri and images into img"
           for i in 1 2 3 4 5; do
             if git push; then echo "pushed on attempt $i"; exit 0; fi
             echo "push rejected, rebasing then retrying (attempt $i)"
