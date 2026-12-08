@@ -310,13 +310,15 @@ let Y=YEARS[0];
 /* ---------- صوت ---------- */
 let au=new Audio();au.preload='auto';
 let chain=[];
-function playChain(list){
- chain=list.filter(Boolean).slice();if(!chain.length)return;step();
+function playChain(list,onFail){
+ chain=list.filter(Boolean).slice();let played=false,fired=false;
+ const fail=()=>{if(!played&&!fired&&onFail){fired=true;onFail()}};
+ if(!chain.length){fail();return}step();
  function step(){
-  if(!chain.length)return;
+  if(!chain.length){fail();return}
   const src=chain.shift();
   au.pause();au.src=src;
-  au.onended=step;au.onerror=step;
+  au.onended=()=>{played=true;step()};au.onerror=step;
   const p=au.play();if(p&&p.catch)p.catch(()=>step());
  }
 }
@@ -324,7 +326,7 @@ const WBY={};YEARS.forEach(y=>y.sets.forEach(st=>st.words.forEach(w=>{WBY[String
 function srcOf(w,k){
  const e=(typeof w==='string')?(WBY[String(w).toLowerCase()]||{en:w}):w;
  if(e.na)return '';
- const base='g'+Y.g+'_'+String(e.en).toLowerCase().replace(/\s+/g,'_');
+ const base=e.au?e.au:('g'+Y.g+'_'+String(e.en).toLowerCase().replace(/\s+/g,'_'));
  return e.lp?('audio/'+k+'/'+encodeURIComponent(base)+'.mp3'):('audio/pri/'+encodeURIComponent(base+(k==='w'?'':'_'+k))+'.mp3');
 }
 const wSrc=w=>srcOf(w,'w'), exSrc=w=>srcOf(w,'ex'), arSrc=w=>srcOf(w,'ar');
@@ -343,10 +345,11 @@ function ttsSay(text,lang){
  }catch(e){return false}
 }
 function playOrSpeak(w,k){
+ const e=(typeof w==='string')?(WBY[String(w).toLowerCase()]||{en:w}):w;
+ const say=()=>{if(k==='ar'){ttsSay(e.ar,'ar-EG');return}ttsSay(k==='ex'?e.ex:e.en,'en-US')};
  const src=srcOf(w,k);
- if(src){playChain([src]);return}
- if(k==='ar'){ttsSay(w.ar,'ar-EG');return}
- ttsSay(k==='ex'?w.ex:w.en,'en-US');
+ if(src){playChain([src],say);return}
+ say();
 }
 const imgOf=w=>(w&&w.ni)?'':('img/'+encodeURIComponent(String(w.en).toLowerCase().replace(/\s+/g,'_'))+'.webp');
 /* ---------- شاشات ---------- */
