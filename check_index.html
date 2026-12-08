@@ -204,6 +204,12 @@ img{-webkit-user-drag:none}
  .wcard{padding:16px 18px 4px}
  .cta{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
 }
+
+.lchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 6px}
+.chip{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--s1);color:#6B6157}
+.chip.p{background:#FFF0E6;color:#B4511F}
+.chip.g{background:#EAF2FF;color:#2B5FA8}
+.chip.r{background:#F1F1EC;color:#7A7368}
 </style>
 </head>
 <body>
@@ -292,7 +298,7 @@ img{-webkit-user-drag:none}
  </div>
 
 </div>
-<script src="data.js?v=34"></script>
+<script src="data.js?v=35"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -305,7 +311,7 @@ let Y=YEARS[0];
 let au=new Audio();au.preload='auto';
 let chain=[];
 function playChain(list){
- chain=list.slice();step();
+ chain=list.filter(Boolean).slice();if(!chain.length)return;step();
  function step(){
   if(!chain.length)return;
   const src=chain.shift();
@@ -317,11 +323,12 @@ function playChain(list){
 const WBY={};YEARS.forEach(y=>y.sets.forEach(st=>st.words.forEach(w=>{WBY[String(w.en).toLowerCase()]=w})));
 function srcOf(w,k){
  const e=(typeof w==='string')?(WBY[String(w).toLowerCase()]||{en:w}):w;
+ if(e.na)return '';
  const base='g'+Y.g+'_'+String(e.en).toLowerCase().replace(/\s+/g,'_');
  return e.lp?('audio/'+k+'/'+encodeURIComponent(base)+'.mp3'):('audio/pri/'+encodeURIComponent(base+(k==='w'?'':'_'+k))+'.mp3');
 }
 const wSrc=w=>srcOf(w,'w'), exSrc=w=>srcOf(w,'ex'), arSrc=w=>srcOf(w,'ar');
-const imgOf=w=>'img/'+encodeURIComponent(String(w.en).toLowerCase().replace(/\s+/g,'_'))+'.webp';
+const imgOf=w=>(w&&w.ni)?'':('img/'+encodeURIComponent(String(w.en).toLowerCase().replace(/\s+/g,'_'))+'.webp');
 /* ---------- شاشات ---------- */
 function show(id){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
@@ -389,7 +396,9 @@ function buildHome(){
    '<div class="inf"><div class="nm">'+esc(s.n)+'</div>'+
    '<div class="en">'+s.words.slice(0,3).map(w=>esc(w.en)).join(' · ')+'</div>'+
    '<div class="meta"><span class="tag '+(done?'ok':'new')+'">'+(done?'✓ خلصتها':'جديد')+'</span>'+
-   '<span class="tag">'+s.words.length+' كلمات</span></div></div>'+
+   '<span class="tag">'+s.words.length+' كلمة</span>'+
+   ((s.ls&&s.ls.length)?'<span class="tag">'+s.ls.length+' دروس</span>':'')+
+   (s.words.some(w=>w.k)?'<span class="tag">phonics</span>':'')+'</div></div>'+
    '<div class="gh">'+String(i+1).padStart(2,'0')+'</div>';
   b.onclick=()=>openSet(i);
   g.appendChild(b);
@@ -402,7 +411,7 @@ let curSet=0,wIdx=0,wList=[],drag=null,stT=null;
 function openSet(i){
  curSet=i;const s=Y.sets[i];
  $('setTitle').textContent=s.n;
- $('setSub').textContent=Y.name+' · اسحب الكروت';
+ $('setSub').textContent=Y.name+' · '+((s.ls&&s.ls.length)?s.ls.length+' دروس · ':'')+'اسحب الكروت';
  wList=s.words;wIdx=0;
  const t=$('track');t.innerHTML='';
  s.words.forEach(w=>{
@@ -416,12 +425,18 @@ function openSet(i){
  show('s-set');
  t.scrollLeft=0;
 }
+function ltOf(w){const s=Y.sets[curSet]||{};const l=(s.ls||[]).find(x=>x.n===w.les);return l?l.t:''}
 function renderWord(){
  const w=wList[wIdx];if(!w)return;
  $('setCount').innerHTML=(wIdx+1)+'<b>/'+wList.length+'</b>';
  const c=$('wcard');
  c.innerHTML='<div class="word" id="wWord">'+esc(w.en)+'</div>'+
   '<div class="mean" id="wMean">'+esc(w.ar)+'</div>'+
+  '<div class="lchips">'+
+   (w.les?('<span class="chip">درس '+w.les+(ltOf(w)?' · '+esc(ltOf(w)):'')+'</span>'):'')+
+   (w.k==='p'?'<span class="chip p">phonics</span>':(w.k==='g'?'<span class="chip g">قواعد</span>':''))+
+   (w.rep?'<span class="chip r">ظهرت قبل كده · '+esc(w.rep)+'</span>':'')+
+  '</div>'+
   '<div class="ex">'+esc(w.ex)+'</div>'+
   '<div class="exar">'+esc(w.exAr)+'</div>'+
   '<div class="hintline">اسحب يمين وشمال للكلمة اللي بعدها</div>'+
