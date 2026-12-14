@@ -542,6 +542,7 @@ var AUDIO={};</script>
   var SET_STORAGE_KEY='fs_level_test_variant_v1';
   var BANK_KEY='fs_level_test_bank_v2';
   var AUDIO_SECS={'b1':35,'b2':35,'b3':32,'b4':33,'b5':33,'b6':33,'c1':34,'c2':27,'c3':28,'c4':34,'c5':34,'c6':37};
+  var SET_A_SECS={'l1':27,'l2':27,'l3':32,'l4':39,'l5':40,'l6':51};
   var GRAMMAR_TOPICS=['present-tenses','past-tenses','future-forms','articles','prepositions','countable-uncountable','comparatives','modals','conditionals','passive-voice','reported-speech','relative-clauses','question-forms','gerund-infinitive','phrasal-verbs','word-order'];
   var GRAMMAR_NAMES={'present-tenses':['الأزمنة الحالية','Present tenses'],'past-tenses':['الأزمنة الماضية','Past tenses'],'future-forms':['صيغ المستقبل','Future forms'],'articles':['أدوات التعريف والتنكير','Articles'],'prepositions':['حروف الجر','Prepositions'],'countable-uncountable':['الأسماء المعدودة وغير المعدودة','Countable and uncountable nouns'],'comparatives':['المقارنة والتفضيل','Comparatives'],'modals':['الأفعال الناقصة','Modals'],'conditionals':['الجمل الشرطية','Conditionals'],'passive-voice':['المبني للمجهول','Passive voice'],'reported-speech':['الكلام المنقول','Reported speech'],'relative-clauses':['جمل الصلة','Relative clauses'],'question-forms':['صياغة الأسئلة','Question forms'],'gerund-infinitive':['المصدر واسم الفعل','Gerund and infinitive'],'phrasal-verbs':['الأفعال المركبة','Phrasal verbs'],'word-order':['ترتيب الكلمات','Word order'],'listening-detail':['التقاط التفاصيل في الاستماع','Listening for detail'],'listening-gist':['الفكرة العامة في الاستماع','Listening for gist'],'reading-main-idea':['الفكرة الرئيسية في القراءة','Reading for main idea'],'reading-detail':['التفاصيل في القراءة','Reading for detail'],'inference':['الاستنتاج','Inference'],'vocabulary-context':['المفردات من السياق','Vocabulary in context'],'writing-organization':['تنظيم الكتابة','Writing organization'],'speaking-fluency':['طلاقة المحادثة','Speaking fluency']};
   var GRAMMAR_BASE=[
@@ -631,7 +632,7 @@ var AUDIO={};</script>
     if(set==='A')qs=BASE_BANK.speaking.slice(0,4).map(function(g){return g.qs.map(function(q){return q.q;});}).concat(qs);else qs=qs.slice(0,4).concat(qs.slice(4));
     return qs.map(function(group,i){return {level:['A1','A2','B1','B2','C1','C2'][i],qs:group.map(function(q,j){return {id:'s'+set+i+j,q:q};})};});
   }
-  function applyBank(bank,set){DATA.listening=bank.listening;DATA.reading=bank.reading;DATA.grammar=bank.grammar||clone(GRAMMAR_BASE);DATA.writing=bank.writing;DATA.speaking=bank.speaking;ACTIVE_SET=set;S.testSet=set;}
+  function applyBank(bank,set){DATA.listening=bank.listening;DATA.reading=bank.reading;DATA.grammar=bank.grammar||clone(GRAMMAR_BASE);DATA.writing=bank.writing;DATA.speaking=bank.speaking;ACTIVE_SET=set;S.testSet=set;DATA.listening.forEach(function(c){var v=(c.id&&c.id.charAt(0)==='l')?SET_A_SECS[c.id]:AUDIO_SECS[c.id];if(v!=null)c.secs=v;});}
   function validBank(b){return !!(b&&Array.isArray(b.listening)&&b.listening.length&&Array.isArray(b.reading)&&b.reading.length&&Array.isArray(b.grammar)&&b.grammar.length&&Array.isArray(b.writing)&&b.writing.length&&Array.isArray(b.speaking)&&b.speaking.length&&b.listening.every(function(c){return !!(c&&Array.isArray(c.qs)&&c.qs.length);})&&b.reading.every(function(c){return !!(c&&Array.isArray(c.qs)&&c.qs.length);}));}
   function restoreSet(){
     var raw=null;
