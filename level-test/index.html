@@ -55,6 +55,7 @@ main{position:relative;z-index:10;max-width:720px;margin:0 auto;padding:16px 16p
 .screen{animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
+.study-action{display:block;margin:8px 0 10px}
 .card{background:linear-gradient(180deg,var(--panel),#150F0B);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px}
 .card.tight{padding:14px}
 h1,h2,h3{margin:0 0 10px;line-height:1.35;font-weight:700}
@@ -65,7 +66,7 @@ p{margin:0 0 12px;line-height:1.75;color:var(--paper)}
 p.muted,span.muted,div.muted{color:var(--muted)}
 .small{font-size:13px;line-height:1.7}
 .tiny{font-size:12px;line-height:1.6}
-.en{font-family:var(--en);direction:ltr;text-align:left;line-height:1.75;font-size:16px}
+.en{font-family:var(--en);direction:ltr;text-align:left;line-height:1.75;font-size:16px;unicode-bidi:isolate;display:block}
 .en p{color:var(--paper)}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
 .kicker{font-size:12px;letter-spacing:.6px;color:var(--orange2);margin:0 0 6px}
@@ -190,7 +191,7 @@ canvas#card,canvas#certificate{width:100%;height:auto;border-radius:14px;border:
 <header class="topbar">
   <div class="brand" id="brandMark" aria-label="Farid Speaks">
     <img id="markImg" alt="Farid Speaks" width="46" height="28">
-    <span class="brand-name">Farid <b>Speaks</b></span>
+    <bdi class="brand-name" lang="en" dir="ltr">Farid <b>Speaks</b></bdi>
   </div>
   <div class="timer" id="timer" title="الوقت"><b>00:00</b></div>
 </header>
@@ -203,12 +204,13 @@ canvas#card,canvas#certificate{width:100%;height:auto;border-radius:14px;border:
 /* Farid Speaks — Level Test: content data */
 const DATA = {
   meta: {
-    minutes: 50,
+    minutes: 65,
     sections: [
       { id:'listening', ar:'الاستماع', en:'Listening', mins:'١٢–١٥ دقيقة', desc:'٦ مقاطع متدرجة من A1 إلى C2، وكل مقطع بيتشغّل مرتين كحد أقصى.' },
       { id:'reading',   ar:'القراءة',  en:'Reading',  mins:'١٢–١٥ دقيقة', desc:'٦ نصوص متدرجة من A1 إلى C2، بأسئلة فهم واستنتاج ومفردات.' },
-      { id:'writing',   ar:'الكتابة',  en:'Writing',  mins:'١٠ دقايق',   desc:'مهمة كتابة بمستوى مناسب، وتقدير آلي فوري للنص.' },
-      { id:'speaking',  ar:'المحادثة', en:'Speaking', mins:'٧–٨ دقايق',  desc:'أسئلة مقابلة متدرجة مع تقييم ذاتي فوري، دون رفع التسجيل.' }
+      { id:'grammar', ar:'القواعد', en:'Grammar', mins:'١٠ دقائق', desc:'١٨ سؤالاً متدرجاً من A1 إلى C2 في قواعد اللغة.' },
+      { id:'writing',   ar:'الكتابة',  en:'Writing',  mins:'١٠–١٥ دقيقة', desc:'مهمة كتابة بمستوى مناسب من A1 إلى C2، وتقدير آلي فوري للنص.' },
+      { id:'speaking',  ar:'المحادثة', en:'Speaking', mins:'٧–١٠ دقايق', desc:'أسئلة مقابلة متدرجة من A1 إلى C2 مع تقييم ذاتي فوري، دون رفع التسجيل.' }
     ]
   },
 
@@ -410,6 +412,56 @@ const DATA = {
     {level:'C2',qs:[{id:'s16',q:'When can two explanations of the same event both be valid, and what would make one more convincing?'},{id:'s17',q:'How can public institutions use data without disguising value judgments as neutral facts?'},{id:'s18',q:'Is uncertainty a weakness in public argument, or can it make an argument more responsible? Qualify your answer.'}]}
   ],
 
+  variantPassages: {
+    B:{
+      listening:[
+        ['A baker’s morning','At six, Rana opens the bakery and checks the oven. She prepares rolls before the school rush, but a delivery arrives late. She calls the supplier, changes the order, and offers customers tea while they wait.',[
+          ['What does Rana do first?',['Checks the oven','Calls a customer','Delivers bread'],0,'sequencing'],['Why does the order change?',['A delivery is late','The oven breaks','The shop is closed'],0,'cause and effect'],['How does Rana respond to the delay?',['She offers tea','She sends everyone home','She closes early'],0,'response']]],
+        ['A class trip update','The museum trip has moved from Wednesday to Thursday because the guide is ill. Students should meet at the east gate at eight fifteen. Bring lunch, but the school will provide water. Anyone who paid for the cancelled bus can collect a refund from the office.',[
+          ['Why has the trip moved?',['The guide is ill','The bus is full','The museum is closed'],0,'reason'],['Where should students meet?',['East gate','Main office','Museum entrance'],0,'specific detail'],['What can students get from the office?',['A bus refund','Lunch','A new guide'],0,'specific detail']]],
+        ['The school garden','The garden club meets on Mondays after lessons. Last term it planted tomatoes, but this term members are testing which herbs grow best in shade. They record the height of each plant every week and share the results at assembly.',[
+          ['When does the club meet?',['Monday after lessons','Tuesday morning','Friday evening'],0,'time detail'],['What are members testing now?',['Herbs in shade','Tomatoes in heat','Flowers in pots'],0,'main detail'],['How do they track growth?',['Weekly measurements','Daily photos','Monthly interviews'],0,'method']]],
+        ['A radio interview about learning','The guest says living abroad can help, but it is not essential. Learners improve when they practise consistently and notice how people use phrases in context. She recommends keeping a short listening journal and revisiting difficult expressions rather than collecting long word lists.',[
+          ['What does the guest say is essential?',['Consistent practice','Living abroad','Long word lists'],0,'main idea'],['What does she recommend keeping?',['A listening journal','A travel diary','A grammar chart'],0,'recommendation'],['Why revisit expressions?',['To notice their use in context','To memorise spelling only','To avoid listening again'],0,'purpose']]],
+        ['A transport planning meeting','The planner argues that bus lanes work best when they connect to dependable services. Evidence from several districts shows that small changes to junction timing can reduce delays, although results vary by hour. The city will publish the raw counts as well as its summary so residents can judge the trade-offs.',[
+          ['What condition makes bus lanes effective?',['Reliable service connections','Wider parking spaces','Longer traffic lights'],0,'condition'],['What qualification is made about results?',['They vary by hour','They are identical everywhere','They exclude buses'],0,'qualification'],['Why publish raw counts?',['So residents can assess trade-offs','To hide district differences','To replace the summary'],0,'purpose']]],
+        ['A lecture on archives','An archive is not a neutral storehouse. What survives often reflects decisions made by officials, families, and institutions. Researchers compare catalogues with missing collections and ask which voices were never recorded. A gap does not prove what happened, but it can show where a confident claim needs restraint.',[
+          ['What shapes what survives?',['Past choices by people and institutions','Only the weather','Researchers’ present opinions'],0,'causal interpretation'],['What can a gap show?',['Where claims need caution','Exactly what happened','That a source is false'],0,'inference'],['What is the lecturer’s warning?',['Archives are not neutral','All records are useless','Catalogues are complete'],0,'stance']]]
+      ],
+      reading:[
+        ['A new school timetable','Laila used to take the late bus home, but the new timetable gives her a science club on Tuesdays. She now packs a snack because the club ends after the canteen closes. Her brother offered to wait for her, although she prefers walking with two classmates.','Why did Laila pack a snack?',['The canteen is closed later','She forgot her lunch','Her club moved to morning'],0,'cause'],
+        ['The repair café','On the first Saturday of each month, volunteers at the neighbourhood repair café help residents fix small appliances. Visitors are asked to describe the fault before a volunteer opens the item. The group does not guarantee a repair, but it teaches people how to check simple problems safely.','What is the café’s main purpose?',['To help people learn and attempt repairs','To sell new appliances','To collect broken items for recycling'],0,'main idea'],
+        ['A student project','Nour’s class surveyed pupils about the library. Most wanted longer opening hours, yet the survey had gone only to students who already visited. Nour suggested asking the whole year group before changing the schedule. Her teacher praised the question, not because it guaranteed a different result, but because it exposed a sampling problem.','Why was the original survey limited?',['It missed non-visitors','It asked too many questions','It was conducted after school'],0,'inference'],
+        ['The school garden debate','Supporters of the garden say it gives pupils a practical reason to study biology. Critics point out that teachers already have little time and that water costs rise in summer. A pilot in one school suggests the garden can fit into lessons if maintenance is shared, but its small scale makes broad claims premature.','What conclusion is best supported?',['A garden may work with shared care, but evidence is limited','Every school should build one','Gardens reduce all water costs'],0,'qualification'],
+        ['Cooling the high street','A council painted several roofs white and planted trees along one street. Sensors recorded cooler afternoons near the trees, but the difference was smaller on windy days. Shop owners welcomed the shade while asking for evidence that the work would not divert funds from drainage repairs. The council plans to publish seasonal results before expanding the scheme.','Why will the council wait before expansion?',['It wants seasonal evidence first','The trees failed to grow','Shop owners oppose all changes'],0,'reasoning'],
+        ['How evidence travels','A widely cited study can shape policy long after its original limits have been forgotten. Later writers may repeat a headline figure without checking the population or period it describes. One historian argues that tracing a claim’s citations is not pedantry: it reveals how confidence can accumulate even when each retelling removes a qualification.','What mechanism concerns the historian?',['Repeated citations can strip away qualifications','Policies always ignore evidence','Headlines contain no figures'],0,'argument structure']
+      ]
+    },
+    C:{
+      listening:[
+        ['A lost property announcement','A blue folder was found in the west wing, not the library as first reported. It contains no cash, but it does have a name card inside. The receptionist will keep it until four; after that, it goes to the school office. Students should describe the contents before collecting it.',[
+          ['Where was the folder found?',['West wing','Library','School gate'],0,'correction'],['What must a student do to collect it?',['Describe its contents','Show a bus ticket','Wait until tomorrow'],0,'procedure'],['When does it move to the office?',['After four','At noon','Before four'],0,'time condition']]],
+        ['A neighbour’s invitation','Mina planned a picnic for Friday, but the forecast now shows heavy rain. She suggests meeting at the community hall instead. Guests should bring a board game if they have one, though the host will provide food and drinks. Mina asks people to message her by Thursday evening so she can arrange enough chairs.',[
+          ['Why has Mina changed the plan?',['Rain is forecast','The hall is closed','Food is unavailable'],0,'cause'],['What should guests bring if possible?',['A board game','Food for everyone','Extra chairs'],0,'request'],['By when should guests reply?',['Thursday evening','Friday morning','Wednesday night'],0,'deadline']]],
+        ['A student radio bulletin','The debate team won its regional round by one point. Their coach credited the result to clearer evidence, not faster speaking. The team will practise rebuttals this week because the next round allows less preparation time. A recording of the final is available, but students must ask the media club before sharing it.',[
+          ['What did the coach credit for the win?',['Clearer evidence','Faster speaking','More preparation time'],0,'main detail'],['Why practise rebuttals?',['The next round has less preparation','The team lost its final','The recording is missing'],0,'reason'],['What is required before sharing the recording?',['Ask the media club','Edit out the score','Get the coach’s notes'],0,'procedure']]],
+        ['An interview on public libraries','The researcher warns against treating visitor numbers as a complete measure of a library’s value. Some residents use its internet or quiet rooms without borrowing books, while others avoid it because opening hours conflict with shift work. A pilot extended hours in two branches; the increase in visits was real, but the study cannot yet separate the effect of hours from a simultaneous refurbishment.',[
+          ['Why are visitor numbers incomplete?',['Some useful services do not involve borrowing','They are always inaccurate','Libraries count only staff'],0,'limitation'],['What made the pilot difficult to interpret?',['Hours changed alongside refurbishment','No visits increased','Only books were counted'],0,'confound'],['What is the researcher’s stance?',['Cautious about causal conclusions','Certain that longer hours solve access','Opposed to public libraries'],0,'stance']]],
+        ['A policy briefing','The analyst distinguishes between a policy’s average effect and its distribution. A faster permit system may save time overall while shifting extra paperwork onto applicants with limited digital access. The briefing therefore reports subgroup outcomes and notes that the pilot relied on volunteers, a group unlikely to represent everyone who uses the service.',[
+          ['What distinction does the analyst make?',['Average effect versus distribution','Paper forms versus digital tools','Pilots versus permanent laws'],0,'concept distinction'],['Why report subgroup outcomes?',['Benefits and burdens may differ','Averages are always wrong','Volunteers need extra training'],0,'reason'],['What limits the pilot’s generalisability?',['Volunteers may not represent all users','It ran for too many years','No subgroup data exists'],0,'limitation']]],
+        ['A seminar on translation','When a historical term has no stable modern equivalent, translating it with a familiar word can create false clarity. The lecturer compares translations across editions and checks how the term appears in contracts, letters, and marginal notes. This method cannot recover every speaker’s intention, but it can show which interpretations depend on a translator’s assumptions rather than the wider record.',[
+          ['What risk does the lecturer identify?',['A familiar translation can create false certainty','Old terms are impossible to study','Marginal notes are always unreliable'],0,'risk'],['Why compare different document types?',['To test interpretations against wider evidence','To find one perfect translation','To avoid context'],0,'method'],['What limit remains?',['Intention cannot always be fully recovered','Translations add no assumptions','Contracts contain no language'],0,'qualification']]]
+      ],
+      reading:[
+        ['The football team','The school team trained indoors when the field was wet. Coach Amal moved practice to Thursday, so Salim could still attend his music lesson on Tuesday. He had missed two earlier matches because his family visited his grandmother.','Why was practice moved?',['To avoid clashing with Salim’s music lesson','Because the coach was ill','Because the field was dry'],0,'cause'],
+        ['A museum label','The museum’s new label gives two dates for the same object: the year it was made and the year it entered the collection. Visitors had confused the dates, so the curator changed the order and added a short note about the donor. The object itself did not move, and no new archival record had been found.','What prompted the label change?',['Visitors confused two dates','The object was moved','A new record was discovered'],0,'reason'],
+        ['The school survey','A student survey reported that most respondents supported a later start. Participation was voluntary and the form was shared through a parent group chat. Several pupils without access to that chat were absent from the sample. The council postponed its decision and asked the school to repeat the survey in class, while keeping the first results as evidence of one group’s views.','Why did the council request a second survey?',['The first sample may exclude some pupils','The results showed no preference','The form was too short'],0,'sampling inference'],
+        ['Rethinking public space','A public square was redesigned to improve access, but the first evaluation counted only daytime visitors. Local workers argued that the space felt different after dark, when lighting and transport connections mattered more. The project team added evening observations and interviews. It did not abandon the original measure; instead, it treated it as one partial account of how the square worked.','What changed in the evaluation?',['It added evening evidence to the daytime count','It removed all visitor counts','It focused only on transport costs'],0,'method'],
+        ['A wetland restoration','After a wetland restoration, bird counts rose in spring but fell later in the year. Some residents called the project a success; others noted that the survey dates had shifted and that a nearby construction site had altered water flow. The researchers reported the seasonal rise but withheld a single overall verdict until they could compare consistent periods and account for the neighbouring work.','Why did researchers avoid one overall verdict?',['Several factors complicate comparison','Birds were not counted','Residents opposed the project'],0,'reasoning'],
+        ['The limits of a model','A model may predict an outcome accurately while explaining it poorly. In one case, a forecasting system matched past demand but could not show whether demand reflected need or unequal access. The authors argue that predictive success is evidence of usefulness, not proof that the categories used by the model are fair.','What distinction do the authors make?',['Prediction can work without establishing fairness','Models never help policy','Past demand always equals need'],0,'conceptual distinction']
+      ]
+    }
+  },
   writingRubric: [
     { key:'task', ar:'أداء المهمة', en:'Task',
       d:['مش جاوب المهمة أو كتب أقل من نص المطلوب أو خرج عن الموضوع.',
@@ -487,6 +539,101 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   var toastEl = document.getElementById('toast');
 
   var S = loadState();
+  var SET_STORAGE_KEY='fs_level_test_variant_v1';
+  var GRAMMAR_TOPICS=['present-tenses','past-tenses','future-forms','articles','prepositions','countable-uncountable','comparatives','modals','conditionals','passive-voice','reported-speech','relative-clauses','question-forms','gerund-infinitive','phrasal-verbs','word-order'];
+  var GRAMMAR_NAMES={'present-tenses':['الأزمنة الحالية','Present tenses'],'past-tenses':['الأزمنة الماضية','Past tenses'],'future-forms':['صيغ المستقبل','Future forms'],'articles':['أدوات التعريف والتنكير','Articles'],'prepositions':['حروف الجر','Prepositions'],'countable-uncountable':['الأسماء المعدودة وغير المعدودة','Countable and uncountable nouns'],'comparatives':['المقارنة والتفضيل','Comparatives'],'modals':['الأفعال الناقصة','Modals'],'conditionals':['الجمل الشرطية','Conditionals'],'passive-voice':['المبني للمجهول','Passive voice'],'reported-speech':['الكلام المنقول','Reported speech'],'relative-clauses':['جمل الصلة','Relative clauses'],'question-forms':['صياغة الأسئلة','Question forms'],'gerund-infinitive':['المصدر واسم الفعل','Gerund and infinitive'],'phrasal-verbs':['الأفعال المركبة','Phrasal verbs'],'word-order':['ترتيب الكلمات','Word order'],'listening-detail':['التقاط التفاصيل في الاستماع','Listening for detail'],'listening-gist':['الفكرة العامة في الاستماع','Listening for gist'],'reading-main-idea':['الفكرة الرئيسية في القراءة','Reading for main idea'],'reading-detail':['التفاصيل في القراءة','Reading for detail'],'inference':['الاستنتاج','Inference'],'vocabulary-context':['المفردات من السياق','Vocabulary in context'],'writing-organization':['تنظيم الكتابة','Writing organization'],'speaking-fluency':['طلاقة المحادثة','Speaking fluency']};
+  var GRAMMAR_BASE=[
+    {level:'A1',qs:[['She ___ to school every day.',['go','goes','going'],1,'present-tenses'],['I saw ___ elephant at the zoo.',['a','an','the'],1,'articles'],['Where ___ you live?',['do','are','does'],0,'question-forms']]},
+    {level:'A2',qs:[['We ___ a film last night.',['watch','watched','watches'],1,'past-tenses'],['There isn’t ___ milk left.',['many','much','a few'],1,'countable-uncountable'],['The bank is ___ the post office.',['next to','between to','near of'],0,'prepositions']]},
+    {level:'B1',qs:[['I ___ my aunt this weekend; the tickets are booked.',['visit','am visiting','visited'],1,'future-forms'],['This bag is ___ than that one.',['more cheap','cheaper','cheapest'],1,'comparatives'],['You ___ wear a seat belt in a car.',['must','might to','can to'],0,'modals']]},
+    {level:'B2',qs:[['If I ___ more time, I would learn Italian.',['have','had','will have'],1,'conditionals'],['The bridge ___ in 1920.',['built','was built','has build'],1,'passive-voice'],['She said she ___ tired.',['is','was','will be'],1,'reported-speech']]},
+    {level:'C1',qs:[['The colleague ___ report won the prize thanked the team.',['who','whose','which'],1,'relative-clauses'],['He avoided ___ about the mistake.',['to talk','talking','talk'],1,'gerund-infinitive'],['We need to ___ the issue before Friday.',['look into','look after','look up'],0,'phrasal-verbs']]},
+    {level:'C2',qs:[['Rarely ___ such a carefully argued proposal.',['we have seen','have we seen','we saw'],1,'word-order'],['By next June, they ___ here for a decade.',['will have worked','will work','have worked'],0,'future-forms'],['The report, ___ was published yesterday, challenges the earlier claim.',['that','which','what'],1,'relative-clauses']]}
+  ];
+  var BASE_BANK={listening:JSON.parse(JSON.stringify(DATA.listening)),reading:JSON.parse(JSON.stringify(DATA.reading)),grammar:JSON.parse(JSON.stringify(GRAMMAR_BASE)),writing:JSON.parse(JSON.stringify(DATA.writing)),speaking:JSON.parse(JSON.stringify(DATA.speaking))};
+  var ACTIVE_SET=null;
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+  function variantEntries(kind,set){return DATA.variantPassages&&DATA.variantPassages[set]?DATA.variantPassages[set][kind]:null;}
+  function buildSet(set, randomize){
+    var bank=clone(BASE_BANK), lv=['A1','A2','B1','B2','C1','C2'];
+    if(set==='A'){bank.listening=BASE_BANK.listening.slice(0,6);bank.reading=BASE_BANK.reading.slice(0,6);}
+
+    if(set!=='A'){
+      ['listening','reading'].forEach(function(kind){var entries=variantEntries(kind,set)||[];bank[kind]=entries.map(function(entry,i){
+        if(kind==='listening')return {id:'l'+(i+1),level:lv[i],audio:'',ttsOnly:true,secs:Math.max(25,Math.round(entry[1].length/13)),wpm:145,rate:1.0,title:entry[0],transcript:entry[1],qs:entry[2].map(function(q,j){return {id:'v'+set+kind+i+'q'+j,lv:lv[i],q:q[0],opts:q[1],a:q[2],topic:q[3],why:'اسمع التفاصيل وحدد الدليل اللي يدعم الإجابة.'};})};
+        var primary={id:'v'+set+kind+i+'q0',lv:lv[i],q:entry[2],opts:entry[3],a:entry[4],topic:entry[5],why:'ارجع للنص وحدد الدليل أو الاستنتاج المطلوب.'};var more=readingExtra(set,i).map(function(q,j){return {id:'v'+set+kind+i+'q'+(j+1),lv:lv[i],q:q[0],opts:q[1],a:q[2],topic:q[3],why:'ارجع للنص وحدد الدليل أو الاستنتاج المطلوب.'};});return {id:'r'+(i+1),level:lv[i],title:entry[0],text:entry[1],words:entry[1].split(/\s+/).length,qs:[primary].concat(more)};
+      });});
+      bank.writing=makeWritingSet(set);bank.speaking=makeSpeakingSet(set);
+    }
+    ['listening','reading'].forEach(function(kind){bank[kind].forEach(function(item){
+      item.qs.forEach(function(q,i){if(!q.id)q.id=item.id+'-q'+i;});
+      if(randomize){shuffle(item.qs);item.qs.forEach(function(q){var pairs=q.opts.map(function(o,i){return {o:o,c:i===q.a};});shuffle(pairs);q.opts=pairs.map(function(p){return p.o;});q.a=pairs.findIndex(function(p){return p.c;});});}
+    });});
+    bank.grammar.forEach(function(g,gi){g.qs=g.qs.map(function(q,qi){return {id:'g'+gi+'q'+qi,lv:g.level,q:q[0],opts:q[1],a:q[2],topic:q[3]};});if(randomize){shuffle(g.qs);g.qs.forEach(function(q){var ps=q.opts.map(function(o,i){return {o:o,c:i===q.a};});shuffle(ps);q.opts=ps.map(function(x){return x.o;});q.a=ps.findIndex(function(x){return x.c;});});}});
+    if(randomize)bank.speaking.forEach(function(g){shuffle(g.qs);});
+    bank.listening.forEach(function(item){item.qs.forEach(function(q){q.topic=canonicalTopic('listening',q);});});
+    bank.reading.forEach(function(item){item.qs.forEach(function(q){q.topic=canonicalTopic('reading',q);});});
+    bank.grammar.forEach(function(g){g.qs.forEach(function(q){q.topic=q.topic||'word-order';});});
+    bank.writing.forEach(function(q){q.topic='writing-organization';});
+    bank.speaking.forEach(function(g){g.qs.forEach(function(q){q.topic='speaking-fluency';});});
+    return bank;
+  }
+  function readingExtra(set,i){
+    var b=[
+      [['What caused the timetable change?',['The science club now meets on Tuesday','The bus stopped running','Her brother changed schools'],0,'sequence'],['Which detail explains the snack?',['The canteen closes before the club ends','She dislikes lunch','Her brother brings food'],0,'causation']],
+      [['What are visitors expected to do first?',['Explain the fault','Pay for a repair','Leave the item'],0,'procedure'],['What limitation does the café state?',['A repair is not guaranteed','Only large items are accepted','Visitors cannot learn'],0,'qualification']],
+      [['What makes the survey unrepresentative?',['It reached students who already used the library','It was sent to every pupil','It asked about hours'],0,'sampling'],['What did the teacher value in Nour’s suggestion?',['It identified a sampling problem','It guaranteed longer hours','It replaced the results'],0,'inference']],
+      [['Why are broad claims premature?',['The pilot was small','No pupils used the garden','Water costs fell'],0,'evidence strength'],['What helped the garden fit into lessons?',['Shared maintenance','More exam time','Less biology'],0,'condition']],
+      [['What did shop owners ask the council to consider?',['Whether drainage funds would be diverted','Whether trees should be removed','Whether roofs should be blue'],0,'specific detail'],['What is the council’s next step?',['Publish seasonal results before expansion','End the project','Count daytime visitors only'],0,'sequence']],
+      [['Why trace a claim’s citations?',['To see how caveats disappear across retellings','To avoid original studies','To prove all policy is wrong'],0,'purpose'],['What can happen to confidence in a repeated claim?',['It can grow while caveats are lost','It always decreases','It becomes independent of evidence'],0,'inference']]
+    ],c=[
+      [['What detail corrected the first report?',['The folder was found in the west wing','It contained cash','It was found in the library'],0,'correction'],['How long will reception keep it?',['Until four','Until noon','Until next week'],0,'time detail']],
+      [['What will the host provide?',['Food and drinks','Board games','Transport'],0,'specific detail'],['Why does Mina need replies by Thursday?',['To arrange enough chairs','To book a bus','To cancel the hall'],0,'purpose']],
+      [['What did the coach credit for the win?',['Clearer evidence','Faster speech','Longer practice'],0,'contrast'],['What must pupils do before sharing the recording?',['Ask the media club','Get the coach’s signature','Remove the score'],0,'procedure']],
+      [['Why can’t the study isolate the effect of longer hours?',['Refurbishment happened at the same time','Visits did not increase','No branches extended hours'],0,'confound'],['What groups may find opening hours inaccessible?',['People whose shifts conflict','Only book borrowers','The researchers'],0,'inference']],
+      [['What kind of outcome does the briefing report?',['Subgroup outcomes','One overall average','No data'],0,'specific detail'],['Why is the pilot group a concern?',['Volunteers may not represent all users','They cannot complete forms','There were too many'],0,'generalisation']],
+      [['What can comparing editions reveal?',['Assumptions introduced by translation','Exact intentions of all speakers','Modern words are better'],0,'method'],['What cannot always be fully recovered?',['Every speaker’s intention','The wider record','Translator assumptions'],0,'limitation']]
+    ];return set==='B'?b[i]:c[i];
+  }
+
+  function makeWritingSet(set){
+    var prompts={
+      A:[['Assess whether a town should introduce a car-free zone in its centre. Weigh access, commerce, and air quality, then recommend a trial design.','قيّم المنافع والتحديات وقدّم توصية مدعومة.'],['A school proposes ranking pupils publicly to motivate effort. Evaluate the assumptions behind this idea and propose a fairer way to support learning.','حلّل الافتراضات واقترح بديلاً عادلاً.']],
+      B:[
+        ['Describe your morning before school. Say what you do first, what you eat, and how you get there.','اكتب عن صباحك قبل المدرسة.'],
+        ['Write a short message inviting a cousin to a family meal. Say when, where, and what to bring.','اكتب رسالة دعوة قصيرة.'],
+        ['Describe a place in your neighbourhood that you would improve. Explain what people do there now and what should change.','اوصف مكاناً في منطقتك واقترح تطويره.'],
+        ['Should schools give pupils homework every day? Give your view, two reasons, and an example.','اكتب رأيك مع سببين ومثال.'],
+        ['Assess whether a town should introduce a car-free zone in its centre. Weigh access, commerce, and air quality, then recommend a trial design.','قيّم مقترح منطقة بلا سيارات وقدّم توصية.'],
+        ['A school proposes ranking pupils publicly to motivate effort. Evaluate the assumptions behind this idea and propose a fairer way to support learning.','حلل الافتراضات واقترح بديلاً عادلاً.']
+      ],
+      C:[
+        ['Write about one thing you do after school and why you like it.','اكتب عن نشاط بعد المدرسة وسبب إعجابك به.'],
+        ['Write an email to a friend suggesting a place to meet this weekend. Include a time and one activity.','اكتب بريداً لصديق لاقتراح لقاء.'],
+        ['Compare studying alone with studying in a group. Give an example from your experience.','قارن بين المذاكرة وحدك ومع مجموعة.'],
+        ['Some people prefer learning from videos, while others prefer books. Discuss both views and give your opinion.','ناقش الرأيين واذكر رأيك.'],
+        ['A local council must choose between restoring an old market and building a new one. Compare the evidence each proposal would require and recommend a transparent decision process.','قارن الأدلة المطلوبة لكل اقتراح.'],
+        ['When public decisions rely on predictive scores, what kinds of uncertainty and value judgments should decision-makers disclose? Develop a qualified argument with an example.','حلل عدم اليقين والأحكام القيمية في القرارات.']
+      ]
+    }[set];
+    if(set==='A')prompts=BASE_BANK.writing.slice(0,4).map(function(x){return [x.prompt,x.ar];}).concat(prompts);
+    return prompts.map(function(x,i){var level=['A1','A2','B1','B2','C1','C2'][i],bounds=['٤–٦ جمل','٥٠–٧٠ كلمة','٨٠–١٠٠ كلمة','١٢٠–١٥٠ كلمة','١٧٠–٢٠٠ كلمة','٢٢٠–٢٦٠ كلمة'][i];return {level:level,type:i<2?'وصف / رسالة':'مقال قصير',words:bounds,prompt:x[0],ar:x[1],points:['أجب عن المطلوب','نظّم الأفكار','استخدم أمثلة مناسبة']};});
+  }
+  function makeSpeakingSet(set){
+    var qs={
+      A:[['How should a town balance access and cleaner air when redesigning its centre?','Which evidence would change your view about a policy?','When can a pilot provide useful but incomplete evidence?'],['How should institutions act when evidence and values point in different directions?','Can a measure inform a decision while changing the behaviour it records?','What makes one historical explanation more warranted than a plausible alternative?']],
+      B:[['What do you do before school?','What do you usually eat for breakfast?','How do you travel to school?'],['Tell a friend about a place you visited last month.','What did you enjoy there?','Would you go there again? Why?'],['Should pupils help with chores at home? Give a reason.','Describe a time you solved a small problem.','What would you change about your neighbourhood?'],['Do online lessons work as well as classroom lessons? Compare them.','What makes a good teacher? Give examples.','How should schools help pupils who fall behind?'],['How should a city decide which streets receive safer cycling routes?','Can a policy improve access while creating new costs for residents? Explain.','Which evidence would change your view about public transport?'],['When two credible accounts conflict, how should researchers decide what can responsibly be claimed?','Can a measure be useful while also shaping the behaviour it records? Qualify your answer.','How should institutions communicate uncertainty without evading responsibility?']],
+      C:[['Describe your home or village.','What is your favourite meal?','What do you do at weekends?'],['Tell me about a person who taught you something useful.','What did you learn?','How do you use it now?'],['Would you rather live near a city or in the countryside? Why?','What is one change you would make at school?','How do people in your area spend free time?'],['Should public parks be quiet places or host events? Discuss both sides.','How has technology changed how people keep in touch?','What responsibilities do young people have in their community?'],['How can a town improve public spaces without pushing out current residents?','What makes a comparison between two policy pilots fair?','When should decision-makers delay action for more evidence?'],['How can a public institution distinguish an empirical finding from a value judgment embedded in its categories?','Under what conditions can a model be predictive yet normatively indefensible?','What would count as adequate evidence to revise a widely accepted historical explanation?']]
+    }[set];
+    if(set==='A')qs=BASE_BANK.speaking.slice(0,4).map(function(g){return g.qs.map(function(q){return q.q;});}).concat(qs);else qs=qs.slice(0,4).concat(qs.slice(4));
+    return qs.map(function(group,i){return {level:['A1','A2','B1','B2','C1','C2'][i],qs:group.map(function(q,j){return {id:'s'+set+i+j,q:q};})};});
+  }
+  function applyBank(bank,set){DATA.listening=bank.listening;DATA.reading=bank.reading;DATA.grammar=bank.grammar||clone(GRAMMAR_BASE);DATA.writing=bank.writing;DATA.speaking=bank.speaking;ACTIVE_SET=set;S.testSet=set;}
+  function restoreSet(){try{var raw=sessionStorage.getItem(SET_STORAGE_KEY);if(!raw)return false;var saved=JSON.parse(raw);applyBank(saved.bank,saved.set);if(S.testSet!==saved.set){S.testSet=saved.set;saveState();}return true;}catch(e){return false;}}
+  function chooseSet(){var existing;try{existing=sessionStorage.getItem(SET_STORAGE_KEY);}catch(e){}if(existing&&restoreSet())return;var set=(S.startedAt&&S.testSet)?S.testSet:['A','B','C'][Math.floor(Math.random()*3)];var bank=buildSet(set,true);applyBank(bank,set);try{sessionStorage.setItem(SET_STORAGE_KEY,JSON.stringify({set:set,bank:bank}));}catch(e){}S.testSet=set;saveState();}
+  function clearChosenSet(){try{sessionStorage.removeItem(SET_STORAGE_KEY);}catch(e){}ACTIVE_SET=null;}
+  restoreSet();
   var ATT = loadAtt();
   var plays = {};
   var recs = {};
@@ -497,9 +644,9 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   /* ---------- storage ---------- */
   function blank() {
     return {
-      name: '', startedAt: null, elapsedSeconds: null, screen: 'home',
+      name: '', startedAt: null, elapsedSeconds: null, screen: 'home', testSet: null, answerOrder: {},
       li: 0, ri: 0,
-      ansL: {}, ansR: {},
+      ansL: {}, ansR: {}, ansG: {}, gi:0,
       writeLv: null, writeText: '',
       writingScores: null, speakScores: null, autoWriting: null, speakSelf: [1, 1, 1, 1],
       resultsSeen: false
@@ -615,12 +762,12 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   /* ---------- scoring ---------- */
   function objResult(sec) {
-    var src = sec === 'listening' ? DATA.listening : DATA.reading;
-    var ans = sec === 'listening' ? S.ansL : S.ansR;
+    var src = sec === 'listening' ? DATA.listening : (sec === 'reading' ? DATA.reading : DATA.grammar);
+    var ans = sec === 'listening' ? S.ansL : (sec === 'reading' ? S.ansR : S.ansG);
     var by = {}, c = 0, t = 0;
     src.forEach(function (item) {
       item.qs.forEach(function (q, i) {
-        var id = item.id + '-' + i;
+        var id = q.id || item.id + '-q' + i;
         by[q.lv] = by[q.lv] || { c: 0, t: 0 };
         by[q.lv].t++; t++;
         if (ans[id] === q.a) { by[q.lv].c++; c++; }
@@ -652,7 +799,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   function overallLevel() {
     var L = objResult('listening').lvl;
     var R = objResult('reading').lvl;
-    var nums = [levelNum(L), levelNum(R)];
+    var G = objResult('grammar').lvl;
+    var nums = [levelNum(L), levelNum(R), levelNum(G)];
     var w = writeLevel(), sp = speakLevel();
     if (w) nums.push(levelNum(w));
     if (sp) nums.push(levelNum(sp));
@@ -685,7 +833,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var ceiling={A1:'A2',A2:'B1',B1:'B2',B2:'C1',C1:'C2',C2:'C2'}[task.level]||'A2';if(levelNum(level)>levelNum(ceiling))level=ceiling;
     var wins=[]; if(taskScore>=4)wins.push('لبّيت معظم نقاط المهمة المحددة'); if(lengthScore>=4)wins.push('طول إجابتك مناسب للنطاق المتوقع'); if(sentenceScore>=4)wins.push('نوّعت أطوال الجمل بدل تكرار نمط واحد'); if(connectorScore>=4)wins.push('استخدمت أدوات ربط لتنظيم الأفكار'); if(vocabScore>=4)wins.push('استخدمت مجموعة متنوعة من الكلمات'); if(errorScore>=4)wins.push('لم تظهر أنماط الأخطاء الشائعة التي يفحصها هذا التقدير');
     if(wins.length<2){if(types>=3)wins.push('استخدمت أكثر من كلمة مختلفة في إجابتك');if(sentences.length>=1)wins.push('قدمت جملة مفهومة على الأقل');if(wins.length<2)wins.push('كتبت إجابة قابلة للمراجعة والتطوير');}
-    var fix=taskScore<4?'غطّي كل نقاط السؤال':lengthScore<4?'قرّب طولك من العدد المطلوب':sentenceScore<4?'اخلط بين الجمل القصيرة والطويلة':connectorScore<4?'استخدم أدوات ربط مثل because و however':vocabScore<4?'نوّع الكلمات وتجنب تكرار نفس المفردة': 'راجع الأزمنة وترتيب الجملة.';
+    var fix=taskScore<4?'غطّي كل نقاط السؤال':lengthScore<4?'قرّب طولك من العدد المطلوب':sentenceScore<4?'اخلط بين الجمل القصيرة والطويلة':connectorScore<4?'استخدم أدوات ربط مثل <span dir="ltr" lang="en" style="unicode-bidi:isolate">because</span> و <span dir="ltr" lang="en" style="unicode-bidi:isolate">however</span>':vocabScore<4?'نوّع الكلمات وتجنب تكرار نفس المفردة': 'راجع الأزمنة وترتيب الجملة.';
     return {level:level,total:total,scores:scores,words:wc,strengths:wins.slice(0,2),fix:fix};
   }
   var promptsForSelf=[2,3,3,3];
@@ -700,27 +848,29 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var i, j;
     for (i = 0; i < DATA.listening.length; i++) {
       var c = DATA.listening[i];
-      var okL = c.qs.every(function (q, k) { return S.ansL[c.id + '-' + k] != null; });
+      var okL = c.qs.every(function (q, k) { return S.ansL[q.id||c.id+'-q'+k] != null; });
       if (!okL) { S.li = i; return 'listening'; }
     }
     for (j = 0; j < DATA.reading.length; j++) {
       var r = DATA.reading[j];
-      var okR = r.qs.every(function (q, k) { return S.ansR[r.id + '-' + k] != null; });
+      var okR = r.qs.every(function (q, k) { return S.ansR[q.id||r.id+'-q'+k] != null; });
       if (!okR) { S.ri = j; return 'reading'; }
     }
+    if (DATA.grammar.some(function(g){return g.qs.some(function(q){return S.ansG[q.id]==null;});})) { S.gi=DATA.grammar.findIndex(function(g){return g.qs.some(function(q){return S.ansG[q.id]==null;});}); return 'grammar'; }
     if (!S.writeLv) return 'writing';
     return 'speaking';
   }
   function progressPct() {
     var p = 0;
     DATA.listening.forEach(function (c) {
-      var all = c.qs.every(function (q, i) { return S.ansL[c.id + '-' + i] != null; });
+      var all = c.qs.every(function (q, i) { return S.ansL[q.id||c.id+'-q'+i] != null; });
       if (all) p += 10;
     });
     DATA.reading.forEach(function (c) {
-      var all = c.qs.every(function (q, i) { return S.ansR[c.id + '-' + i] != null; });
+      var all = c.qs.every(function (q, i) { return S.ansR[q.id||c.id+'-q'+i] != null; });
       if (all) p += 10;
     });
+    if (DATA.grammar && DATA.grammar.every(function(g){return g.qs.every(function(q){return S.ansG[q.id]!=null;});})) p += 10;
     if (S.writeLv && S.writeText.trim().length >= 20) p += 10;
     if (S.resultsSeen) p += 10;
     return Math.min(100, p);
@@ -739,20 +889,33 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     el.textContent = elapsedLabel(s);
   }
 
+  var SKILL_NAMES={listening:['الاستماع','Listening'],reading:['القراءة','Reading'],grammar:['القواعد','Grammar'],writing:['الكتابة','Writing'],speaking:['المحادثة','Speaking']};
+  var TOPIC_ALIASES={'listening-detail':'listening-detail','specific detail':'listening-detail','main detail':'listening-detail','time detail':'listening-detail','time condition':'listening-detail','correction':'listening-detail','procedure':'listening-detail','request':'listening-detail','deadline':'listening-detail','listening-gist':'listening-gist','main idea':'listening-gist','main-idea':'reading-main-idea','reading-main-idea':'reading-main-idea','reading-detail':'reading-detail','cause':'reading-detail','reason':'reading-detail','causation':'reading-detail','cause and effect':'reading-detail','sequence':'reading-detail','sequencing':'reading-detail','inference':'inference','sampling':'inference','sampling inference':'inference','condition':'inference','generalisation':'inference','qualification':'inference','evidence strength':'inference','reasoning':'inference','confound':'inference','limitation':'inference','contrast':'inference','stance':'inference','method':'inference','concept distinction':'inference','risk':'inference','purpose':'inference','recommendation':'inference','response':'inference','vocabulary-context':'vocabulary-context','task':'writing-organization','length':'writing-organization','sentences':'writing-organization','connectors':'writing-organization','vocabulary':'vocabulary-context','common-errors':'writing-organization','self-task':'speaking-fluency','fluency':'speaking-fluency','range':'speaking-fluency'};
+  function canonicalTopic(skill,q){if(skill==='grammar')return q.topic;var raw=String(q.topic||'').toLowerCase(),t=(q.q||'').toLowerCase();if(skill==='listening'){if(/inference|infer|imply|suggest|likely|conclusion/.test(raw+' '+t))return 'inference';if(/vocab|word|phrase|context/.test(raw+' '+t))return 'vocabulary-context';if(/main|gist|point|purpose|recommend|main idea/.test(raw+' '+t))return 'listening-gist';return 'listening-detail';}if(skill==='reading'){if(/vocab|word|phrase|context/.test(raw+' '+t))return 'vocabulary-context';if(/inference|infer|sampling|generalisation|qualification|evidence|reasoning|confound|limitation|stance|condition|risk|cause|reason|why/.test(raw+' '+t))return 'inference';if(/main|title|purpose/.test(raw+' '+t))return 'reading-main-idea';return 'reading-detail';}if(skill==='writing')return raw==='vocabulary'?'vocabulary-context':'writing-organization';return 'speaking-fluency';}
+
+  function topicLabel(topic){return GRAMMAR_NAMES[topic]||['مهارة استماع أو قراءة','Listening or reading skill'];}
+  function diagnosisData(){var out=[];[['listening',DATA.listening,S.ansL],['reading',DATA.reading,S.ansR],['grammar',DATA.grammar||GRAMMAR_BASE,S.ansG]].forEach(function(def){var groups={};def[1].forEach(function(item){item.qs.forEach(function(q,i){if(def[2][q.id||item.id+'-q'+i]!==q.a){var topic=canonicalTopic(def[0],q),key=topic;groups[key]=groups[key]||{topic:topic,count:0,levels:[]};groups[key].count++;if(groups[key].levels.indexOf(item.level)<0)groups[key].levels.push(item.level);}});});var weak=Object.keys(groups).map(function(k){var x=groups[k];x.level=x.levels.sort(function(a,b){return LV.indexOf(a)-LV.indexOf(b);})[0];return x;}).sort(function(a,b){return b.count-a.count||LV.indexOf(a.level)-LV.indexOf(b.level);}).slice(0,3);out.push({skill:def[0],level:def[0]==='listening'?objResult('listening').lvl:(def[0]==='reading'?objResult('reading').lvl:levelFrom((function(){var by={};def[1].forEach(function(item){item.qs.forEach(function(q){by[q.lv]=by[q.lv]||{c:0,t:0};by[q.lv].t++;if(S.ansG[q.id]===q.a)by[q.lv].c++;});});return by;})())),weak:weak});});
+    var wa=S.autoWriting||autoWriteAssess(),wg={};wa.scores.forEach(function(v,i){if(v<=2){var topic=canonicalTopic('writing',{topic:['task','length','sentences','connectors','vocabulary','common-errors'][i]});wg[topic]=(wg[topic]||0)+1;}});var wweak=Object.keys(wg).map(function(t){return {topic:t,count:wg[t],level:writeLevel()};}).sort(function(a,b){return b.count-a.count;}).slice(0,3);out.push({skill:'writing',level:writeLevel(),weak:wweak});
+    var sr=S.speakSelf||[1,1,1,1],sg={};[['self-task',sr[0]],['length',sr[1]],['fluency',sr[2]],['range',sr[3]]].forEach(function(x){if(x[1]===1){var t=canonicalTopic('speaking',{topic:x[0]});sg[t]=(sg[t]||0)+1;}});var sweak=Object.keys(sg).map(function(t){return {topic:t,count:sg[t],level:speakLevel()};}).sort(function(a,b){return b.count-a.count;}).slice(0,3);out.push({skill:'speaking',level:speakLevel(),weak:sweak});return out;}
+  function studyUrl(skill,level,topic){return '/study/'+skill+'/'+String(level||'A1').toLowerCase()+'/'+String(topic||'topic').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';}
+  function vStudyStub(){var p=S.studyPath||'';return '<div class="screen" data-study-path="'+esc(p)+'"><p class="kicker">جزء للمذاكرة</p><h2>الصفحة دي هتتجهز قريبًا</h2><p class="small muted">حفظنا مسار الجزء المحدد عشان يوصلك للدرس لما يكون جاهز.</p><button class="btn ghost" data-act="backDiagnosis">رجوع للتشخيص</button></div>'; }
+  function vDiagnosis(){var data=diagnosisData();var cards=data.map(function(d){var label=SKILL_NAMES[d.skill];var weak=d.weak.length?'<ul>'+d.weak.map(function(x){var t=topicLabel(x.topic);return '<li><span>'+t[0]+' <bdi lang="en" dir="ltr" style="unicode-bidi:isolate">'+esc(t[1])+'</bdi></span><div class="tiny muted">'+ar(x.count)+' سؤال · يبدأ الضعف من '+esc(x.level)+'</div><div class="study-action"><button class="btn sm ghost" data-act="study" data-arg="'+esc(studyUrl(d.skill,x.level,x.topic))+'">ذاكر الجزء ده</button></div></li>';}).join('')+'</ul>':'<p class="small muted">مفيش أنواع أسئلة ضعيفة واضحة.</p>';return '<div class="card"><h3>'+label[0]+' <bdi class="tiny muted" lang="en" dir="ltr">'+label[1]+'</bdi> <span class="lvl">'+lvLabel(d.level)+'</span></h3>'+weak+'</div>';}).join('');return '<div class="screen"><p class="kicker">تشخيص النتيجة · المجموعة '+esc(S.testSet||'A')+'</p><h1>إيه اللي تراجعه بعد كده؟</h1><p class="small muted">كل نقطة تعرض نوع الضعف، وعدد الإجابات الخاطئة، والمستوى الذي بدأ عنده الضعف.</p>'+cards+'<button class="btn ghost" data-act="backResults">رجوع للنتيجة</button></div>';}
+
   /* ---------- views ---------- */
   function vHome() {
-    var started = S.ansL && Object.keys(S.ansL).length;
+    var started = S.startedAt && !S.resultsSeen;
     var secs = DATA.meta.sections.map(function (s) {
-      return '<div class="skillrow"><div class="nm">' + s.ar + ' <span class="muted tiny">' + s.en + '</span>' +
+      return '<div class="skillrow"><div class="nm">' + s.ar + ' <bdi class="muted tiny" lang="en" dir="ltr" style="unicode-bidi:isolate">' + s.en + '</bdi>' +
         '<div class="sc">' + s.desc + '</div></div>' +
         '<span class="badge">' + s.mins + '</span></div>';
     }).join('');
     return '<div class="screen">' +
-      '<p class="kicker">اختبار تحديد المستوى · حوالي ٥٠ دقيقة</p>' +
+      '<p class="kicker">اختبار تحديد المستوى · حوالي ٦٥ دقيقة</p>' +
       usageCounters() +
       '<h1>اختبار <span class="grad">فريد سبيكس</span> للمستوى الحقيقي</h1>' +
-      '<p class="muted small">٤ مهارات منفصلة، كل واحدة بتطلع مستوى لوحدها (A1 إلى C2)، وفي الآخر مستوى عام. مش قواعد بس — استماع وقراءة وكتابة ومحادثة.</p>' +
+      '<p class="muted small">خمسة أقسام مستقلة: الاستماع، القراءة، القواعد، الكتابة، والمحادثة. كل منها يناسب مستوى A1 إلى C2.</p>' +
       '<div class="card">' + secs + '</div>' +
+      '<p class="tiny muted">هنختار مجموعة اختبار عشوائية من A أو B أو C، وتفضل ثابتة أثناء الجلسة.</p>' +
       '<div class="card">' +
         '<h3>اسم الطالب</h3>' +
         '<input id="nameIn" type="text" autocomplete="name" placeholder="اكتب الاسم هنا" value="' + esc(S.name) + '">' +
@@ -761,27 +924,27 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       '</div>' +
       '<div class="note">الاختبار مجاني بالكامل، ومش محتاج حساب ولا تسجيل. النتيجة بتطلع في آخر الاختبار وبتبقى جاهزة تتشارك.</div>' +
       '<p class="tiny muted" style="margin-top:16px">للمعلم: اضغط مطوّل على شعار Farid Speaks فوق عشان تفتح لوحة التصحيح والمفاتيح.</p>' +
-      '<div class="foot">FARID SPEAKS · LEVEL TEST</div>' +
+      '<bdi class="foot" lang="en" dir="ltr">FARID SPEAKS · LEVEL TEST</bdi>' +
       '</div>';
   }
 
   function qBlock(q, qid, ans, sec) {
     var opts = q.opts.map(function (o, k) {
       return '<button class="opt" aria-pressed="' + (ans === k) + '" data-act="ans' + sec + '" data-arg="' + qid + '|' + k + '">' +
-        '<span class="n">' + (k + 1) + '</span><span class="t en">' + esc(o) + '</span></button>';
+        '<span class="n">' + (k + 1) + '</span><bdi class="t en" lang="en" dir="ltr" style="unicode-bidi:isolate">' + esc(o) + '</bdi></button>';
     }).join('');
-    return '<div class="card tight"><div class="en" style="margin-bottom:10px">' + esc(q.q) + '</div>' + opts + '</div>';
+    return '<div class="card tight"><bdi class="en" lang="en" dir="ltr" style="display:block;margin-bottom:10px;unicode-bidi:isolate">' + esc(q.q) + '</bdi>' + opts + '</div>';
   }
 
   function vListen() {
     var clip = DATA.listening[S.li];
     var used = plays[clip.id] || 0;
     var left = 2 - used;
-    var qs = clip.qs.map(function (q, i) { return qBlock(q, clip.id + '-' + i, S.ansL[clip.id + '-' + i], 'L'); }).join('');
-    var all = clip.qs.every(function (q, i) { return S.ansL[clip.id + '-' + i] != null; });
+    var qs = clip.qs.map(function (q, i) { var qid=q.id||clip.id+'-q'+i; return qBlock(q, qid, S.ansL[qid], 'L'); }).join('');
+    var all = clip.qs.every(function (q, i) { return S.ansL[q.id||clip.id+'-q'+i] != null; });
     return '<div class="screen">' +
-      '<p class="kicker">القسم الأول · الاستماع — مقطع ' + ar(S.li + 1) + ' من ' + ar(DATA.listening.length) + '</p>' +
-      '<h2>' + esc(clip.title) + '</h2>' +
+      '<p class="kicker">القسم الأول · الاستماع — مجموعة ' + esc(S.testSet || ACTIVE_SET || 'A') + ' · مقطع ' + ar(S.li + 1) + ' من ' + ar(DATA.listening.length) + '</p>' +
+      '<h2><bdi lang="en" dir="ltr">' + esc(clip.title) + '</bdi></h2>' +
       '<div class="row" style="margin-bottom:12px">' +
         '<span class="badge orange">مستوى ' + clip.level + '</span>' +
         '<span class="badge num">' + clip.secs + ' ثانية</span>' +
@@ -807,25 +970,26 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   function vRead() {
     var item = DATA.reading[S.ri];
-    var qs = item.qs.map(function (q, i) { return qBlock(q, item.id + '-' + i, S.ansR[item.id + '-' + i], 'R'); }).join('');
-    var all = item.qs.every(function (q, i) { return S.ansR[item.id + '-' + i] != null; });
+    var qs = item.qs.map(function (q, i) { var qid=q.id||item.id+'-q'+i; return qBlock(q, qid, S.ansR[qid], 'R'); }).join('');
+    var all = item.qs.every(function (q, i) { return S.ansR[q.id||item.id+'-q'+i] != null; });
     return '<div class="screen">' +
       '<p class="kicker">القسم التاني · القراءة — نص ' + ar(S.ri + 1) + ' من ' + ar(DATA.reading.length) + '</p>' +
-      '<h2>' + esc(item.title) + '</h2>' +
+      '<h2><bdi lang="en" dir="ltr">' + esc(item.title) + '</bdi></h2>' +
       '<div class="row" style="margin-bottom:12px">' +
         '<span class="badge orange">مستوى ' + item.level + '</span>' +
         '<span class="badge num">~' + item.words + ' كلمة</span>' +
       '</div>' +
-      '<div class="card"><div class="en">' + esc(item.text) + '</div></div>' +
+      '<div class="card"><bdi class="en" lang="en" dir="ltr" style="display:block;unicode-bidi:isolate">' + esc(item.text) + '</bdi></div>' +
       qs +
       '<div class="row" style="margin-top:6px">' +
         '<button class="btn ghost" data-act="prevR" ' + (S.ri === 0 ? 'disabled' : '') + '>السابق</button>' +
-        '<button class="btn" data-act="nextR" ' + (all ? '' : 'disabled') + '>' + (S.ri < DATA.reading.length - 1 ? 'النص اللي بعده' : 'يلا على الكتابة') + '</button>' +
+        '<button class="btn" data-act="nextR" ' + (all ? '' : 'disabled') + '>' + (S.ri < DATA.reading.length - 1 ? 'النص اللي بعده' : 'يلا على القواعد') + '</button>' +
       '</div>' +
       (all ? '' : '<p class="tiny muted" style="text-align:center;margin-top:8px">جاوب على الأسئلة كلها عشان تكمّل</p>') +
       '</div>';
   }
 
+  function vGrammar(){var qs=DATA.grammar[S.gi||0],all=qs.qs.every(function(q){return S.ansG[q.id]!=null;});var html=qs.qs.map(function(q){return qBlock(q,q.id,S.ansG[q.id],'G');}).join('');return '<div class="screen"><p class="kicker">القسم الثالث · القواعد — المستوى '+qs.level+'</p><h2>اختر الإجابة الصحيحة</h2>'+html+'<button class="btn" data-act="nextG">'+((S.gi||0)<DATA.grammar.length-1?'المستوى التالي':'يلا على الكتابة')+'</button></div>';}
   function suggestWriteLevel() {
     var l = objResult('listening').lvl, r = objResult('reading').lvl;
     var n = Math.round((levelNum(l) + levelNum(r)) / 2);
@@ -841,7 +1005,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var pts = task.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     var wc = S.writeText.trim() ? S.writeText.trim().split(/\s+/).length : 0;
     return '<div class="screen">' +
-      '<p class="kicker">القسم التالت · الكتابة</p>' +
+      '<p class="kicker">القسم الرابع · الكتابة</p>' +
       '<h2>مهمة كتابة واحدة</h2>' +
       '<p class="small muted">اختار مستوى المهمة. التطبيق بيقترح <b>' + suggestWriteLevel() + '</b> حسب نتيجة الاستماع والقراءة، ولو الطالب مستواه أعلى اطلع بيه.</p>' +
       '<div class="tabs">' + tabs + '</div>' +
@@ -850,17 +1014,17 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
           '<span class="badge orange">' + esc(task.type) + '</span>' +
           '<span class="badge num">' + task.words + '</span>' +
         '</div>' +
-        '<div class="en">' + esc(task.prompt) + '</div>' +
+        '<bdi class="en" lang="en" dir="ltr" style="display:block;unicode-bidi:isolate">' + esc(task.prompt) + '</bdi>' +
         '<p class="small muted" style="margin-top:12px">' + esc(task.ar) + '</p>' +
         '<ul class="small muted" style="margin:0;padding-inline-start:18px">' + pts + '</ul>' +
       '</div>' +
-      '<textarea id="writeBox" placeholder="Write here...">' + esc(S.writeText) + '</textarea>' +
+      '<textarea id="writeBox" lang="en" dir="ltr" placeholder="Write here...">' + esc(S.writeText) + '</textarea>' +
       '<div class="row" style="margin:8px 0 14px"><span class="small muted num" id="wc">' + ar(wc) + ' كلمة</span></div>' +
       '<button class="btn" data-act="toSpeak">قيّم الكتابة تلقائيًا وانتقل</button>' +
       '</div>';
   }
 
-  function suggestSpeakLevel(){var l=objResult('listening').lvl,r=objResult('reading').lvl,n=Math.round((levelNum(l)+levelNum(r))/2);return numLevel(n===0?1:n);}
+  function suggestSpeakLevel(){var l=objResult('listening').lvl,r=objResult('reading').lvl,n=Math.round((levelNum(l)+levelNum(r))/2),candidate=numLevel(n===0?1:n);return DATA.speaking.some(function(g){return g.level===candidate;})?candidate:'B2';}
   function vSpeak() {
     var prompts=[
       ['أجبت السؤال مباشرة وغطّيت المطلوب؟','وصلت الفكرة، لكن نسيت جزءًا','أجبت بوضوح وغطّيت المطلوب'],
@@ -870,9 +1034,9 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     ];
     var names=['إتمام المهمة','طول الإجابة','الطلاقة كما سمعتها','تنوع الكلمات والجمل'];
     var level=suggestSpeakLevel(), group=DATA.speaking.filter(function(g){return g.level===level;})[0]||DATA.speaking[0];
-    var questions='<div class="card"><h3>أسئلة تدريبية لمستواك المقترح '+level+'</h3><p class="small muted">جاوب بصوت مسموع على سؤالين أو تلاتة، ثم اسمع نفسك واختر التقييم الأقرب.</p>'+group.qs.map(function(q){return '<div class="en small" style="padding:8px 0;border-bottom:1px solid var(--line)">'+esc(q.q)+'</div>';}).join('')+'</div>';
+    var questions='<div class="card"><h3>أسئلة تدريبية لمستواك المقترح '+level+'</h3><p class="small muted">جاوب بصوت مسموع على سؤالين أو تلاتة، ثم اسمع نفسك واختر التقييم الأقرب.</p>'+group.qs.map(function(q){return '<bdi class="en small" lang="en" dir="ltr" style="display:block;padding:8px 0;border-bottom:1px solid var(--line);unicode-bidi:isolate">'+esc(q.q)+'</bdi>';}).join('')+'</div>';
     var fields=prompts.map(function(p,i){var v=(S.speakSelf||[1,1,1,1])[i]||1;return '<div class="card tight"><b>'+names[i]+'</b><div class="small muted" style="margin:6px 0">'+p[0]+'</div>'+p.slice(1).map(function(t,j){var n=j+1;return '<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="radio" name="speakSelf'+i+'" data-speak-self="'+i+'" value="'+n+'" '+(v===n?'checked':'')+'> <span>'+t+'</span></label>';}).join('')+'</div>';}).join('');
-    return '<div class="screen"><p class="kicker">القسم الرابع · المحادثة</p><h2>تقييم ذاتي سريع</h2><p class="small muted">التطبيق لا يحلل التسجيل آليًا ولا يرفعه. أجب عن الأسئلة ثم قيّم أداءك، وسيحسب التطبيق مستوىً تلقائيًا تقديريًا.</p>'+questions+fields+'<div class="note">التقييم ده تقديري ذاتي، مش تصحيح معلم أو تحليل صوت.</div><button class="btn" data-act="finish">خلّص الاختبار واعرض النتيجة</button></div>';
+    return '<div class="screen"><p class="kicker">القسم الخامس · المحادثة</p><h2>تقييم ذاتي سريع</h2><p class="small muted">التطبيق لا يحلل التسجيل آليًا ولا يرفعه. أجب عن الأسئلة ثم قيّم أداءك، وسيحسب التطبيق مستوىً تلقائيًا تقديريًا.</p>'+questions+fields+'<div class="note">التقييم ده تقديري ذاتي، مش تصحيح معلم أو تحليل صوت.</div><button class="btn" data-act="finish">خلّص الاختبار واعرض النتيجة</button></div>';
   }
 
   function skillRow(ar, lvl, detail) {
@@ -886,21 +1050,22 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   }
 
   function vResults() {
-    var L = objResult('listening'), R = objResult('reading');
+    var L = objResult('listening'), R = objResult('reading'), G = objResult('grammar');
     var w = writeLevel(), sp = speakLevel();
     var ov = overallLevel();
-    var pending = !isComplete();
     var wa=S.autoWriting||autoWriteAssess(), sa=selfSpeakAssess();
     return '<div class="screen">' +
-      '<p class="kicker">النتيجة · ' + esc(S.name || 'طالب') + '</p>' +
+      '<p class="kicker">النتيجة · ' + esc(S.name || 'طالب') + (S.testSet ? ' · المجموعة ' + esc(S.testSet) : '') + '</p>' +
       usageCounters() +
       '<h1>المستوى العام <span class="grad">' + lvLabel(ov) + '</span>' + ' <span class="badge">تقييم تلقائي تقديري</span>' + '</h1>' +
       '<div class="card">' +
         skillRow('الاستماع', L.lvl, ar(L.correct) + ' من ' + ar(L.total) + ' صح') +
         skillRow('القراءة', R.lvl, ar(R.correct) + ' من ' + ar(R.total) + ' صح') +
+        skillRow('القواعد', G.lvl, ar(G.correct) + ' من ' + ar(G.total) + ' صح') +
         skillRow('الكتابة', w, 'تقييم تلقائي تقريبي · '+ar(wa.words)+' كلمة') +
         skillRow('المحادثة', sp, 'تقييم ذاتي تلقائي · '+ar(sa.total)+' نقطة') +
       '</div>' +
+      '<button class="btn" data-act="diagnosis">اعرض التشخيص التفصيلي</button>' +
       '<div class="card"><h3>ملاحظات الكتابة التلقائية</h3><ul>'+wa.strengths.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'<li>نقطة للتطوير: '+esc(wa.fix)+'</li></ul><p class="tiny muted">تقدير آلي تقريبي من النص، وليس تصحيحًا بشريًا.</p></div>' +
       '<div class="card"><h3>بطاقة النتيجة</h3><canvas id="card" width="1080" height="1350"></canvas>' +
         '<div class="row">' +
@@ -917,7 +1082,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
         '<button class="btn" data-act="saveAtt">احفظ النتيجة</button>' +
         '<button class="btn ghost" data-act="newTest">اختبار جديد</button>' +
       '</div>' +
-      '<div class="foot">FARID SPEAKS · LEVEL TEST</div>' +
+      '<bdi class="foot" lang="en" dir="ltr">FARID SPEAKS · LEVEL TEST</bdi>' +
       '</div>';
   }
 
@@ -929,14 +1094,15 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
     if (TTAB === 'keys') {
       body = '<div class="card"><h3>مفتاح الاستماع</h3>' + keyTable(DATA.listening) + '</div>' +
-             '<div class="card"><h3>مفتاح القراءة</h3>' + keyTable(DATA.reading) + '</div>';
+             '<div class="card"><h3>مفتاح القراءة</h3>' + keyTable(DATA.reading) + '</div>' +
+             '<div class="card"><h3>مفتاح القواعد</h3>' + DATA.grammar.map(function(g){return '<h4>'+g.level+'</h4>'+keyTable([{id:'g'+g.level,qs:g.qs}]);}).join('') + '</div>';
     }
     if (TTAB === 'scripts') {
       body = DATA.listening.map(function (c) {
         return '<div class="card"><div class="row"><span class="badge orange">' + c.level + '</span><span class="badge num">' + c.secs + 's</span></div>' +
-          '<h3 style="margin-top:10px">' + esc(c.title) + '</h3>' +
-          '<div class="en small">' + esc(c.transcript) + '</div>' +
-          '<p class="tiny muted" style="margin-top:8px">ملف الصوت: ' + esc(c.audio) + '</p></div>';
+          '<h3 style="margin-top:10px"><bdi lang="en" dir="ltr">' + esc(c.title) + '</bdi></h3>' +
+          '<bdi class="en small" lang="en" dir="ltr" style="display:block;unicode-bidi:isolate">' + esc(c.transcript) + '</bdi>' +
+          '<p class="tiny muted" style="margin-top:8px">ملف الصوت: <bdi lang="en" dir="ltr">' + esc(c.audio) + '</bdi></p></div>';
       }).join('');
     }
     if (TTAB === 'write') {
@@ -949,7 +1115,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
         '<p class="tiny muted">٤–٦ تحت A1 · ٧–١٠ A1 · ١١–١٤ A2 · ١٥–١٧ B1 · ١٨–٢٠ B2. لو أداء المهمة = ١، المستوى بيتحدد بحد أقصى A2.</p>' +
         '</div>' +
         '<div class="card"><h3>مهمة الطالب</h3>' +
-          '<div class="en small" style="white-space:pre-wrap">' + esc(S.writeText || '(لسه مفيش كتابة)') + '</div></div>';
+          '<bdi class="en small" lang="en" dir="ltr" style="display:block;white-space:pre-wrap;unicode-bidi:isolate">' + esc(S.writeText || '(لسه مفيش كتابة)') + '</bdi></div>';
     }
     if (TTAB === 'speak') {
       body = '<div class="card"><h3>ورقة تقييم المحادثة</h3>' +
@@ -981,7 +1147,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   function whyHtml(s) {
     var e = esc(s);
-    return e.replace(/&quot;([^&]*?)&quot;/g, '<bdi class="q">&quot;$1&quot;</bdi>');
+    return e.replace(/&quot;([^&]*?)&quot;/g, '<bdi class="q" lang="en" dir="ltr">&quot;$1&quot;</bdi>');
   }
 
   function keyTable(src) {
@@ -990,8 +1156,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
         return '<div class="keyrow">' +
           '<div class="kh"><span class="num tiny muted">' + item.id.toUpperCase() + '.' + (i + 1) + '</span>' +
             '<span class="badge">' + q.lv + '</span></div>' +
-          '<div class="en small">' + esc(q.q) + '</div>' +
-          '<div class="ans small" style="margin-top:6px">' + esc(q.opts[q.a]) + '</div>' +
+          '<bdi class="en small" lang="en" dir="ltr" style="display:block;unicode-bidi:isolate">' + esc(q.q) + '</bdi>' +
+          '<bdi class="ans small en" lang="en" dir="ltr" style="display:block;margin-top:6px;unicode-bidi:isolate">' + esc(q.opts[q.a]) + '</bdi>' +
           '<div class="tiny muted" style="margin-top:4px">' + whyHtml(q.why) + '</div>' +
         '</div>';
       }).join('');
@@ -1002,9 +1168,9 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     return rub.map(function (r) {
       var d = r.d;
       return '<div class="keyrow">' +
-        '<div class="kh"><b>' + r.ar + '</b><span class="tiny muted">' + r.en + '</span></div>' +
+        '<div class="kh"><b>' + r.ar + '</b><bdi class="tiny muted" lang="en" dir="ltr">' + r.en + '</bdi></div>' +
         '<div class="small" style="margin-top:4px"><span class="rn">1</span>' + esc(d[0]) + '</div>' +
-        '<div class="small" style="margin-top:4px"><span class="rn">3</span>' + esc(d[1]) + '</div>' +
+        '<div class="small" style="margin-top:4px"><span class="rn">3</span>' + esc(d[1]).replace('and / but / because','<bdi lang="en" dir="ltr">and / but / because</bdi>') + '</div>' +
         '<div class="small" style="margin-top:4px"><span class="rn">5</span>' + esc(d[2]) + '</div>' +
         '<div class="tiny muted" style="margin-top:4px">٢ و٤ بينهم.</div>' +
       '</div>';
@@ -1016,7 +1182,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       var v = cur ? cur[r.key] : 0;
       var opts = '<option value="0">—</option>';
       for (var i = 1; i <= 5; i++) opts += '<option value="' + i + '"' + (v === i ? ' selected' : '') + '>' + i + '</option>';
-      return '<div class="skillrow"><div class="nm">' + r.ar + '<div class="sc">' + r.en + '</div></div>' +
+      return '<div class="skillrow"><div class="nm">' + r.ar + '<div class="sc"><bdi lang="en" dir="ltr">' + r.en + '</bdi></div></div>' +
         '<select data-score="' + kind + '|' + r.key + '" style="padding:8px;border-radius:10px;background:#0f0a08;border:1px solid rgba(245,240,234,.18);color:#F5F0EA">' + opts + '</select></div>';
     }).join('');
     return html;
@@ -1024,7 +1190,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   /* ---------- render ---------- */
   function render() {
-    var v = { home: vHome, listening: vListen, reading: vRead, writing: vWrite, speaking: vSpeak, results: vResults, teacher: vTeacher }[S.screen] || vHome;
+    var v = { home: vHome, listening: vListen, reading: vRead, grammar: vGrammar, writing: vWrite, speaking: vSpeak, results: vResults, diagnosis: vDiagnosis, studyStub: vStudyStub, teacher: vTeacher }[S.screen] || vHome;
     appEl.innerHTML = v();
     bind();
     updateChrome();
@@ -1074,22 +1240,24 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
     if (act === 'start') {
       if (!S.name.trim()) { toast('اكتب اسم الطالب الأول'); var n = document.getElementById('nameIn'); if (n) n.focus(); return; }
+      if (!ACTIVE_SET) chooseSet();
       Promise.resolve(ensureStartedCount()).then(function () {
         if (!S.startedAt) S.startedAt = Date.now();
+        S.testSet=ACTIVE_SET||S.testSet||'A';
         S.screen = resumeScreen();
         saveState(); render();
       });
       return;
     }
-    if (act === 'ansL' || act === 'ansR') {
+    if (act === 'ansL' || act === 'ansR' || act === 'ansG') {
       var p = arg.split('|');
-      var store = act === 'ansL' ? 'ansL' : 'ansR';
+      var store = act === 'ansL' ? 'ansL' : (act === 'ansR' ? 'ansR' : 'ansG');
       S[store][p[0]] = parseInt(p[1], 10);
       saveState(); render(); return;
     }
     if (act === 'nextL') {
       var clip = DATA.listening[S.li];
-      var ok = clip.qs.every(function (q, i) { return S.ansL[clip.id + '-' + i] != null; });
+      var ok = clip.qs.every(function (q, i) { return S.ansL[q.id||clip.id+'-q'+i] != null; });
       if (!ok) { toast('جاوب على الأسئلة كلها الأول'); return; }
       if (S.li < DATA.listening.length - 1) { S.li++; saveState(); render(); }
       else { S.screen = 'reading'; S.ri = 0; saveState(); render(); }
@@ -1098,13 +1266,14 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (act === 'prevL') { if (S.li > 0) { S.li--; saveState(); render(); } return; }
     if (act === 'nextR') {
       var it = DATA.reading[S.ri];
-      var ok2 = it.qs.every(function (q, i) { return S.ansR[it.id + '-' + i] != null; });
+      var ok2 = it.qs.every(function (q, i) { return S.ansR[q.id||it.id+'-q'+i] != null; });
       if (!ok2) { toast('جاوب على الأسئلة كلها الأول'); return; }
       if (S.ri < DATA.reading.length - 1) { S.ri++; saveState(); render(); }
-      else { S.screen = 'writing'; saveState(); render(); }
+      else { S.screen = 'grammar'; saveState(); render(); }
       return;
     }
     if (act === 'prevR') { if (S.ri > 0) { S.ri--; saveState(); render(); } return; }
+    if (act === 'nextG') { var gg=DATA.grammar[S.gi||0];if(!gg.qs.every(function(q){return S.ansG[q.id]!=null;})){toast('جاوب على الأسئلة كلها الأول');return;}if((S.gi||0)<DATA.grammar.length-1){S.gi=(S.gi||0)+1;saveState();render();}else{S.screen='writing';saveState();render();}return; }
     if (act === 'writeLv') { S.writeLv = arg; saveState(); render(); return; }
     if (act === 'toSpeak') {
       if (!S.writeLv) S.writeLv = suggestWriteLevel();
@@ -1131,10 +1300,14 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (act === 'newTest') {
       if (!confirm('تبدأ اختبار جديد؟ النتيجة الحالية هتتمسح من الشاشة.')) return;
       try { sessionStorage.removeItem('fs_level_test_counter_started_v1'); sessionStorage.removeItem('fs_level_test_counter_completed_v1'); } catch (e) {}
-      S = blank(); saveState(); render(); return;
+      clearChosenSet(); S = blank(); saveState(); render(); return;
     }
     if (act === 'ttab') { TTAB = arg; render(); return; }
     if (act === 'home') { S.screen = 'home'; render(); return; }
+    if (act === 'diagnosis') { S.screen='diagnosis'; saveState(); render(); return; }
+    if (act === 'backDiagnosis') { S.screen='diagnosis'; saveState(); render(); return; }
+    if (act === 'backResults') { S.screen='results'; render(); return; }
+    if (act === 'study') { S.studyPath=arg; S.screen='studyStub'; saveState(); render(); return; }
     if (act === 'print') { window.print(); return; }
     if (act === 'csv') { exportCsv(); return; }
     if (act === 'clearAtt') { if (confirm('تمسح كل النتائج المحفوظة؟')) { ATT = []; saveAtt(); render(); } return; }
@@ -1145,6 +1318,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   function playClip(id) {
     var clip = DATA.listening.filter(function (c) { return c.id === id; })[0];
     var used = plays[id] || 0;
+    if (clip.ttsOnly) { plays[id]=used+1; fallbackTTS(clip); render(); return; }
     if (used >= 2) { toast('المقطع اتشغّل مرتين — ده الحد الأقصى'); return; }
     plays[id] = used + 1;
     stopAudio();
@@ -1166,7 +1340,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (v) u.voice = v;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
-    toast('ملف الصوت مش موجود — بيتقرا بصوت المتصفح مؤقتًا');
+    if (!clip.ttsOnly) toast('ملف الصوت مش موجود — بيتقرا بصوت المتصفح مؤقتًا');
   }
 
   /* ---------- recording ---------- */
@@ -1195,7 +1369,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (!cv) return;
     var x = cv.getContext('2d');
     var W = cv.width, H = cv.height;
-    var L = objResult('listening'), R = objResult('reading');
+    var L = objResult('listening'), R = objResult('reading'), G = objResult('grammar');
     var w = writeLevel(), sp = speakLevel(), ov = overallLevel();
 
     function paint() {
@@ -1218,7 +1392,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       }
       x.fillStyle = 'rgba(245,240,234,0.58)';
       x.font = '400 24px Kufam, sans-serif';
-      x.fillText('اختبار تحديد المستوى · أربع مهارات', W / 2, 268);
+      x.fillText('اختبار تحديد المستوى · خمس مهارات', W / 2, 268);
 
       x.fillStyle = '#F5F0EA';
       x.font = '700 56px Kufam, sans-serif';
@@ -1238,15 +1412,16 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       var rows = [
         ['الاستماع', L.lvl, L.correct + '/' + L.total],
         ['القراءة', R.lvl, R.correct + '/' + R.total],
+        ['القواعد', G.lvl, G.correct + '/' + G.total],
         ['الكتابة', w, w ? sumScores(S.writingScores) + '/20' : '—'],
         ['المحادثة', sp, sp ? sumSpeak(S.speakScores) + '/20' : '—']
       ];
-      var top = 660, rowH = 130;
+      var top = 610, rowH = 82;
       rows.forEach(function (r, idx) {
         var y = top + idx * rowH;
         x.textAlign = 'right';
         x.fillStyle = '#F5F0EA';
-        x.font = '600 36px Kufam, sans-serif';
+        x.font = '600 31px Kufam, sans-serif';
         x.fillText(r[0], W - 110, y);
         x.textAlign = 'left';
         x.fillStyle = 'rgba(245,240,234,0.5)';
@@ -1277,7 +1452,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       x.textAlign = 'center';
       x.fillStyle = 'rgba(245,240,234,0.35)';
       x.font = '400 22px Kufam, sans-serif';
-      x.fillText(new Date().toLocaleDateString('en-GB') + ' · farid speaks level test', W / 2, H - 62);
+      x.fillText(new Date().toLocaleDateString('en-GB') + ' · Farid Speaks level test', W / 2, H - 62);
     }
 
     function roundRect(c, rx, ry, rw, rh, rr) {
@@ -1294,65 +1469,33 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   }
 
   function drawCertificate() {
-    var cv = document.getElementById('certificate');
-    if (!cv || typeof qrcode !== 'function') return;
-    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-    var L = objResult('listening'), R = objResult('reading'), w = writeLevel(), sp = speakLevel(), ov = overallLevel();
-    function round(c,x,y,ww,hh,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+ww,y,x+ww,y+hh,r);c.arcTo(x+ww,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+ww,y,r);c.closePath();}
-    function rtl(text,x,y,font,color,align){ctx.direction='rtl';ctx.textAlign=align||'center';ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,x,y);}
-    function line(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
-    function ornament(x,y,sx,sy){
-      ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle='#D89B48';ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(0,38);ctx.lineTo(0,0);ctx.lineTo(38,0);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(7,27);ctx.quadraticCurveTo(8,8,27,7);ctx.stroke();
-      ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.stroke();ctx.restore();
-    }
+    var cv=document.getElementById('certificate'); if(!cv||typeof qrcode!=='function')return;
+    var ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=objResult('listening'),R=objResult('reading'),G=objResult('grammar'),w=writeLevel(),sp=speakLevel(),ov=overallLevel();
+    var orangeA='#FF8A4C',orangeB='#F0500C',orangeC='#A92319',ink='#0A0605',paper='#F5F0EA',muted='#A7A3A0';
+    function round(x,y,ww,hh,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+ww,y,x+ww,y+hh,r);ctx.arcTo(x+ww,y+hh,x,y+hh,r);ctx.arcTo(x,y+hh,x,y,r);ctx.arcTo(x,y,x+ww,y,r);ctx.closePath();}
+    function brandGradient(){var g=ctx.createLinearGradient(150,80,930,H);g.addColorStop(0,orangeA);g.addColorStop(.55,orangeB);g.addColorStop(1,orangeC);return g;}
+    function rtl(t,x,y,font,color,align){ctx.direction='rtl';ctx.textAlign=align||'center';ctx.font=font;ctx.fillStyle=color;ctx.fillText(t,x,y);}
+    function stroke(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+    function corner(x,y,sx,sy){ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle=brandGradient();ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,74);ctx.bezierCurveTo(3,26,26,3,74,0);ctx.stroke();ctx.beginPath();ctx.moveTo(8,52);ctx.bezierCurveTo(18,36,36,18,52,8);ctx.stroke();ctx.beginPath();ctx.arc(17,17,5,0,Math.PI*2);ctx.stroke();ctx.restore();}
     function paint(qrImage){
-      ctx.clearRect(0,0,W,H);
-      ctx.fillStyle='#0A0605';ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle='rgba(245,240,234,.055)';ctx.lineWidth=1;
-      for(var gx=0;gx<=W;gx+=54){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
-      for(var gy=0;gy<=H;gy+=54){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
-      var glow=ctx.createRadialGradient(W/2,H+40,20,W/2,H+40,760);glow.addColorStop(0,'rgba(240,80,12,.28)');glow.addColorStop(.55,'rgba(240,80,12,.10)');glow.addColorStop(1,'rgba(240,80,12,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-      // Double ornamental frame, with protected content margins.
-      ctx.strokeStyle='rgba(216,155,72,.9)';ctx.lineWidth=2;ctx.strokeRect(26,26,W-52,H-52);
-      ctx.strokeStyle='#F0500C';ctx.lineWidth=5;ctx.strokeRect(49,49,W-98,H-98);
-      ornament(49,49,1,1);ornament(W-49,49,-1,1);ornament(49,H-49,1,-1);ornament(W-49,H-49,-1,-1);
-      // Logo and compact brand lockup.
-      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth)ctx.drawImage(MARK_IMG,440,64,200,121);
-      ctx.direction='rtl';ctx.textAlign='center';ctx.fillStyle='#F5F0EA';ctx.font='600 22px Kufam, sans-serif';ctx.fillText('فريد يتحدث',W/2,205);
-      ctx.direction='ltr';ctx.font='600 17px Figtree, sans-serif';ctx.fillStyle='#D7B679';ctx.letterSpacing='3px';ctx.fillText('FARID SPEAKS',W/2,232);ctx.letterSpacing='0px';
-      // Ribbon title.
-      ctx.fillStyle='rgba(26,18,14,.98)';round(ctx,130,258,820,74,14);ctx.fill();
-      ctx.strokeStyle='#D89B48';ctx.lineWidth=2;ctx.stroke();
-      ctx.fillStyle='#D89B48';ctx.beginPath();ctx.moveTo(130,272);ctx.lineTo(99,285);ctx.lineTo(130,298);ctx.fill();ctx.beginPath();ctx.moveTo(950,272);ctx.lineTo(981,285);ctx.lineTo(950,298);ctx.fill();
-      rtl('شهادة إتمام اختبار تحديد المستوى',W/2,307,'700 34px Kufam, sans-serif','#F5F0EA');
-      // Focal medallion.
-      var cx=W/2,cy=510;ctx.save();ctx.shadowColor='rgba(240,80,12,.32)';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(cx,cy,146,0,Math.PI*2);ctx.fillStyle='rgba(26,18,14,.98)';ctx.fill();ctx.restore();
-      ctx.beginPath();ctx.arc(cx,cy,132,0,Math.PI*2);ctx.strokeStyle='#D89B48';ctx.lineWidth=3;ctx.stroke();
-      ctx.beginPath();ctx.arc(cx,cy,119,0,Math.PI*2);ctx.strokeStyle='#F0500C';ctx.lineWidth=5;ctx.stroke();
-      ctx.beginPath();ctx.arc(cx,cy,108,0,Math.PI*2);ctx.strokeStyle='rgba(245,240,234,.20)';ctx.lineWidth=1;ctx.stroke();
-      rtl('المستوى العام',cx,cy-35,'500 22px Kufam, sans-serif','rgba(245,240,234,.72)');
-      ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle='#FF8A4C';ctx.font='600 84px Figtree, sans-serif';ctx.fillText(ov==='PRE'?'A1':ov,cx,cy+57);
-      rtl('اسم الطالب',cx,704,'500 18px Kufam, sans-serif','rgba(245,240,234,.58)');
-      rtl(S.name||'طالب',cx,760,'700 48px Kufam, sans-serif','#F5F0EA');
-      var now=new Date();
-      ctx.direction='ltr';ctx.textAlign='center';ctx.font='500 18px Figtree, sans-serif';ctx.fillStyle='rgba(245,240,234,.70)';ctx.fillText(now.toLocaleDateString('en-GB')+'  ·  '+elapsedLabel(S.elapsedSeconds),cx,815);
-      // Four equal skill columns.
-      var bx=74,by=860,bw=932,bh=150,col=bw/4;ctx.fillStyle='rgba(26,18,14,.94)';round(ctx,bx,by,bw,bh,18);ctx.fill();ctx.strokeStyle='rgba(216,155,72,.70)';ctx.lineWidth=2;ctx.stroke();
-      var rows=[['الاستماع',L.lvl],['القراءة',R.lvl],['الكتابة',w||'—'],['المحادثة',sp||'—']];
-      rows.forEach(function(r,i){var x=bx+col*(i+.5);if(i)line(bx+col*i,by+25,bx+col*i,by+bh-25,'rgba(216,155,72,.38)',1);
-        rtl(r[0],x,by+58,'600 21px Kufam, sans-serif','#F5F0EA');ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle='#FF8A4C';ctx.font='600 28px Figtree, sans-serif';ctx.fillText(r[1]==='PRE'?'A1':r[1],x,by+107);
-      });
-      // QR card: separate solid white field with encoder quiet zone preserved.
-      if(qrImage){ctx.fillStyle='#FFFFFF';round(ctx,620,1030,360,260,20);ctx.fill();ctx.drawImage(qrImage,750,1042,170,170);rtl('تابع صفحة فريد',835,1240,'600 18px Kufam, sans-serif','#20140F');}
-      rtl('فريد يتحدث',470,1125,'700 29px Kufam, sans-serif','#F5F0EA','right');
-      ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle='#D7B679';ctx.font='500 17px Figtree, sans-serif';ctx.fillText('FS-2026-0001',90,1161);
-      rtl('الكتابة والمحادثة: تقدير تلقائي',470,1210,'400 14px Kufam, sans-serif','rgba(245,240,234,.72)','right');
-      var dl=document.querySelector('[data-act="downloadCertificate"]');if(dl)dl.disabled=!qrImage;
-      var sh=document.querySelector('[data-act="shareCertificate"]');if(sh)sh.disabled=!qrImage;
+      ctx.clearRect(0,0,W,H);ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
+      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth){ctx.save();ctx.globalAlpha=.02;for(var yy=220;yy<1240;yy+=360)for(var xx=190;xx<1040;xx+=420)ctx.drawImage(MARK_IMG,xx-62,yy-38,124,76);ctx.restore();}
+      ctx.strokeStyle=brandGradient();ctx.lineWidth=2;ctx.strokeRect(25,25,W-50,H-50);ctx.strokeStyle='rgba(245,240,234,.22)';ctx.lineWidth=1.5;ctx.strokeRect(49,49,W-98,H-98);
+      corner(50,50,1,1);corner(W-50,50,-1,1);corner(50,H-50,1,-1);corner(W-50,H-50,-1,-1);
+      var glow=ctx.createRadialGradient(W/2,H+80,30,W/2,H+80,720);glow.addColorStop(0,'rgba(240,80,12,.24)');glow.addColorStop(.52,'rgba(240,80,12,.10)');glow.addColorStop(1,'rgba(240,80,12,0)');ctx.fillStyle=glow;ctx.fillRect(0,H-720,W,720);
+      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth)ctx.drawImage(MARK_IMG,450,72,180,109);
+      rtl('فريد يتحدث',W/2,207,'600 22px Kufam, sans-serif',paper);
+      ctx.direction='ltr';ctx.textAlign='center';ctx.font='600 16px Figtree, sans-serif';ctx.letterSpacing='5px';ctx.fillStyle=brandGradient();ctx.fillText('FARID SPEAKS',W/2,234);ctx.letterSpacing='0px';
+      var ruleY=292;stroke(150,ruleY,930,ruleY,brandGradient(),1.5);ctx.fillStyle=brandGradient();[[150,ruleY],[930,ruleY]].forEach(function(p){ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.PI/4);ctx.fillRect(-5,-5,10,10);ctx.restore();});rtl('شهادة إتمام اختبار تحديد المستوى',W/2,348,'700 34px Kufam, sans-serif',paper);stroke(150,374,930,374,'rgba(240,80,12,.68)',1);
+      var cx=W/2,cy=530;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(cx,cy,136,0,Math.PI*2);ctx.fill();var mg=ctx.createRadialGradient(cx,cy,98,cx,cy,132);mg.addColorStop(0,'rgba(240,80,12,0)');mg.addColorStop(.7,'rgba(240,80,12,.035)');mg.addColorStop(1,'rgba(240,80,12,.13)');ctx.fillStyle=mg;ctx.beginPath();ctx.arc(cx,cy,136,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy,148,0,Math.PI*2);ctx.strokeStyle=brandGradient();ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,134,0,Math.PI*2);ctx.strokeStyle='rgba(240,80,12,.72)';ctx.lineWidth=2;ctx.stroke();
+      rtl('المستوى العام',cx,cy-30,'500 21px Kufam, sans-serif',muted);ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle=brandGradient();ctx.font='600 86px Figtree, sans-serif';ctx.fillText(ov==='PRE'?'A1':ov,cx,cy+60);
+      rtl(S.name||'طالب',cx,727,'700 48px Kufam, sans-serif',paper);ctx.direction='ltr';ctx.textAlign='center';ctx.font='500 18px Figtree, sans-serif';ctx.fillStyle='#C9C3B9';ctx.fillText(new Date().toLocaleDateString('en-GB')+'  ·  '+elapsedLabel(S.elapsedSeconds),cx,808);
+      var bx=55,by=835,bw=970,bh=130,col=bw/5;round(bx,by,bw,bh,12);ctx.fillStyle='rgba(24,23,23,.94)';ctx.fill();ctx.strokeStyle='rgba(240,80,12,.72)';ctx.lineWidth=1.5;ctx.stroke();var skills=[['الاستماع',L.lvl],['القراءة',R.lvl],['القواعد',G.lvl],['الكتابة',w||'—'],['المحادثة',sp||'—']];skills.forEach(function(r,i){var x=bx+col*(i+.5);if(i)stroke(bx+col*i,by+20,bx+col*i,by+bh-20,'rgba(240,80,12,.38)',1);rtl(r[0],x,by+52,'500 20px Kufam, sans-serif',muted);ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle=brandGradient();ctx.font='600 25px Figtree, sans-serif';ctx.fillText(r[1]==='PRE'?'A1':r[1],x,by+96);});
+      rtl('فريد يتحدث',450,1110,'600 25px Kufam, sans-serif',paper,'right');stroke(94,1122,450,1122,'rgba(240,80,12,.75)',1);ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='#BFB7A9';ctx.font='500 17px monospace';ctx.fillText('FS-2026-0001',94,1160);rtl('الكتابة والمحادثة: تقدير تلقائي',450,1212,'400 16px Kufam, sans-serif','#B7B2AC','right');
+      if(qrImage){var qside=qrImage.width,qx=1025-qside-24,qy=1050;ctx.save();ctx.fillStyle='#FFFFFF';round(qx-6,qy-6,qside+12,qside+12,16);ctx.fill();ctx.drawImage(qrImage,qx,qy,qside,qside);ctx.restore();}
+      var dl=document.querySelector('[data-act="downloadCertificate"]');if(dl)dl.disabled=!qrImage;var sh=document.querySelector('[data-act="shareCertificate"]');if(sh)sh.disabled=!qrImage;
     }
-    try{var qr=qrcode(0,'H');qr.addData(FACEBOOK_PAGE_URL);qr.make();var img=new Image();img.onload=function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paint(img);});else paint(img);};img.onerror=function(){paint(null);};img.src=qr.createDataURL(8,4);}catch(e){paint(null);}
+    try{var qr=qrcode(0,'H');qr.addData(FACEBOOK_PAGE_URL);qr.make();var count=qr.getModuleCount(),quiet=4,cell=4,side=(count+quiet*2)*cell,bitmap=document.createElement('canvas');bitmap.width=bitmap.height=side;var qctx=bitmap.getContext('2d');qctx.fillStyle='#FFFFFF';qctx.fillRect(0,0,side,side);qctx.fillStyle='#000000';for(var y=0;y<count;y++)for(var x=0;x<count;x++)if(qr.isDark(y,x))qctx.fillRect((x+quiet)*cell,(y+quiet)*cell,cell,cell);var img=new Image();img.onload=function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paint(img);});else paint(img);};img.src=bitmap.toDataURL('image/png');}catch(e){paint(null);}
   }
   function downloadCertificate() {
     var cv=document.getElementById('certificate');if(!cv)return;
@@ -1369,12 +1512,14 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   }
 
   function resultText() {
-    var L = objResult('listening'), R = objResult('reading');
+    var L = objResult('listening'), R = objResult('reading'), G = objResult('grammar');
     var w = writeLevel(), sp = speakLevel();
     return 'نتيجة اختبار المستوى — Farid Speaks\n' +
+      'المجموعة: ' + (S.testSet || 'A') + '\n' +
       'الطالب: ' + (S.name || '') + '\n' +
       'الاستماع: ' + lvLabel(L.lvl) + ' (' + L.correct + '/' + L.total + ')\n' +
       'القراءة: ' + lvLabel(R.lvl) + ' (' + R.correct + '/' + R.total + ')\n' +
+      'القواعد: ' + lvLabel(G.lvl) + ' (' + G.correct + '/' + G.total + ')\n' +
       'الكتابة: ' + lvLabel(w) + ' (تقييم تلقائي)\n' +
       'المحادثة: ' + lvLabel(sp) + ' (تقييم ذاتي)\n' +
       'المستوى العام: ' + lvLabel(overallLevel());
@@ -1417,6 +1562,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (!S.name.trim()) { toast('مفيش اسم'); return; }
     var rec = {
       id: 'a' + Date.now(),
+      set: S.testSet || ACTIVE_SET || 'A',
       name: S.name.trim(),
       date: new Date().toLocaleDateString('en-GB'),
       L: objResult('listening').lvl, R: objResult('reading').lvl,
