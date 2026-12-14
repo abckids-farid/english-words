@@ -432,7 +432,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   var KEY = 'fs_level_test_v1';
   var ATT_KEY = 'fs_level_test_attempts_v1';
-  var LV = ['A1', 'A2', 'B1', 'B2'];
+  var LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
   var FACEBOOK_PAGE_URL = 'https://www.facebook.com/share/1Yx98yfmi2/?mibextid=wwXIfr';
   var COUNT_API = 'https://countapi.mileshilliard.com/api/v1/';
   var COUNT_KEYS = { started: 'farid-speaks-level-test-started', completed: 'farid-speaks-level-test-completed' };
@@ -455,11 +455,11 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   /* ---------- storage ---------- */
   function blank() {
     return {
-      name: '', startedAt: null, screen: 'home',
+      name: '', startedAt: null, elapsedSeconds: null, screen: 'home',
       li: 0, ri: 0,
       ansL: {}, ansR: {},
       writeLv: null, writeText: '',
-      writingScores: null, speakScores: null,
+      writingScores: null, speakScores: null, autoWriting: null, speakSelf: [1, 1, 1, 1],
       resultsSeen: false
     };
   }
@@ -566,7 +566,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   function numLevel(n) {
     n = Math.round(n);
     if (n <= 0) return 'PRE';
-    return LV[Math.min(3, n - 1)];
+    return LV[Math.min(4, n - 1)];
   }
   function lvLabel(l) { return l === 'PRE' ? 'تحت A1' : l; }
 
@@ -604,8 +604,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     }
     return 'PRE';
   }
-  function writeLevel() { return full(S.writingScores, ['task', 'grammar', 'vocab', 'coherence']) ? bandLevel(sumScores(S.writingScores)) : null; }
-  function speakLevel() { return full(S.speakScores, ['fluency', 'pron', 'grammar', 'range']) ? bandLevel(sumSpeak(S.speakScores)) : null; }
+  function writeLevel() { return S.autoWriting && S.autoWriting.level ? S.autoWriting.level : (full(S.writingScores, ['task', 'grammar', 'vocab', 'coherence']) ? bandLevel(sumScores(S.writingScores)) : (S.resultsSeen ? autoWriteAssess().level : null)); }
+  function speakLevel() { if (S.speakSelf && S.speakSelf.length === 4) return selfSpeakAssess().level; return full(S.speakScores, ['fluency', 'pron', 'grammar', 'range']) ? bandLevel(sumSpeak(S.speakScores)) : null; }
   function overallLevel() {
     var L = objResult('listening').lvl;
     var R = objResult('reading').lvl;
@@ -616,8 +616,39 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var sum = nums.reduce(function (a, b) { return a + b; }, 0);
     return numLevel(sum / nums.length);
   }
-  function isComplete() {
-    return writeLevel() && speakLevel();
+  function isComplete() { return !!(writeLevel() && speakLevel()); }
+
+  function autoWriteAssess() {
+    var text=(S.writeText||'').trim(), words=text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[], low=text.toLowerCase();
+    var sentences=text.split(/[.!?]+/).map(function(x){return x.trim();}).filter(Boolean);
+    var wc=words.length, uniq={}; words.forEach(function(x){uniq[x.toLowerCase()]=1;}); var types=Object.keys(uniq).length;
+    var task=DATA.writing.filter(function(x){return x.level===S.writeLv;})[0]||DATA.writing[0];
+    var prompt=(task.prompt+' '+task.points.join(' ')).toLowerCase();
+    var hits=0; ['school','time','get up','go','subject','why','invite','friend','study','weekend','meet','reply','place','town','people','like','reason','phone','school','useful','learning','example'].forEach(function(k){if(prompt.indexOf(k)>=0&&low.indexOf(k)>=0)hits++;});
+    var taskScore=wc<8?1:(hits>=3?5:(hits>=2?4:(hits>=1?3:2)));
+    var min=task.level==='A1'?25:task.level==='A2'?40:task.level==='B1'?65:100;
+    var max=task.level==='A1'?75:task.level==='A2'?90:task.level==='B1'?120:180;
+    var lengthScore=wc<min*.45?1:(wc<min*.75?2:(wc<=max?5:(wc<=max*1.2?4:3)));
+    var variety=sentences.length?sentences.filter(function(x){return x.split(/\s+/).length>=8;}).length/sentences.length:0;
+    var sentenceScore=sentences.length<2?1:(sentences.length>=4&&variety>=.4?5:(sentences.length>=3?4:3));
+    var connectors=(low.match(/\b(and|but|because|so|although|however|also|first|then|finally|for example|when|if)\b/g)||[]).length;
+    var connectorScore=connectors===0?1:(connectors===1?2:(connectors<=3?4:5));
+    var vocabScore=wc<8?1:(types/Math.max(wc,1)>.72&&types>=15?5:(types>=10?4:(types>=6?3:2)));
+    var patterns=[/\bi is\b/i,/\bhe go\b/i,/\bshe go\b/i,/\bi have went\b/i,/\bthey was\b/i,/\ba informations?\b/i,/\bpeople is\b/i,/\bdiscuss about\b/i,/\bmore better\b/i];
+    var errors=patterns.filter(function(rx){return rx.test(text);}).length;
+    var errorScore=errors>=4?1:(errors===3?2:(errors===2?3:(errors===1?4:5)));
+    var scores=[taskScore,lengthScore,sentenceScore,connectorScore,vocabScore,errorScore], total=scores.reduce(function(a,b){return a+b;},0);
+    var level=total>=28?'C1':(total>=23?'B2':(total>=18?'B1':(total>=13?'A2':(total>=8?'A1':'PRE'))));
+    var wins=[]; if(taskScore>=4)wins.push('لبّيت معظم نقاط المهمة المحددة'); if(lengthScore>=4)wins.push('طول إجابتك مناسب للنطاق المتوقع'); if(sentenceScore>=4)wins.push('نوّعت أطوال الجمل بدل تكرار نمط واحد'); if(connectorScore>=4)wins.push('استخدمت أدوات ربط لتنظيم الأفكار'); if(vocabScore>=4)wins.push('استخدمت مجموعة متنوعة من الكلمات'); if(errorScore>=4)wins.push('لم تظهر أنماط الأخطاء الشائعة التي يفحصها هذا التقدير');
+    if(wins.length<2){if(types>=3)wins.push('استخدمت أكثر من كلمة مختلفة في إجابتك');if(sentences.length>=1)wins.push('قدمت جملة مفهومة على الأقل');if(wins.length<2)wins.push('كتبت إجابة قابلة للمراجعة والتطوير');}
+    var fix=taskScore<4?'غطّي كل نقاط السؤال':lengthScore<4?'قرّب طولك من العدد المطلوب':sentenceScore<4?'اخلط بين الجمل القصيرة والطويلة':connectorScore<4?'استخدم أدوات ربط مثل because و however':vocabScore<4?'نوّع الكلمات وتجنب تكرار نفس المفردة': 'راجع الأزمنة وترتيب الجملة.';
+    return {level:level,total:total,scores:scores,words:wc,strengths:wins.slice(0,2),fix:fix};
+  }
+  var promptsForSelf=[2,3,3,3];
+  function selfSpeakAssess(){
+    var a=S.speakSelf||[1,1,1,1], score=a.reduce(function(t,v,i){var max=promptsForSelf[i];return t+(max===2?(v===2?5:1):(v===3?5:(v===2?3:1)));},0);
+    var level=score>=19?'C1':(score>=17?'B2':(score>=14?'B1':(score>=11?'A2':(score>=7?'A1':'PRE'))));
+    return {level:level,total:score};
   }
 
   /* ---------- progress ---------- */
@@ -655,13 +686,13 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   function updateChrome() {
     document.getElementById('progressFill').style.width = progressPct() + '%';
   }
+  function elapsedLabel(sec){sec=Math.max(0,Math.floor(sec||0));var m=Math.floor(sec/60),r=sec%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;}
   function tickTimer() {
     var el = document.querySelector('#timer b');
     if (!el) return;
     if (!S.startedAt) { el.textContent = '00:00'; return; }
-    var s = Math.floor((Date.now() - S.startedAt) / 1000);
-    var m = Math.floor(s / 60);
-    el.textContent = (m < 10 ? '0' : '') + m + ':' + ((s % 60) < 10 ? '0' : '') + (s % 60);
+    var s = (S.resultsSeen && S.elapsedSeconds != null) ? S.elapsedSeconds : Math.floor((Date.now() - S.startedAt) / 1000);
+    el.textContent = elapsedLabel(s);
   }
 
   /* ---------- views ---------- */
@@ -781,38 +812,24 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       '</div>' +
       '<textarea id="writeBox" placeholder="Write here...">' + esc(S.writeText) + '</textarea>' +
       '<div class="row" style="margin:8px 0 14px"><span class="small muted num" id="wc">' + ar(wc) + ' كلمة</span></div>' +
-      '<button class="btn" data-act="toSpeak">التالي: المحادثة</button>' +
+      '<button class="btn" data-act="toSpeak">قيّم الكتابة تلقائيًا وانتقل</button>' +
       '</div>';
   }
 
   function vSpeak() {
-    var groups = DATA.speaking.map(function (g) {
-      var qs = g.qs.map(function (q) {
-        var r = recs[q.id];
-        var state = r ? r.state : 'idle';
-        var ctrl = '<div class="rec">' +
-          '<button data-act="rec" data-arg="' + q.id + '" class="' + (state === 'rec' ? 'on' : '') + '">' +
-            (state === 'rec' ? 'وقّف التسجيل' : (state === 'done' ? 'سجّل تاني' : 'سجّل إجابتك')) + '</button>' +
-          (state === 'done' ? '<audio controls src="' + r.url + '"></audio>' : '') +
-          '</div>';
-        return '<div class="card tight"><div class="en" style="margin-bottom:6px">' + esc(q.q) + '</div>' + ctrl + '</div>';
-      }).join('');
-      return '<div class="card">' +
-        '<div style="margin-bottom:6px"><span class="badge orange">مستوى ' + g.level + '</span></div>' +
-        '<h3 class="muted small" style="font-weight:600">اسأل من هنا لو الطالب مستواه ' + g.level + '</h3>' +
-        qs + '</div>';
-    }).join('');
-    return '<div class="screen">' +
-      '<p class="kicker">القسم الرابع · المحادثة</p>' +
-      '<h2>أسئلة المقابلة</h2>' +
-      '<p class="small muted">ابدأ من مستوى الطالب المتوقع، واسأل ٤–٦ أسئلة. لو جاوب بسهولة اطلب سؤال من المستوى الأعلى. الطالب يقدر يسجّل إجابته هنا ويسمعها تاني — التسجيل بيفضل على الموبايل ومش بيترفع لأي مكان.</p>' +
-      groups +
-      '<button class="btn" data-act="finish">خلّص الاختبار واعرض النتيجة</button>' +
-      '</div>';
+    var prompts=[
+      ['أجبت السؤال مباشرة وغطّيت المطلوب؟','وصلت الفكرة، لكن نسيت جزءًا','أجبت بوضوح وغطّيت المطلوب'],
+      ['قد إيه اتكلمت في إجابتك؟','كلمتين أو جملة قصيرة','جملتين أو ٣ مترابطين','٤ جمل أو أكتر بتفاصيل'],
+      ['إزاي كان تدفق الكلام؟','وقفت كتير عشان أفتكر الكلمات','كان فيه توقفات، لكن كملت','تكلمت باستمرار مع توقفات طبيعية'],
+      ['هل نوّعت الكلمات والجمل؟','كررت كلمات وجمل بسيطة','استخدمت شوية كلمات مختلفة','استخدمت كلمات وتراكيب متنوعة']
+    ];
+    var names=['إتمام المهمة','طول الإجابة','الطلاقة كما سمعتها','تنوع الكلمات والجمل'];
+    var fields=prompts.map(function(p,i){var v=(S.speakSelf||[1,1,1,1])[i]||1;return '<div class="card tight"><b>'+names[i]+'</b><div class="small muted" style="margin:6px 0">'+p[0]+'</div>'+p.slice(1).map(function(t,j){var n=j+1;return '<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="radio" name="speakSelf'+i+'" data-speak-self="'+i+'" value="'+n+'" '+(v===n?'checked':'')+'> <span>'+t+'</span></label>';}).join('')+'</div>';}).join('');
+    return '<div class="screen"><p class="kicker">القسم الرابع · المحادثة</p><h2>تقييم ذاتي سريع</h2><p class="small muted">التطبيق لا يحلل التسجيل آليًا ولا يرفعه. اسمع إجابتك واختر الأقرب لأدائك، وسيحسب التطبيق مستوىً تلقائيًا تقديريًا.</p>'+fields+'<div class="note">التقييم ده تقديري ذاتي، مش تصحيح معلم أو تحليل صوت.</div><button class="btn" data-act="finish">خلّص الاختبار واعرض النتيجة</button></div>';
   }
 
   function skillRow(ar, lvl, detail) {
-    var pct = Math.max(4, (levelNum(lvl) / 4) * 100);
+    var pct = Math.max(4, (levelNum(lvl) / 5) * 100);
     return '<div class="skillrow">' +
       '<div class="nm">' + ar + '<div class="sc">' + detail + '</div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
@@ -826,17 +843,18 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var w = writeLevel(), sp = speakLevel();
     var ov = overallLevel();
     var pending = !isComplete();
+    var wa=S.autoWriting||autoWriteAssess(), sa=selfSpeakAssess();
     return '<div class="screen">' +
       '<p class="kicker">النتيجة · ' + esc(S.name || 'طالب') + '</p>' +
       usageCounters() +
-      '<h1>المستوى العام <span class="grad">' + lvLabel(ov) + '</span>' + (pending ? ' <span class="badge">مؤقت</span>' : '') + '</h1>' +
+      '<h1>المستوى العام <span class="grad">' + lvLabel(ov) + '</span>' + ' <span class="badge">تقييم تلقائي تقديري</span>' + '</h1>' +
       '<div class="card">' +
         skillRow('الاستماع', L.lvl, ar(L.correct) + ' من ' + ar(L.total) + ' صح') +
         skillRow('القراءة', R.lvl, ar(R.correct) + ' من ' + ar(R.total) + ' صح') +
-        skillRow('الكتابة', w, w ? ar(sumScores(S.writingScores)) + ' من ٢٠' : 'مستنية تصحيح المعلم') +
-        skillRow('المحادثة', sp, sp ? ar(sumSpeak(S.speakScores)) + ' من ٢٠' : 'مستنية تصحيح المعلم') +
+        skillRow('الكتابة', w, 'تقييم تلقائي · '+ar(wa.words)+' كلمة') +
+        skillRow('المحادثة', sp, 'تقييم ذاتي تلقائي · '+ar(sa.total)+' نقطة') +
       '</div>' +
-      (pending ? '<div class="note">الكتابة والمحادثة بيتصححوا بورقة المعلم. افتح لوحة التصحيح (اضغط مطوّل على الشعار فوق) وسجّل الدرجات، والنتيجة العامة هتتحدث لوحدها.</div><div class="spacer"></div>' : '') +
+      '<div class="card"><h3>ملاحظات الكتابة التلقائية</h3><ul>'+wa.strengths.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'<li>نقطة للتطوير: '+esc(wa.fix)+'</li></ul><p class="tiny muted">تقدير آلي تقريبي من النص، وليس تصحيحًا بشريًا.</p></div>' +
       '<div class="card"><h3>بطاقة النتيجة</h3><canvas id="card" width="1080" height="1350"></canvas>' +
         '<div class="row">' +
           '<button class="btn sm ghost" data-act="dl">تنزيل الصورة</button>' +
@@ -985,7 +1003,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
         saveState();
       });
     }
-    appEl.querySelectorAll('select[data-score]').forEach(function (sel) {
+    appEl.querySelectorAll('input[data-speak-self]').forEach(function (el) { el.addEventListener('change', function () { S.speakSelf[parseInt(el.getAttribute('data-speak-self'),10)]=parseInt(el.value,10); saveState(); }); });
+        appEl.querySelectorAll('select[data-score]').forEach(function (sel) {
       sel.addEventListener('change', function () {
         var p = sel.getAttribute('data-score').split('|');
         var kind = p[0], key = p[1], val = parseInt(sel.value, 10);
@@ -1043,9 +1062,14 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (act === 'toSpeak') {
       if (!S.writeLv) S.writeLv = suggestWriteLevel();
       if (S.writeText.trim().length < 15) { toast('الكتابة قصيرة جدًا — اكتب على الأقل جملتين'); return; }
+      S.autoWriting = autoWriteAssess();
       S.screen = 'speaking'; saveState(); render(); return;
     }
     if (act === 'finish') {
+      S.speakAssessment=selfSpeakAssess();
+      if (timerInt) { clearInterval(timerInt); timerInt = null; }
+      if (S.startedAt && S.elapsedSeconds == null) S.elapsedSeconds = Math.floor((Date.now() - S.startedAt) / 1000);
+      S.autoWriting = autoWriteAssess();
       incrementCounter('completed');
       S.resultsSeen = true; S.screen = 'results'; saveState(); render();
       setTimeout(refreshCounters, 1200); return;
@@ -1262,7 +1286,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
         if(i<3){ctx.strokeStyle='rgba(245,240,234,.09)';ctx.beginPath();ctx.moveTo(145,y+28);ctx.lineTo(935,y+28);ctx.stroke();}
       });
       ctx.fillStyle='rgba(245,240,234,.58)';ctx.font='400 24px Kufam, sans-serif';ctx.textAlign='center';
-      ctx.fillText(new Date().toLocaleDateString('en-GB'),W/2,1140);
+      ctx.fillText(new Date().toLocaleDateString('en-GB')+' · '+elapsedLabel(S.elapsedSeconds),W/2,1140);
       if(qrImage){
         ctx.fillStyle='#FFFFFF';certRoundRect(ctx,671,1060,325,170,16);ctx.fill();
         ctx.drawImage(qrImage,691,1079,132,132);
@@ -1299,8 +1323,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       'الطالب: ' + (S.name || '') + '\n' +
       'الاستماع: ' + lvLabel(L.lvl) + ' (' + L.correct + '/' + L.total + ')\n' +
       'القراءة: ' + lvLabel(R.lvl) + ' (' + R.correct + '/' + R.total + ')\n' +
-      'الكتابة: ' + (w ? lvLabel(w) + ' (' + sumScores(S.writingScores) + '/20)' : 'قيد التصحيح') + '\n' +
-      'المحادثة: ' + (sp ? lvLabel(sp) + ' (' + sumSpeak(S.speakScores) + '/20)' : 'قيد التصحيح') + '\n' +
+      'الكتابة: ' + lvLabel(w) + ' (تقييم تلقائي)\n' +
+      'المحادثة: ' + lvLabel(sp) + ' (تقييم ذاتي)\n' +
       'المستوى العام: ' + lvLabel(overallLevel());
   }
   function copyResult() {
@@ -1383,7 +1407,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   refreshCounters();
   counterRefreshTimer = setInterval(refreshCounters, 5000);
   setTimeout(function () { clearInterval(counterRefreshTimer); }, 30000);
-  setInterval(tickTimer, 1000);
+  if (!S.resultsSeen) timerInt = setInterval(tickTimer, 1000); else tickTimer();
   if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () {}; }
 })();
 </script>
