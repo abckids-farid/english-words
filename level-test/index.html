@@ -540,6 +540,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   var S = loadState();
   var SET_STORAGE_KEY='fs_level_test_variant_v1';
+  var BANK_KEY='fs_level_test_bank_v2';
+  var AUDIO_SECS={'bl1':18,'bl2':18,'bl3':16,'bl4':17,'bl5':18,'bl6':17,'cl1':24,'cl2':21,'cl3':23,'cl4':24,'cl5':20,'cl6':20};
   var GRAMMAR_TOPICS=['present-tenses','past-tenses','future-forms','articles','prepositions','countable-uncountable','comparatives','modals','conditionals','passive-voice','reported-speech','relative-clauses','question-forms','gerund-infinitive','phrasal-verbs','word-order'];
   var GRAMMAR_NAMES={'present-tenses':['الأزمنة الحالية','Present tenses'],'past-tenses':['الأزمنة الماضية','Past tenses'],'future-forms':['صيغ المستقبل','Future forms'],'articles':['أدوات التعريف والتنكير','Articles'],'prepositions':['حروف الجر','Prepositions'],'countable-uncountable':['الأسماء المعدودة وغير المعدودة','Countable and uncountable nouns'],'comparatives':['المقارنة والتفضيل','Comparatives'],'modals':['الأفعال الناقصة','Modals'],'conditionals':['الجمل الشرطية','Conditionals'],'passive-voice':['المبني للمجهول','Passive voice'],'reported-speech':['الكلام المنقول','Reported speech'],'relative-clauses':['جمل الصلة','Relative clauses'],'question-forms':['صياغة الأسئلة','Question forms'],'gerund-infinitive':['المصدر واسم الفعل','Gerund and infinitive'],'phrasal-verbs':['الأفعال المركبة','Phrasal verbs'],'word-order':['ترتيب الكلمات','Word order'],'listening-detail':['التقاط التفاصيل في الاستماع','Listening for detail'],'listening-gist':['الفكرة العامة في الاستماع','Listening for gist'],'reading-main-idea':['الفكرة الرئيسية في القراءة','Reading for main idea'],'reading-detail':['التفاصيل في القراءة','Reading for detail'],'inference':['الاستنتاج','Inference'],'vocabulary-context':['المفردات من السياق','Vocabulary in context'],'writing-organization':['تنظيم الكتابة','Writing organization'],'speaking-fluency':['طلاقة المحادثة','Speaking fluency']};
   var GRAMMAR_BASE=[
@@ -561,7 +563,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
     if(set!=='A'){
       ['listening','reading'].forEach(function(kind){var entries=variantEntries(kind,set)||[];bank[kind]=entries.map(function(entry,i){
-        if(kind==='listening')return {id:'l'+(i+1),level:lv[i],audio:'',ttsOnly:true,secs:Math.max(25,Math.round(entry[1].length/13)),wpm:145,rate:1.0,title:entry[0],transcript:entry[1],qs:entry[2].map(function(q,j){return {id:'v'+set+kind+i+'q'+j,lv:lv[i],q:q[0],opts:q[1],a:q[2],topic:q[3],why:'اسمع التفاصيل وحدد الدليل اللي يدعم الإجابة.'};})};
+        if(kind==='listening')return (function(){var cid=(set==='B'?'b':'c')+(i+1);return {id:cid,level:lv[i],audio:'audio/'+cid+'-'+lv[i].toLowerCase()+'.mp3',secs:AUDIO_SECS[cid]||Math.max(25,Math.round(entry[1].length/13)),wpm:145,rate:1.0,title:entry[0],transcript:entry[1],qs:entry[2].map(function(q,j){return {id:'v'+set+kind+i+'q'+j,lv:lv[i],q:q[0],opts:q[1],a:q[2],topic:q[3],why:'اسمع التفاصيل وحدد الدليل اللي يدعم الإجابة.'};})};})();
         var primary={id:'v'+set+kind+i+'q0',lv:lv[i],q:entry[2],opts:entry[3],a:entry[4],topic:entry[5],why:'ارجع للنص وحدد الدليل أو الاستنتاج المطلوب.'};var more=readingExtra(set,i).map(function(q,j){return {id:'v'+set+kind+i+'q'+(j+1),lv:lv[i],q:q[0],opts:q[1],a:q[2],topic:q[3],why:'ارجع للنص وحدد الدليل أو الاستنتاج المطلوب.'};});return {id:'r'+(i+1),level:lv[i],title:entry[0],text:entry[1],words:entry[1].split(/\s+/).length,qs:[primary].concat(more)};
       });});
       bank.writing=makeWritingSet(set);bank.speaking=makeSpeakingSet(set);
@@ -581,19 +583,19 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   }
   function readingExtra(set,i){
     var b=[
-      [['What caused the timetable change?',['The science club now meets on Tuesday','The bus stopped running','Her brother changed schools'],0,'sequence'],['Which detail explains the snack?',['The canteen closes before the club ends','She dislikes lunch','Her brother brings food'],0,'causation']],
+      [['How does Laila prefer to get home after the club?',['Walking with two classmates','Riding with her brother','Taking the late bus'],0,'specific detail'],['Which detail explains the snack?',['The canteen closes before the club ends','She dislikes lunch','Her brother brings food'],0,'causation']],
       [['What are visitors expected to do first?',['Explain the fault','Pay for a repair','Leave the item'],0,'procedure'],['What limitation does the café state?',['A repair is not guaranteed','Only large items are accepted','Visitors cannot learn'],0,'qualification']],
       [['What makes the survey unrepresentative?',['It reached students who already used the library','It was sent to every pupil','It asked about hours'],0,'sampling'],['What did the teacher value in Nour’s suggestion?',['It identified a sampling problem','It guaranteed longer hours','It replaced the results'],0,'inference']],
       [['Why are broad claims premature?',['The pilot was small','No pupils used the garden','Water costs fell'],0,'evidence strength'],['What helped the garden fit into lessons?',['Shared maintenance','More exam time','Less biology'],0,'condition']],
       [['What did shop owners ask the council to consider?',['Whether drainage funds would be diverted','Whether trees should be removed','Whether roofs should be blue'],0,'specific detail'],['What is the council’s next step?',['Publish seasonal results before expansion','End the project','Count daytime visitors only'],0,'sequence']],
       [['Why trace a claim’s citations?',['To see how caveats disappear across retellings','To avoid original studies','To prove all policy is wrong'],0,'purpose'],['What can happen to confidence in a repeated claim?',['It can grow while caveats are lost','It always decreases','It becomes independent of evidence'],0,'inference']]
     ],c=[
-      [['What detail corrected the first report?',['The folder was found in the west wing','It contained cash','It was found in the library'],0,'correction'],['How long will reception keep it?',['Until four','Until noon','Until next week'],0,'time detail']],
-      [['What will the host provide?',['Food and drinks','Board games','Transport'],0,'specific detail'],['Why does Mina need replies by Thursday?',['To arrange enough chairs','To book a bus','To cancel the hall'],0,'purpose']],
-      [['What did the coach credit for the win?',['Clearer evidence','Faster speech','Longer practice'],0,'contrast'],['What must pupils do before sharing the recording?',['Ask the media club','Get the coach’s signature','Remove the score'],0,'procedure']],
-      [['Why can’t the study isolate the effect of longer hours?',['Refurbishment happened at the same time','Visits did not increase','No branches extended hours'],0,'confound'],['What groups may find opening hours inaccessible?',['People whose shifts conflict','Only book borrowers','The researchers'],0,'inference']],
-      [['What kind of outcome does the briefing report?',['Subgroup outcomes','One overall average','No data'],0,'specific detail'],['Why is the pilot group a concern?',['Volunteers may not represent all users','They cannot complete forms','There were too many'],0,'generalisation']],
-      [['What can comparing editions reveal?',['Assumptions introduced by translation','Exact intentions of all speakers','Modern words are better'],0,'method'],['What cannot always be fully recovered?',['Every speaker’s intention','The wider record','Translator assumptions'],0,'limitation']]
+      [['Why did Salim miss two matches?',['His family was visiting his grandmother','He was injured','He had extra music lessons'],0,'cause'],['Where did the team train when the field was wet?',['Indoors','At the music room','At another school'],0,'specific detail']],
+      [['What are the two dates on the label?',['When the object was made and when it entered the collection','When it was found and when it was sold','When the donor died and when the museum opened'],0,'specific detail'],['What does the text say stayed the same?',['The object’s position and the records available','The order of the dates','The donor’s note'],0,'inference']],
+      [['How was the first survey shared?',['Through a parent group chat','In class','By post'],0,'specific detail'],['What did the council do with the first results?',['Kept them as evidence of one group’s views','Deleted them','Treated them as final'],0,'inference']],
+      [['Who raised the concern about evenings?',['Local workers','The project team','Daytime visitors'],0,'specific detail'],['How did the team treat the original daytime count?',['As one partial account','As completely wrong','As the only measure needed'],0,'inference']],
+      [['What did the bird counts do after the restoration?',['Rose in spring and fell later in the year','Stayed the same all year','Fell in spring and rose later'],0,'specific detail'],['What did the researchers plan to do before deciding?',['Compare consistent periods and account for nearby work','Stop counting birds','Ask residents to vote'],0,'inference']],
+      [['What could the forecasting system not show?',['Whether demand reflected need or unequal access','How many people used the service','When demand was highest'],0,'specific detail'],['What do the authors say predictive success proves?',['That the model is useful, not that its categories are fair','That the model is fair','That demand equals need'],0,'inference']]
     ];return set==='B'?b[i]:c[i];
   }
 
@@ -630,10 +632,26 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     return qs.map(function(group,i){return {level:['A1','A2','B1','B2','C1','C2'][i],qs:group.map(function(q,j){return {id:'s'+set+i+j,q:q};})};});
   }
   function applyBank(bank,set){DATA.listening=bank.listening;DATA.reading=bank.reading;DATA.grammar=bank.grammar||clone(GRAMMAR_BASE);DATA.writing=bank.writing;DATA.speaking=bank.speaking;ACTIVE_SET=set;S.testSet=set;}
-  function restoreSet(){try{var raw=sessionStorage.getItem(SET_STORAGE_KEY);if(!raw)return false;var saved=JSON.parse(raw);applyBank(saved.bank,saved.set);if(S.testSet!==saved.set){S.testSet=saved.set;saveState();}return true;}catch(e){return false;}}
-  function chooseSet(){var existing;try{existing=sessionStorage.getItem(SET_STORAGE_KEY);}catch(e){}if(existing&&restoreSet())return;var set=(S.startedAt&&S.testSet)?S.testSet:['A','B','C'][Math.floor(Math.random()*3)];var bank=buildSet(set,true);applyBank(bank,set);try{sessionStorage.setItem(SET_STORAGE_KEY,JSON.stringify({set:set,bank:bank}));}catch(e){}S.testSet=set;saveState();}
-  function clearChosenSet(){try{sessionStorage.removeItem(SET_STORAGE_KEY);}catch(e){}ACTIVE_SET=null;}
+  function validBank(b){return !!(b&&Array.isArray(b.listening)&&b.listening.length&&Array.isArray(b.reading)&&b.reading.length&&Array.isArray(b.grammar)&&b.grammar.length&&Array.isArray(b.writing)&&b.writing.length&&Array.isArray(b.speaking)&&b.speaking.length&&b.listening.every(function(c){return !!(c&&Array.isArray(c.qs)&&c.qs.length);})&&b.reading.every(function(c){return !!(c&&Array.isArray(c.qs)&&c.qs.length);}));}
+  function restoreSet(){
+    var raw=null;
+    try{raw=sessionStorage.getItem(SET_STORAGE_KEY);}catch(e){}
+    if(!raw){try{raw=localStorage.getItem(BANK_KEY);}catch(e){}}
+    if(!raw)return false;
+    try{
+      var saved=JSON.parse(raw);
+      if(!saved||!saved.set||!validBank(saved.bank))return false;
+      applyBank(saved.bank,saved.set);
+      if(S.testSet!==saved.set){S.testSet=saved.set;saveState();}
+      return true;
+    }catch(e){return false;}
+  }
+  function persistBank(set,bank){var payload=JSON.stringify({set:set,bank:bank});try{sessionStorage.setItem(SET_STORAGE_KEY,payload);}catch(e){}try{localStorage.setItem(BANK_KEY,payload);}catch(e){}}
+  function chooseSet(){if(restoreSet())return;var set=(S.startedAt&&S.testSet)?S.testSet:['A','B','C'][Math.floor(Math.random()*3)];var bank=buildSet(set,true);applyBank(bank,set);persistBank(set,bank);S.testSet=set;saveState();}
+  function clearChosenSet(){try{sessionStorage.removeItem(SET_STORAGE_KEY);}catch(e){}try{localStorage.removeItem(BANK_KEY);}catch(e){}ACTIVE_SET=null;}
   restoreSet();
+  if(!DATA.grammar)DATA.grammar=clone(GRAMMAR_BASE);
+  if(S.resultsSeen&&S.testSet&&ACTIVE_SET&&S.testSet!==ACTIVE_SET){S.screen='home';}
   var ATT = loadAtt();
   var plays = {};
   var recs = {};
@@ -1189,7 +1207,12 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   }
 
   /* ---------- render ---------- */
+  var SAFE_HTML = '<div class="screen"><p class="kicker">اختبار تحديد المستوى</p><h1>اختبار <span class="grad">فريد سبيكس</span> للمستوى</h1><p class="small muted">في مشكلة صغيرة في استرجاع الجلسة السابقة، والاختبار نفسه شغال عادي.</p><div class="card"><button class="btn" data-act="hardReset">ابدأ من جديد</button></div><bdi class="foot" lang="en" dir="ltr">FARID SPEAKS · LEVEL TEST</bdi></div>';
   function render() {
+    try { renderScreen(); } catch (err) { recoverScreen(err); }
+  }
+  function renderScreen() {
+    if (S.screen === 'results' && !S.resultsSeen) S.screen = 'home';
     var v = { home: vHome, listening: vListen, reading: vRead, grammar: vGrammar, writing: vWrite, speaking: vSpeak, results: vResults, diagnosis: vDiagnosis, studyStub: vStudyStub, teacher: vTeacher }[S.screen] || vHome;
     appEl.innerHTML = v();
     bind();
@@ -1198,8 +1221,21 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (certShare) certShare.hidden = !(navigator.share && navigator.canShare);
     tickTimer();
     window.scrollTo(0, 0);
-    if (S.screen === 'results') { drawCard(); drawCertificate(); }
-    updateCounterUI();
+    if (S.screen === 'results') { try { drawCard(); } catch (e) {} try { drawCertificate(); } catch (e) {} }
+    try { updateCounterUI(); } catch (e) {}
+  }
+  function recoverScreen(err) {
+    try { console.error('screen render failed', err); } catch (e) {}
+    var html = null;
+    try { html = vHome(); } catch (e) {}
+    if (html) {
+      try {
+        S.screen = 'home';
+        appEl.innerHTML = html; bind(); updateChrome(); tickTimer();
+        return;
+      } catch (e) {}
+    }
+    appEl.innerHTML = SAFE_HTML;
   }
 
   function bind() {
@@ -1297,6 +1333,10 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (act === 'copy') { copyResult(); return; }
     if (act === 'share') { shareResult(); return; }
     if (act === 'saveAtt') { saveAttempt(); return; }
+    if (act === 'hardReset') {
+      try { sessionStorage.removeItem(SET_STORAGE_KEY); localStorage.removeItem(BANK_KEY); localStorage.removeItem(KEY); } catch (e) {}
+      S = blank(); saveState(); render(); return;
+    }
     if (act === 'newTest') {
       if (!confirm('تبدأ اختبار جديد؟ النتيجة الحالية هتتمسح من الشاشة.')) return;
       try { sessionStorage.removeItem('fs_level_test_counter_started_v1'); sessionStorage.removeItem('fs_level_test_counter_completed_v1'); } catch (e) {}
@@ -1340,7 +1380,6 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (v) u.voice = v;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
-    if (!clip.ttsOnly) toast('ملف الصوت مش موجود — بيتقرا بصوت المتصفح مؤقتًا');
   }
 
   /* ---------- recording ---------- */
