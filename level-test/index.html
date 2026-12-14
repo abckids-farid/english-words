@@ -203,12 +203,12 @@ canvas#card,canvas#certificate{width:100%;height:auto;border-radius:14px;border:
 /* Farid Speaks — Level Test: content data */
 const DATA = {
   meta: {
-    minutes: 40,
+    minutes: 50,
     sections: [
-      { id:'listening', ar:'الاستماع', en:'Listening', mins:'٩–١٠ دقايق', desc:'٤ مقاطع قصيرة، كل مقطع بيتشغّل مرتين كحد أقصى، ١٢ سؤال.' },
-      { id:'reading',   ar:'القراءة',  en:'Reading',  mins:'٩–١٠ دقايق', desc:'٤ نصوص قصيرة، ١٢ سؤال فهم واستنتاج ومفردات من السياق.' },
-      { id:'writing',   ar:'الكتابة',  en:'Writing',  mins:'١٠ دقايق',   desc:'مهمة كتابة واحدة على مستوى الطالب، بتتصحّح بروبرك من ٤ معايير.' },
-      { id:'speaking',  ar:'المحادثة', en:'Speaking', mins:'٧–٨ دقايق',  desc:'أسئلة مقابلة متدرجة، مع إمكانية تسجيل الطالب لنفسه ومراجعة إجابته.' }
+      { id:'listening', ar:'الاستماع', en:'Listening', mins:'١٢–١٥ دقيقة', desc:'٦ مقاطع متدرجة من A1 إلى C2، وكل مقطع بيتشغّل مرتين كحد أقصى.' },
+      { id:'reading',   ar:'القراءة',  en:'Reading',  mins:'١٢–١٥ دقيقة', desc:'٦ نصوص متدرجة من A1 إلى C2، بأسئلة فهم واستنتاج ومفردات.' },
+      { id:'writing',   ar:'الكتابة',  en:'Writing',  mins:'١٠ دقايق',   desc:'مهمة كتابة بمستوى مناسب، وتقدير آلي فوري للنص.' },
+      { id:'speaking',  ar:'المحادثة', en:'Speaking', mins:'٧–٨ دقايق',  desc:'أسئلة مقابلة متدرجة مع تقييم ذاتي فوري، دون رفع التسجيل.' }
     ]
   },
 
@@ -264,6 +264,26 @@ const DATA = {
         { lv:'B2', q:'What does the speaker recommend?', opts:['Waiting for a chance to travel','Practising about twenty minutes every day','Taking a test before you travel'], a:1,
           why:'"Start with twenty minutes a day" — توصية مباشرة.' }
       ]
+    },
+    {
+      id:'l5', level:'C1', audio:'audio/l5-c1.mp3', secs:55, wpm:165, rate:1.08,
+      title:'A podcast on urban transport policy',
+      transcript:'The debate over urban transport is often framed as a choice between cars and public transit. That framing misses the point. A city works best when different modes reinforce one another. The evidence from several European cities suggests that reallocating a modest share of road space to buses and protected cycle lanes can reduce journey times for everyone, including drivers, because fewer people feel compelled to use a car. Yet the gains depend on reliable connections and predictable service. A new lane alone is not a transport strategy; it is one part of a network that must be planned around how residents actually travel.',
+      qs:[
+        {lv:'C1',q:'What is the speaker mainly arguing?',opts:['Cities should ban private cars','Transport modes should form a coordinated network','Cycle lanes are cheaper than bus routes'],a:1,why:'المتحدث يرى أن الفاعلية تأتي من شبكة مترابطة، لا اختيار وسيلة واحدة.'},
+        {lv:'C1',q:'Why might reallocating road space also help drivers?',opts:['It encourages some people to choose other modes','It makes roads wider for cars','It removes the need for public transport'],a:0,why:'تغيير توزيع المساحة قد يقلل عدد من يضطرون لاستخدام السيارة.'},
+        {lv:'C1',q:'What limitation does the speaker point out?',opts:['The evidence is limited to one city','A lane alone cannot provide a full strategy','Buses are less reliable than bicycles'],a:1,why:'يوضح أن المسار الجديد جزء من شبكة وليس استراتيجية كاملة.'}
+      ]
+    },
+    {
+      id:'l6', level:'C2', audio:'audio/l6-c2.mp3', secs:60, wpm:178, rate:1.12,
+      title:'A lecture on historical evidence',
+      transcript:'Historians are sometimes accused of turning uncertainty into a virtue, as if every interpretation were equally plausible. That caricature overlooks the discipline of the craft. A source is not a transparent window onto the past; it is an artifact produced for a purpose, by someone with limited knowledge and particular incentives. The historian therefore asks not only what a document says, but what it could not say, who was absent from it, and which assumptions made its claims seem natural to its original audience. Two accounts may conflict without either being simply false: they may record different vantage points, or use a shared vocabulary in sharply different senses. The task is not to dissolve facts into opinion, but to explain how evidence warrants some claims more securely than others.',
+      qs:[
+        {lv:'C2',q:'What misconception about historical interpretation does the speaker reject?',opts:['That historians use documents','That uncertainty means all readings are equally valid','That the past can be studied systematically'],a:1,why:'الخطاب يرفض مساواة كل التفسيرات لمجرد وجود عدم يقين.'},
+        {lv:'C2',q:'Why should historians ask what a document could not say?',opts:['To infer the constraints and exclusions shaping it','To prove its author deliberately lied','To avoid comparing it with other sources'],a:0,why:'يفحص الغياب والقيود والحوافز التي شكّلت المصدر.'},
+        {lv:'C2',q:'What does the final sentence imply about evidence?',opts:['It cannot support firm conclusions','It supports claims to different degrees of confidence','It is less useful than personal testimony'],a:1,why:'الخلاصة تميّز بين درجات التسويغ بدلاً من إلغاء الحقيقة أو مساواة الادعاءات.'}
+      ]
     }
   ],
 
@@ -303,6 +323,24 @@ const DATA = {
         { lv:'B2', q:'Which criticism of homework does the writer mention?', opts:['It is too easy for most students','It can be unfair to students with difficult home conditions','It takes time away from sports'], a:1, why:'"punishes students who share a small flat with a large family, or who look after younger brothers and sisters".' },
         { lv:'B2', q:'The phrase "from different angles" suggests that the two sides...', opts:['are looking at the same problem in different ways','disagree about everything','have not thought about the problem'], a:0, why:'استنتاج: الاتنين بيوصفوا نفس المشكلة من زاوية مختلفة.' }
       ]
+    },
+    {
+      id:'r5', level:'C1', title:'When a city cools itself', words:232,
+      text:'Urban heat is not distributed evenly. Dense districts with little tree cover can be several degrees warmer than nearby areas with parks, a pattern that reflects both land use and long histories of investment. Planting trees is often presented as an uncomplicated remedy, but the evidence points to a more complicated picture. Trees cool streets through shade and evaporation, yet young trees need years of care before they provide substantial cover, and poorly chosen species can worsen water stress. Moreover, greener streets may raise property values and rents, displacing the residents who were meant to benefit. Some planners therefore pair planting with tenant protections and investment in public spaces, while measuring temperature at street level rather than relying on citywide averages. The aim is not to reject greening, but to treat it as public infrastructure whose benefits and costs need to be tracked over time.',
+      qs:[
+        {lv:'C1',q:'Why does the writer mention the history of investment?',opts:['To suggest heat exposure has a social and spatial pattern','To claim parks cause higher temperatures','To argue that tree planting should stop'],a:0,why:'تفاوت الحرارة مرتبط بتوزيع الاستثمار والاستخدامات عبر الزمن.'},
+        {lv:'C1',q:'What risk of greening does the writer identify?',opts:['It can contribute to displacement through rising costs','It always consumes too much water','It cools every district equally'],a:0,why:'قد ترتفع الإيجارات وأسعار العقارات فيُزاح السكان المستهدفون.'},
+        {lv:'C1',q:'What approach does the writer favour?',opts:['Combine planting with safeguards and ongoing measurement','Use citywide averages only','Replace parks with reflective roads'],a:0,why:'يدعو لربط التخضير بحماية المستأجرين وقياس محلي مستمر.'}
+      ]
+    },
+    {
+      id:'r6', level:'C2', title:'What counts as an explanation?', words:254,
+      text:'An explanation does more than place events in sequence. It selects a level of description, identifies which differences matter, and makes a counterfactual claim, often implicitly: had the relevant conditions been otherwise, the outcome might have changed. This is why causal histories remain contestable even when their factual premises are not. One account may privilege institutional incentives, another the choices of particular actors, and a third the categories through which contemporaries understood their situation. These accounts need not be competitors in a simple contest for the single hidden cause. Their value depends on whether they illuminate distinct mechanisms without smuggling in assumptions that the evidence cannot bear. The danger is symmetrical. Excessive confidence can turn a useful model into a total explanation; excessive caution can make every claim seem provisional in the same unhelpful sense. Historical reasoning is strongest when it is explicit about the scope of a claim, the alternatives it rules out, and the evidence that would make it weaker.',
+      qs:[
+        {lv:'C2',q:'What does the author mean by a counterfactual claim?',opts:['A claim about what might have happened under different conditions','A claim that a source is inaccurate','A prediction about the future'],a:0,why:'الشرح السببي يتضمن ضمنًا تصور ما كان سيتغير لو اختلفت الظروف.'},
+        {lv:'C2',q:'Why may different causal histories coexist?',opts:['They may illuminate distinct mechanisms without making the same claim','They use identical evidence in identical ways','The facts are always unknowable'],a:0,why:'قد تفسر آليات مختلفة جوانب مختلفة من دون تنافس بسيط على سبب وحيد.'},
+        {lv:'C2',q:'What is the author’s warning about excessive caution?',opts:['It can make all claims seem equally provisional','It proves that models are useless','It leads historians to ignore evidence'],a:0,why:'الحذر المفرط قد يفرغ الادعاءات من أي تمييز مفيد في قوتها.'}
+      ]
     }
   ],
 
@@ -330,7 +368,9 @@ const DATA = {
       prompt:'Some people think students should not use mobile phones at school. Others say phones are useful for learning. Write 120–150 words giving your opinion. Give two reasons and one example.',
       ar:'ناس شايفة إن الطلبة مينفعش يستخدموا الموبايل في المدرسة، وناس شايفة إنه مفيد للتعلم. اكتب رأيك في ١٢٠–١٥٠ كلمة: سببين + مثال.',
       points:['مقدمة فيها رأيك','سبب أول','سبب تاني','مثال حقيقي','خاتمة']
-    }
+    },
+    {level:'C1',type:'مقال رأي',words:'١٧٠–٢٠٠ كلمة',prompt:'Some cities are replacing parking spaces with public areas. Assess the likely benefits and drawbacks, and recommend how one city should proceed.',ar:'قيّم المنافع والتحديات، وقدّم توصية مدعومة بأسباب واضحة.',points:['تقييم متوازن','أمثلة محددة','توصية مبررة']},
+    {level:'C2',type:'مقال تحليلي',words:'٢٢٠–٢٦٠ كلمة',prompt:'Public institutions increasingly use data to allocate limited resources. Discuss how data can improve decisions and how it can conceal unfair assumptions. Propose principles for responsible use.',ar:'ناقش كيف تحسن البيانات القرارات وكيف قد تخفي افتراضات غير عادلة، ثم اقترح مبادئ للاستخدام المسؤول.',points:['حجة دقيقة','تقييم الافتراضات','تركيب متوازن','مبادئ قابلة للتطبيق']}
   ],
 
   speaking: [
@@ -365,7 +405,9 @@ const DATA = {
         {id:'s11', q:'How has technology changed the way students learn?'},
         {id:'s12', q:'Describe a decision you made that changed something in your life.'}
       ]
-    }
+    },
+    {level:'C1',qs:[{id:'s13',q:'How should cities balance economic growth with the need to reduce traffic and pollution?'},{id:'s14',q:'Describe a claim you once changed your mind about. What evidence persuaded you?'},{id:'s15',q:'Should universities prioritise specialised knowledge or broad education? Defend your view.'}]},
+    {level:'C2',qs:[{id:'s16',q:'When can two explanations of the same event both be valid, and what would make one more convincing?'},{id:'s17',q:'How can public institutions use data without disguising value judgments as neutral facts?'},{id:'s18',q:'Is uncertainty a weakness in public argument, or can it make an argument more responsible? Qualify your answer.'}]}
   ],
 
   writingRubric: [
@@ -432,7 +474,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   var KEY = 'fs_level_test_v1';
   var ATT_KEY = 'fs_level_test_attempts_v1';
-  var LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  var LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var FACEBOOK_PAGE_URL = 'https://www.facebook.com/share/1Yx98yfmi2/?mibextid=wwXIfr';
   var COUNT_API = 'https://countapi.mileshilliard.com/api/v1/';
   var COUNT_KEYS = { started: 'farid-speaks-level-test-started', completed: 'farid-speaks-level-test-completed' };
@@ -567,7 +609,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   function numLevel(n) {
     n = Math.round(n);
     if (n <= 0) return 'PRE';
-    return LV[Math.min(4, n - 1)];
+    return LV[Math.min(5, n - 1)];
   }
   function lvLabel(l) { return l === 'PRE' ? 'تحت A1' : l; }
 
@@ -625,11 +667,11 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var wc=words.length, uniq={}; words.forEach(function(x){uniq[x.toLowerCase()]=1;}); var types=Object.keys(uniq).length;
     var task=DATA.writing.filter(function(x){return x.level===S.writeLv;})[0]||DATA.writing[0];
     var prompt=(task.prompt+' '+task.points.join(' ')).toLowerCase();
-    var hits=0; ['school','time','get up','go','subject','why','invite','friend','study','weekend','meet','reply','place','town','people','like','reason','phone','school','useful','learning','example'].forEach(function(k){if(prompt.indexOf(k)>=0&&low.indexOf(k)>=0)hits++;});
+    var hints={A1:['school','get up','go to school','subject','because'],A2:['invite','friend','weekend','meet','study','reply'],B1:['place','town','people','like','why'],B2:['phone','school','useful','learning','example'],C1:['parking','public','benefit','drawback','recommend','city'],C2:['data','institution','decision','fair','assumption','principle']}[task.level]||[];
+    var hits=0; hints.forEach(function(k){if(low.indexOf(k)>=0)hits++;});
     var taskScore=wc<8?1:(hits>=3?5:(hits>=2?4:(hits>=1?3:2)));
-    var min=task.level==='A1'?25:task.level==='A2'?40:task.level==='B1'?65:100;
-    var max=task.level==='A1'?75:task.level==='A2'?90:task.level==='B1'?120:180;
-    var lengthScore=wc<min*.45?1:(wc<min*.75?2:(wc<=max?5:(wc<=max*1.2?4:3)));
+    var ranges={A1:[40,60],A2:[50,70],B1:[80,100],B2:[120,150],C1:[170,200],C2:[220,260]}, range=ranges[task.level]||[40,60],min=range[0],max=range[1];
+    var lengthScore=wc<min*.45?1:(wc<min*.75?2:(wc<min?3:(wc<=max?5:(wc<=max*1.2?4:3))));
     var variety=sentences.length?sentences.filter(function(x){return x.split(/\s+/).length>=8;}).length/sentences.length:0;
     var sentenceScore=sentences.length<2?1:(sentences.length>=4&&variety>=.4?5:(sentences.length>=3?4:3));
     var connectors=(low.match(/\b(and|but|because|so|although|however|also|first|then|finally|for example|when|if)\b/g)||[]).length;
@@ -639,7 +681,8 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var errors=patterns.filter(function(rx){return rx.test(text);}).length;
     var errorScore=errors>=4?1:(errors===3?2:(errors===2?3:(errors===1?4:5)));
     var scores=[taskScore,lengthScore,sentenceScore,connectorScore,vocabScore,errorScore], total=scores.reduce(function(a,b){return a+b;},0);
-    var level=total>=28?'C1':(total>=23?'B2':(total>=18?'B1':(total>=13?'A2':(total>=8?'A1':'PRE'))));
+    var level=total>=29?'C2':(total>=26?'C1':(total>=23?'B2':(total>=19?'B1':(total>=14?'A2':(total>=8?'A1':'PRE')))));
+    var ceiling={A1:'A2',A2:'B1',B1:'B2',B2:'C1',C1:'C2',C2:'C2'}[task.level]||'A2';if(levelNum(level)>levelNum(ceiling))level=ceiling;
     var wins=[]; if(taskScore>=4)wins.push('لبّيت معظم نقاط المهمة المحددة'); if(lengthScore>=4)wins.push('طول إجابتك مناسب للنطاق المتوقع'); if(sentenceScore>=4)wins.push('نوّعت أطوال الجمل بدل تكرار نمط واحد'); if(connectorScore>=4)wins.push('استخدمت أدوات ربط لتنظيم الأفكار'); if(vocabScore>=4)wins.push('استخدمت مجموعة متنوعة من الكلمات'); if(errorScore>=4)wins.push('لم تظهر أنماط الأخطاء الشائعة التي يفحصها هذا التقدير');
     if(wins.length<2){if(types>=3)wins.push('استخدمت أكثر من كلمة مختلفة في إجابتك');if(sentences.length>=1)wins.push('قدمت جملة مفهومة على الأقل');if(wins.length<2)wins.push('كتبت إجابة قابلة للمراجعة والتطوير');}
     var fix=taskScore<4?'غطّي كل نقاط السؤال':lengthScore<4?'قرّب طولك من العدد المطلوب':sentenceScore<4?'اخلط بين الجمل القصيرة والطويلة':connectorScore<4?'استخدم أدوات ربط مثل because و however':vocabScore<4?'نوّع الكلمات وتجنب تكرار نفس المفردة': 'راجع الأزمنة وترتيب الجملة.';
@@ -648,7 +691,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
   var promptsForSelf=[2,3,3,3];
   function selfSpeakAssess(){
     var a=S.speakSelf||[1,1,1,1], score=a.reduce(function(t,v,i){var max=promptsForSelf[i];return t+(max===2?(v===2?5:1):(v===3?5:(v===2?3:1)));},0);
-    var level=score>=19?'C1':(score>=17?'B2':(score>=14?'B1':(score>=11?'A2':(score>=7?'A1':'PRE'))));
+    var level=score>=20?'C2':(score>=18?'C1':(score>=16?'B2':(score>=13?'B1':(score>=10?'A2':(score>=6?'A1':'PRE')))));
     return {level:level,total:score};
   }
 
@@ -665,7 +708,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       var okR = r.qs.every(function (q, k) { return S.ansR[r.id + '-' + k] != null; });
       if (!okR) { S.ri = j; return 'reading'; }
     }
-    if (!(S.writeLv && S.writeText.trim().length >= 15)) return 'writing';
+    if (!S.writeLv) return 'writing';
     return 'speaking';
   }
   function progressPct() {
@@ -705,10 +748,10 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
         '<span class="badge">' + s.mins + '</span></div>';
     }).join('');
     return '<div class="screen">' +
-      '<p class="kicker">اختبار تحديد المستوى · ٣٥–٤٥ دقيقة</p>' +
+      '<p class="kicker">اختبار تحديد المستوى · حوالي ٥٠ دقيقة</p>' +
       usageCounters() +
       '<h1>اختبار <span class="grad">فريد سبيكس</span> للمستوى الحقيقي</h1>' +
-      '<p class="muted small">٤ مهارات منفصلة، كل واحدة بتطلع مستوى لوحدها (A1 / A2 / B1 / B2)، وفي الآخر مستوى عام. مش قواعد بس — استماع وقراءة وكتابة ومحادثة.</p>' +
+      '<p class="muted small">٤ مهارات منفصلة، كل واحدة بتطلع مستوى لوحدها (A1 إلى C2)، وفي الآخر مستوى عام. مش قواعد بس — استماع وقراءة وكتابة ومحادثة.</p>' +
       '<div class="card">' + secs + '</div>' +
       '<div class="card">' +
         '<h3>اسم الطالب</h3>' +
@@ -737,7 +780,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var qs = clip.qs.map(function (q, i) { return qBlock(q, clip.id + '-' + i, S.ansL[clip.id + '-' + i], 'L'); }).join('');
     var all = clip.qs.every(function (q, i) { return S.ansL[clip.id + '-' + i] != null; });
     return '<div class="screen">' +
-      '<p class="kicker">القسم الأول · الاستماع — مقطع ' + ar(S.li + 1) + ' من ٤</p>' +
+      '<p class="kicker">القسم الأول · الاستماع — مقطع ' + ar(S.li + 1) + ' من ' + ar(DATA.listening.length) + '</p>' +
       '<h2>' + esc(clip.title) + '</h2>' +
       '<div class="row" style="margin-bottom:12px">' +
         '<span class="badge orange">مستوى ' + clip.level + '</span>' +
@@ -756,7 +799,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       qs +
       '<div class="row" style="margin-top:6px">' +
         '<button class="btn ghost" data-act="prevL" ' + (S.li === 0 ? 'disabled' : '') + '>السابق</button>' +
-        '<button class="btn" data-act="nextL" ' + (all ? '' : 'disabled') + '>' + (S.li < 3 ? 'المقطع اللي بعده' : 'يلا على القراءة') + '</button>' +
+        '<button class="btn" data-act="nextL" ' + (all ? '' : 'disabled') + '>' + (S.li < DATA.listening.length - 1 ? 'المقطع اللي بعده' : 'يلا على القراءة') + '</button>' +
       '</div>' +
       (all ? '' : '<p class="tiny muted" style="text-align:center;margin-top:8px">جاوب على الأسئلة كلها عشان تكمّل</p>') +
       '</div>';
@@ -767,7 +810,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     var qs = item.qs.map(function (q, i) { return qBlock(q, item.id + '-' + i, S.ansR[item.id + '-' + i], 'R'); }).join('');
     var all = item.qs.every(function (q, i) { return S.ansR[item.id + '-' + i] != null; });
     return '<div class="screen">' +
-      '<p class="kicker">القسم التاني · القراءة — نص ' + ar(S.ri + 1) + ' من ٤</p>' +
+      '<p class="kicker">القسم التاني · القراءة — نص ' + ar(S.ri + 1) + ' من ' + ar(DATA.reading.length) + '</p>' +
       '<h2>' + esc(item.title) + '</h2>' +
       '<div class="row" style="margin-bottom:12px">' +
         '<span class="badge orange">مستوى ' + item.level + '</span>' +
@@ -777,7 +820,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       qs +
       '<div class="row" style="margin-top:6px">' +
         '<button class="btn ghost" data-act="prevR" ' + (S.ri === 0 ? 'disabled' : '') + '>السابق</button>' +
-        '<button class="btn" data-act="nextR" ' + (all ? '' : 'disabled') + '>' + (S.ri < 3 ? 'النص اللي بعده' : 'يلا على الكتابة') + '</button>' +
+        '<button class="btn" data-act="nextR" ' + (all ? '' : 'disabled') + '>' + (S.ri < DATA.reading.length - 1 ? 'النص اللي بعده' : 'يلا على الكتابة') + '</button>' +
       '</div>' +
       (all ? '' : '<p class="tiny muted" style="text-align:center;margin-top:8px">جاوب على الأسئلة كلها عشان تكمّل</p>') +
       '</div>';
@@ -817,6 +860,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       '</div>';
   }
 
+  function suggestSpeakLevel(){var l=objResult('listening').lvl,r=objResult('reading').lvl,n=Math.round((levelNum(l)+levelNum(r))/2);return numLevel(n===0?1:n);}
   function vSpeak() {
     var prompts=[
       ['أجبت السؤال مباشرة وغطّيت المطلوب؟','وصلت الفكرة، لكن نسيت جزءًا','أجبت بوضوح وغطّيت المطلوب'],
@@ -825,8 +869,10 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       ['هل نوّعت الكلمات والجمل؟','كررت كلمات وجمل بسيطة','استخدمت شوية كلمات مختلفة','استخدمت كلمات وتراكيب متنوعة']
     ];
     var names=['إتمام المهمة','طول الإجابة','الطلاقة كما سمعتها','تنوع الكلمات والجمل'];
+    var level=suggestSpeakLevel(), group=DATA.speaking.filter(function(g){return g.level===level;})[0]||DATA.speaking[0];
+    var questions='<div class="card"><h3>أسئلة تدريبية لمستواك المقترح '+level+'</h3><p class="small muted">جاوب بصوت مسموع على سؤالين أو تلاتة، ثم اسمع نفسك واختر التقييم الأقرب.</p>'+group.qs.map(function(q){return '<div class="en small" style="padding:8px 0;border-bottom:1px solid var(--line)">'+esc(q.q)+'</div>';}).join('')+'</div>';
     var fields=prompts.map(function(p,i){var v=(S.speakSelf||[1,1,1,1])[i]||1;return '<div class="card tight"><b>'+names[i]+'</b><div class="small muted" style="margin:6px 0">'+p[0]+'</div>'+p.slice(1).map(function(t,j){var n=j+1;return '<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="radio" name="speakSelf'+i+'" data-speak-self="'+i+'" value="'+n+'" '+(v===n?'checked':'')+'> <span>'+t+'</span></label>';}).join('')+'</div>';}).join('');
-    return '<div class="screen"><p class="kicker">القسم الرابع · المحادثة</p><h2>تقييم ذاتي سريع</h2><p class="small muted">التطبيق لا يحلل التسجيل آليًا ولا يرفعه. اسمع إجابتك واختر الأقرب لأدائك، وسيحسب التطبيق مستوىً تلقائيًا تقديريًا.</p>'+fields+'<div class="note">التقييم ده تقديري ذاتي، مش تصحيح معلم أو تحليل صوت.</div><button class="btn" data-act="finish">خلّص الاختبار واعرض النتيجة</button></div>';
+    return '<div class="screen"><p class="kicker">القسم الرابع · المحادثة</p><h2>تقييم ذاتي سريع</h2><p class="small muted">التطبيق لا يحلل التسجيل آليًا ولا يرفعه. أجب عن الأسئلة ثم قيّم أداءك، وسيحسب التطبيق مستوىً تلقائيًا تقديريًا.</p>'+questions+fields+'<div class="note">التقييم ده تقديري ذاتي، مش تصحيح معلم أو تحليل صوت.</div><button class="btn" data-act="finish">خلّص الاختبار واعرض النتيجة</button></div>';
   }
 
   function skillRow(ar, lvl, detail) {
@@ -852,7 +898,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       '<div class="card">' +
         skillRow('الاستماع', L.lvl, ar(L.correct) + ' من ' + ar(L.total) + ' صح') +
         skillRow('القراءة', R.lvl, ar(R.correct) + ' من ' + ar(R.total) + ' صح') +
-        skillRow('الكتابة', w, 'تقييم تلقائي · '+ar(wa.words)+' كلمة') +
+        skillRow('الكتابة', w, 'تقييم تلقائي تقريبي · '+ar(wa.words)+' كلمة') +
         skillRow('المحادثة', sp, 'تقييم ذاتي تلقائي · '+ar(sa.total)+' نقطة') +
       '</div>' +
       '<div class="card"><h3>ملاحظات الكتابة التلقائية</h3><ul>'+wa.strengths.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'<li>نقطة للتطوير: '+esc(wa.fix)+'</li></ul><p class="tiny muted">تقدير آلي تقريبي من النص، وليس تصحيحًا بشريًا.</p></div>' +
@@ -1045,7 +1091,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       var clip = DATA.listening[S.li];
       var ok = clip.qs.every(function (q, i) { return S.ansL[clip.id + '-' + i] != null; });
       if (!ok) { toast('جاوب على الأسئلة كلها الأول'); return; }
-      if (S.li < 3) { S.li++; saveState(); render(); }
+      if (S.li < DATA.listening.length - 1) { S.li++; saveState(); render(); }
       else { S.screen = 'reading'; S.ri = 0; saveState(); render(); }
       return;
     }
@@ -1054,7 +1100,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       var it = DATA.reading[S.ri];
       var ok2 = it.qs.every(function (q, i) { return S.ansR[it.id + '-' + i] != null; });
       if (!ok2) { toast('جاوب على الأسئلة كلها الأول'); return; }
-      if (S.ri < 3) { S.ri++; saveState(); render(); }
+      if (S.ri < DATA.reading.length - 1) { S.ri++; saveState(); render(); }
       else { S.screen = 'writing'; saveState(); render(); }
       return;
     }
@@ -1062,7 +1108,6 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
     if (act === 'writeLv') { S.writeLv = arg; saveState(); render(); return; }
     if (act === 'toSpeak') {
       if (!S.writeLv) S.writeLv = suggestWriteLevel();
-      if (S.writeText.trim().length < 15) { toast('الكتابة قصيرة جدًا — اكتب على الأقل جملتين'); return; }
       S.autoWriting = autoWriteAssess();
       S.screen = 'speaking'; saveState(); render(); return;
     }
