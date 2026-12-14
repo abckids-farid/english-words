@@ -1264,11 +1264,11 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       ctx.fillStyle='rgba(245,240,234,.58)';ctx.font='400 24px Kufam, sans-serif';ctx.textAlign='center';
       ctx.fillText(new Date().toLocaleDateString('en-GB'),W/2,1140);
       if(qrImage){
-        ctx.fillStyle='#FFFFFF';certRoundRect(ctx,690,1160,325,170,16);ctx.fill();
-        ctx.drawImage(qrImage,710,1171,132,132);
-        ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#20140F';ctx.font='600 14px Kufam, sans-serif';ctx.fillText('تابع صفحة فريد',1000,1250);
+        ctx.fillStyle='#FFFFFF';certRoundRect(ctx,671,1096,325,170,16);ctx.fill();
+        ctx.drawImage(qrImage,691,1115,132,132);
+        ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#20140F';ctx.font='600 14px Kufam, sans-serif';ctx.fillText('تابع صفحة فريد',980,1193);
       }
-      ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle='rgba(245,240,234,.32)';ctx.font='400 18px Figtree, sans-serif';ctx.fillText('FARID SPEAKS',W/2,1320);
+      ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle='rgba(245,240,234,.32)';ctx.font='400 18px Figtree, sans-serif';ctx.fillText('FARID SPEAKS',W/2,1280);
       var dl=document.querySelector('[data-act="downloadCertificate"]');if(dl)dl.disabled=!qrImage;
       var sh=document.querySelector('[data-act="shareCertificate"]');if(sh)sh.disabled=!qrImage;
     }
