@@ -470,6 +470,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
       var o = JSON.parse(raw);
       var b = blank();
       for (var k in b) if (!(k in o)) o[k] = b[k];
+      if (o.resultsSeen && o.startedAt && o.elapsedSeconds == null) { o.elapsedSeconds = Math.floor((Date.now() - o.startedAt) / 1000); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
       return o;
     } catch (e) { return blank(); }
   }
