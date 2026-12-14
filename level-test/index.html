@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --black:#0A0605; --panel:#1A120E; --panel-2:#221710;
@@ -1074,7 +1074,7 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
           '<button class="btn sm ghost" data-act="share">مشاركة</button>' +
         '</div>' +
       '</div>' +
-      '<div class="card"><h3>شهادة اجتياز اختبار المستوى</h3><canvas id="certificate" width="1080" height="1350"></canvas>' +
+      '<div class="card"><h3>شهادة اجتياز اختبار المستوى</h3><canvas id="certificate" width="2480" height="1754"></canvas>' +
         '<div class="row"><button class="btn sm" data-act="downloadCertificate" disabled>نزّل الشهادة</button>' +
         '<button class="btn sm ghost" data-act="shareCertificate" data-certificate-share hidden>مشاركة الشهادة</button></div>' +
       '</div>' +
@@ -1470,32 +1470,140 @@ var AUDIO={l1:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLj
 
   function drawCertificate() {
     var cv=document.getElementById('certificate'); if(!cv||typeof qrcode!=='function')return;
-    var ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=objResult('listening'),R=objResult('reading'),G=objResult('grammar'),w=writeLevel(),sp=speakLevel(),ov=overallLevel();
-    var orangeA='#FF8A4C',orangeB='#F0500C',orangeC='#A92319',ink='#0A0605',paper='#F5F0EA',muted='#A7A3A0';
+    var ctx=cv.getContext('2d');
+    var DW=3508, DH=2480, K=cv.width/DW;
+    var L=objResult('listening'),R=objResult('reading'),G=objResult('grammar'),w=writeLevel(),sp=speakLevel(),ov=overallLevel();
+    var orangeA='#FF8A4C',orangeB='#F0500C',orangeC='#A92319',ink='#0A0605',paper='#F5F0EA',muted='#B7AAA1';
     function round(x,y,ww,hh,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+ww,y,x+ww,y+hh,r);ctx.arcTo(x+ww,y+hh,x,y+hh,r);ctx.arcTo(x,y+hh,x,y,r);ctx.arcTo(x,y,x+ww,y,r);ctx.closePath();}
-    function brandGradient(){var g=ctx.createLinearGradient(150,80,930,H);g.addColorStop(0,orangeA);g.addColorStop(.55,orangeB);g.addColorStop(1,orangeC);return g;}
-    function rtl(t,x,y,font,color,align){ctx.direction='rtl';ctx.textAlign=align||'center';ctx.font=font;ctx.fillStyle=color;ctx.fillText(t,x,y);}
-    function stroke(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
-    function corner(x,y,sx,sy){ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle=brandGradient();ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,74);ctx.bezierCurveTo(3,26,26,3,74,0);ctx.stroke();ctx.beginPath();ctx.moveTo(8,52);ctx.bezierCurveTo(18,36,36,18,52,8);ctx.stroke();ctx.beginPath();ctx.arc(17,17,5,0,Math.PI*2);ctx.stroke();ctx.restore();}
-    function paint(qrImage){
-      ctx.clearRect(0,0,W,H);ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
-      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth){ctx.save();ctx.globalAlpha=.02;for(var yy=220;yy<1240;yy+=360)for(var xx=190;xx<1040;xx+=420)ctx.drawImage(MARK_IMG,xx-62,yy-38,124,76);ctx.restore();}
-      ctx.strokeStyle=brandGradient();ctx.lineWidth=2;ctx.strokeRect(25,25,W-50,H-50);ctx.strokeStyle='rgba(245,240,234,.22)';ctx.lineWidth=1.5;ctx.strokeRect(49,49,W-98,H-98);
-      corner(50,50,1,1);corner(W-50,50,-1,1);corner(50,H-50,1,-1);corner(W-50,H-50,-1,-1);
-      var glow=ctx.createRadialGradient(W/2,H+80,30,W/2,H+80,720);glow.addColorStop(0,'rgba(240,80,12,.24)');glow.addColorStop(.52,'rgba(240,80,12,.10)');glow.addColorStop(1,'rgba(240,80,12,0)');ctx.fillStyle=glow;ctx.fillRect(0,H-720,W,720);
-      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth)ctx.drawImage(MARK_IMG,450,72,180,109);
-      rtl('فريد يتحدث',W/2,207,'600 22px Kufam, sans-serif',paper);
-      ctx.direction='ltr';ctx.textAlign='center';ctx.font='600 16px Figtree, sans-serif';ctx.letterSpacing='5px';ctx.fillStyle=brandGradient();ctx.fillText('FARID SPEAKS',W/2,234);ctx.letterSpacing='0px';
-      var ruleY=292;stroke(150,ruleY,930,ruleY,brandGradient(),1.5);ctx.fillStyle=brandGradient();[[150,ruleY],[930,ruleY]].forEach(function(p){ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.PI/4);ctx.fillRect(-5,-5,10,10);ctx.restore();});rtl('شهادة إتمام اختبار تحديد المستوى',W/2,348,'700 34px Kufam, sans-serif',paper);stroke(150,374,930,374,'rgba(240,80,12,.68)',1);
-      var cx=W/2,cy=530;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(cx,cy,136,0,Math.PI*2);ctx.fill();var mg=ctx.createRadialGradient(cx,cy,98,cx,cy,132);mg.addColorStop(0,'rgba(240,80,12,0)');mg.addColorStop(.7,'rgba(240,80,12,.035)');mg.addColorStop(1,'rgba(240,80,12,.13)');ctx.fillStyle=mg;ctx.beginPath();ctx.arc(cx,cy,136,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy,148,0,Math.PI*2);ctx.strokeStyle=brandGradient();ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,134,0,Math.PI*2);ctx.strokeStyle='rgba(240,80,12,.72)';ctx.lineWidth=2;ctx.stroke();
-      rtl('المستوى العام',cx,cy-30,'500 21px Kufam, sans-serif',muted);ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle=brandGradient();ctx.font='600 86px Figtree, sans-serif';ctx.fillText(ov==='PRE'?'A1':ov,cx,cy+60);
-      rtl(S.name||'طالب',cx,727,'700 48px Kufam, sans-serif',paper);ctx.direction='ltr';ctx.textAlign='center';ctx.font='500 18px Figtree, sans-serif';ctx.fillStyle='#C9C3B9';ctx.fillText(new Date().toLocaleDateString('en-GB')+'  ·  '+elapsedLabel(S.elapsedSeconds),cx,808);
-      var bx=55,by=835,bw=970,bh=130,col=bw/5;round(bx,by,bw,bh,12);ctx.fillStyle='rgba(24,23,23,.94)';ctx.fill();ctx.strokeStyle='rgba(240,80,12,.72)';ctx.lineWidth=1.5;ctx.stroke();var skills=[['الاستماع',L.lvl],['القراءة',R.lvl],['القواعد',G.lvl],['الكتابة',w||'—'],['المحادثة',sp||'—']];skills.forEach(function(r,i){var x=bx+col*(i+.5);if(i)stroke(bx+col*i,by+20,bx+col*i,by+bh-20,'rgba(240,80,12,.38)',1);rtl(r[0],x,by+52,'500 20px Kufam, sans-serif',muted);ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle=brandGradient();ctx.font='600 25px Figtree, sans-serif';ctx.fillText(r[1]==='PRE'?'A1':r[1],x,by+96);});
-      rtl('فريد يتحدث',450,1110,'600 25px Kufam, sans-serif',paper,'right');stroke(94,1122,450,1122,'rgba(240,80,12,.75)',1);ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='#BFB7A9';ctx.font='500 17px monospace';ctx.fillText('FS-2026-0001',94,1160);rtl('الكتابة والمحادثة: تقدير تلقائي',450,1212,'400 16px Kufam, sans-serif','#B7B2AC','right');
-      if(qrImage){var qside=qrImage.width,qx=1025-qside-24,qy=1050;ctx.save();ctx.fillStyle='#FFFFFF';round(qx-6,qy-6,qside+12,qside+12,16);ctx.fill();ctx.drawImage(qrImage,qx,qy,qside,qside);ctx.restore();}
-      var dl=document.querySelector('[data-act="downloadCertificate"]');if(dl)dl.disabled=!qrImage;var sh=document.querySelector('[data-act="shareCertificate"]');if(sh)sh.disabled=!qrImage;
+    function grad(x1,y1,x2,y2){var g=ctx.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,orangeA);g.addColorStop(.55,orangeB);g.addColorStop(1,orangeC);return g;}
+    function brandGrad(){return grad(150,80,3300,DH);}
+    function txt(t,x,y,font,color,align,dir,ls){ctx.direction=dir||'ltr';ctx.textAlign=align||'left';ctx.font=font;ctx.fillStyle=color;if(ls!=null)ctx.letterSpacing=ls+'px';ctx.fillText(t,x,y);ctx.letterSpacing='0px';}
+    function line(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+    function corner(x,y,sx,sy){ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle=brandGrad();ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,98);ctx.bezierCurveTo(2,44,44,2,98,0);ctx.stroke();ctx.beginPath();ctx.moveTo(14,98);ctx.bezierCurveTo(16,52,52,16,98,14);ctx.globalAlpha=.55;ctx.stroke();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(22,22,6,0,Math.PI*2);ctx.stroke();ctx.restore();}
+    function certNumber(name,dateStr,elapsed,year){
+      var src=String(name||'').trim().toLowerCase()+'|'+String(dateStr||'').toLowerCase()+'|'+(elapsed||0);
+      var h=2166136261;
+      for(var i=0;i<src.length;i++){h^=src.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+      var A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',code='';
+      for(var k=0;k<4;k++){code=A.charAt(h%32)+code;h=Math.floor(h/32);}
+      return 'FS-'+year+'-'+code;
     }
-    try{var qr=qrcode(0,'H');qr.addData(FACEBOOK_PAGE_URL);qr.make();var count=qr.getModuleCount(),quiet=4,cell=4,side=(count+quiet*2)*cell,bitmap=document.createElement('canvas');bitmap.width=bitmap.height=side;var qctx=bitmap.getContext('2d');qctx.fillStyle='#FFFFFF';qctx.fillRect(0,0,side,side);qctx.fillStyle='#000000';for(var y=0;y<count;y++)for(var x=0;x<count;x++)if(qr.isDark(y,x))qctx.fillRect((x+quiet)*cell,(y+quiet)*cell,cell,cell);var img=new Image();img.onload=function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paint(img);});else paint(img);};img.src=bitmap.toDataURL('image/png');}catch(e){paint(null);}
+    function diamond(x,y,s){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle=brandGrad();ctx.fillRect(-s/2,-s/2,s,s);ctx.restore();}
+    function paint(qrImage){
+      ctx.setTransform(K,0,0,K,0,0);
+      ctx.clearRect(0,0,DW,DH);
+      ctx.fillStyle=ink;ctx.fillRect(0,0,DW,DH);
+      /* grid */
+      ctx.strokeStyle='rgba(245,240,234,.028)';ctx.lineWidth=1;
+      for(var gx=0;gx<DW;gx+=87){ctx.beginPath();ctx.moveTo(gx+.5,0);ctx.lineTo(gx+.5,DH);ctx.stroke();}
+      for(var gy=0;gy<DH;gy+=87){ctx.beginPath();ctx.moveTo(0,gy+.5);ctx.lineTo(DW,gy+.5);ctx.stroke();}
+      /* glow */
+      var gl=ctx.createRadialGradient(DW/2,DH+40,40,DW/2,DH+40,1750);
+      gl.addColorStop(0,'rgba(240,80,12,.30)');gl.addColorStop(.42,'rgba(240,80,12,.10)');gl.addColorStop(1,'rgba(240,80,12,0)');
+      ctx.fillStyle=gl;ctx.fillRect(0,DH-1500,DW,1500);
+      var gl2=ctx.createRadialGradient(210,DH-120,20,210,DH-120,900);
+      gl2.addColorStop(0,'rgba(240,80,12,.14)');gl2.addColorStop(1,'rgba(240,80,12,0)');
+      ctx.fillStyle=gl2;ctx.fillRect(0,DH-1000,1200,1000);
+      /* watermark */
+      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth){
+        ctx.save();ctx.globalAlpha=.022;
+        for(var yy=300;yy<DH-100;yy+=420)for(var xx=160;xx<DW-100;xx+=420)ctx.drawImage(MARK_IMG,xx,yy,250,152);
+        ctx.restore();
+      }
+      /* frames */
+      ctx.strokeStyle=brandGrad();ctx.lineWidth=6;ctx.strokeRect(73,73,DW-146,DH-146);
+      ctx.strokeStyle='rgba(245,240,234,.20)';ctx.lineWidth=2;ctx.strokeRect(125,125,DW-250,DH-250);
+      corner(96,96,1,1);corner(DW-96,96,-1,1);corner(96,DH-96,1,-1);corner(DW-96,DH-96,-1,-1);
+      /* ornaments */
+      line(940,402,1190,402,'rgba(240,80,12,.55)',2);diamond(920,402,22);
+      line(2318,402,2568,402,'rgba(240,80,12,.55)',2);diamond(2588,402,22);
+      /* title */
+      txt('Certificate',DW/2,496,'italic 600 196px Fraunces, Georgia, serif',paper,'center','ltr',-2);
+      ctx.save();
+      var tg=ctx.createLinearGradient(1300,0,2210,0);tg.addColorStop(0,orangeA);tg.addColorStop(.6,orangeB);tg.addColorStop(1,'#C3310F');
+      txt('OF ACHIEVEMENT',DW/2,562,'500 42px Figtree, sans-serif',tg,'center','ltr',14);
+      ctx.restore();
+      txt('شهادة تقدير',DW/2,642,'600 44px Kufam, sans-serif','#CFC7BC','center','rtl',2);
+      /* left column */
+      txt('This certificate is proudly presented to',400,810,'italic 400 50px Fraunces, Georgia, serif','#C9C1B6','left','ltr');
+      var nm=S.name||'اسم الطالب',fs=104;
+      ctx.font='700 '+fs+'px Kufam, sans-serif';
+      while(ctx.measureText(nm).width>1950&&fs>52){fs-=4;ctx.font='700 '+fs+'px Kufam, sans-serif';}
+      txt(nm,400,960,'700 '+fs+'px Kufam, sans-serif',paper,'left','rtl');
+      line(400,1000,2400,1000,brandGrad(),2);
+      txt('This certificate is presented in recognition of excellent performance in the Farid Speaks English Level Test,',400,1082,'400 41px Figtree, sans-serif','#DAD4CB','left','ltr');
+      txt('completed with focus and steady effort across listening, reading, grammar, writing and speaking.',400,1148,'400 41px Figtree, sans-serif','#DAD4CB','left','ltr');
+      txt('كل كلمة جديدة بتفتح لك باب جديد',400,1330,'500 42px Kufam, sans-serif','#EDE7DE','left','rtl');
+      var el2=(S.elapsedSeconds!=null)?S.elapsedSeconds:(S.startedAt?Math.floor((Date.now()-S.startedAt)/1000):0);
+      var d=new Date((S.startedAt||Date.now())+el2*1000), mo=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      var dateStr=d.getDate()+' '+mo[d.getMonth()]+' '+d.getFullYear();
+      var certNo=certNumber(S.name||'طالب',dateStr,el2,d.getFullYear());
+      txt('ISSUED '+dateStr.toUpperCase()+'   ·   CERTIFICATE NO. '+certNo,400,1400,'500 30px Figtree, sans-serif','#9E958C','left','ltr',2.5);
+      /* skills */
+      var skills=[['الاستماع',L.lvl],['القراءة',R.lvl],['القواعد',G.lvl],['الكتابة',w||'—'],['المحادثة',sp||'—']];
+      var sx=400, sw=2000, col=sw/5, sy=1560, sh=146;
+      line(sx,sy,sx+sw,sy,'rgba(240,80,12,.35)',1.5);
+      line(sx,sy+sh,sx+sw,sy+sh,'rgba(240,80,12,.35)',1.5);
+      skills.forEach(function(r,i){
+        var x=sx+col*(i+.5);
+        if(i)line(sx+col*i,sy+16,sx+col*i,sy+sh-16,'rgba(240,80,12,.30)',1);
+        txt(r[0],x,sy+56,'500 29px Kufam, sans-serif','#A9A099','center','rtl');
+        txt(r[1]==='PRE'?'A1':r[1],x,sy+118,'600 46px Figtree, sans-serif',brandGrad(),'center','ltr');
+      });
+      /* ribbon */
+      ctx.beginPath();ctx.moveTo(2578,124);ctx.lineTo(2912,124);ctx.lineTo(2912,1644);ctx.lineTo(2745,1560);ctx.lineTo(2578,1644);ctx.closePath();
+      var rg=ctx.createLinearGradient(0,124,0,1644);rg.addColorStop(0,orangeA);rg.addColorStop(.26,orangeB);rg.addColorStop(.66,'#C3310F');rg.addColorStop(1,'#8E1D14');
+      ctx.fillStyle=rg;ctx.fill();
+      /* seal */
+      var cx=2745,cy=660;
+      var sg=ctx.createRadialGradient(cx,cy,300,cx,cy,380);
+      sg.addColorStop(0,'rgba(240,80,12,0)');sg.addColorStop(1,'rgba(240,80,12,.20)');
+      ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,380,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=brandGrad();
+      for(var i=0;i<16;i++){var a=Math.PI*2*i/16-Math.PI/2;ctx.beginPath();ctx.arc(cx+292*Math.cos(a),cy+292*Math.sin(a),62,0,Math.PI*2);ctx.fill();}
+      ctx.beginPath();ctx.arc(cx,cy,300,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=ink;ctx.beginPath();ctx.arc(cx,cy,288,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=brandGrad();ctx.lineWidth=8;ctx.beginPath();ctx.arc(cx,cy,288,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle='rgba(240,80,12,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,262,0,Math.PI*2);ctx.stroke();
+      ctx.save();ctx.setLineDash([3,14]);ctx.strokeStyle='rgba(240,80,12,.22)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,248,0,Math.PI*2);ctx.stroke();ctx.restore();
+      txt('المستوى العام',cx,cy-16,'500 40px Kufam, sans-serif','#CFC7BC','center','rtl');
+      txt(ov==='PRE'?'A1':ov,cx,cy+130,'600 190px Figtree, sans-serif',brandGrad(),'center','ltr');
+      /* signature band */
+      round(124,1790,2176,440,28);ctx.fillStyle='#140F0C';ctx.fill();ctx.strokeStyle='rgba(240,80,12,.42)';ctx.lineWidth=2;ctx.stroke();
+      line(1212,1850,1212,2170,'rgba(240,80,12,.30)',1);
+      txt('Farid',1755,1930,'italic 600 62px Fraunces, Georgia, serif',paper,'center','ltr');
+      line(1495,1974,2015,1974,'rgba(240,80,12,.75)',2);
+      txt('المؤسس والمدرب',1755,2022,'500 32px Kufam, sans-serif',muted,'center','rtl');
+      txt('FOUNDER & COACH',1755,2058,'500 24px Figtree, sans-serif','#8E857D','center','ltr',5);
+      txt('Academic Team',665,1930,'italic 600 62px Fraunces, Georgia, serif',paper,'center','ltr');
+      line(405,1974,925,1974,'rgba(240,80,12,.75)',2);
+      txt('لجنة التقييم',665,2022,'500 32px Kufam, sans-serif',muted,'center','rtl');
+      txt('ASSESSMENT COMMITTEE',665,2058,'500 24px Figtree, sans-serif','#8E857D','center','ltr',5);
+      /* brand panel */
+      round(2300,1790,1084,440,28);ctx.fillStyle='#120D0B';ctx.fill();ctx.strokeStyle='rgba(240,80,12,.42)';ctx.lineWidth=2;ctx.stroke();
+      if(MARK_IMG&&MARK_IMG.complete&&MARK_IMG.naturalWidth)ctx.drawImage(MARK_IMG,3086,1834,250,152);
+      txt('فريد يتحدث',3336,2050,'600 44px Kufam, sans-serif',paper,'right','rtl');
+      txt('FARID SPEAKS',3336,2092,'600 23px Figtree, sans-serif',orangeA,'right','ltr',8);
+      txt('abckids-farid.github.io/english-words/level-test',3336,2186,'500 21px Figtree, sans-serif','#8E857D','right','ltr',.5);
+      if(qrImage){
+        var qs=214,qx=2340,qy=1903;
+        ctx.save();ctx.fillStyle='#FFFFFF';round(qx,qy,qs,qs,16);ctx.fill();
+        ctx.drawImage(qrImage,qx+12,qy+12,qs-24,qs-24);ctx.restore();
+      }
+      ctx.setTransform(1,0,0,1,0,0);
+      var dl=document.querySelector('[data-act="downloadCertificate"]');if(dl)dl.disabled=!qrImage;
+      var sh2=document.querySelector('[data-act="shareCertificate"]');if(sh2)sh2.disabled=!qrImage;
+    }
+    try{
+      var qr=qrcode(0,'H');qr.addData(FACEBOOK_PAGE_URL);qr.make();
+      var count=qr.getModuleCount(),quiet=4,cell=6,side=(count+quiet*2)*cell,bitmap=document.createElement('canvas');
+      bitmap.width=bitmap.height=side;var qctx=bitmap.getContext('2d');
+      qctx.fillStyle='#FFFFFF';qctx.fillRect(0,0,side,side);qctx.fillStyle='#000000';
+      for(var y=0;y<count;y++)for(var x=0;x<count;x++)if(qr.isDark(y,x))qctx.fillRect((x+quiet)*cell,(y+quiet)*cell,cell,cell);
+      var img=new Image();
+      img.onload=function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paint(img);});else paint(img);};
+      img.src=bitmap.toDataURL('image/png');
+    }catch(e){paint(null);}
   }
   function downloadCertificate() {
     var cv=document.getElementById('certificate');if(!cv)return;
